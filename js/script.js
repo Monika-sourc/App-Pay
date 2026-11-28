@@ -120,8 +120,9 @@ function applyClientColor(color) {
         let bgColor = appState.client.bigCardColor;
         
         if (bgColor.startsWith('#') && bgColor.length === 7) {
-            const light = lightenColor(bgColor, 15);
-            const dark = darkenColor(bgColor, 25);
+            // 🆕 Modification pour augmenter la visibilité de la couleur choisie : dégradé plus subtil
+            const light = lightenColor(bgColor, 8);   // Réduit de 15% à 8%
+            const dark = darkenColor(bgColor, 15);    // Réduit de 25% à 15%
             bgColor = `linear-gradient(135deg, ${light} 0%, ${bgColor} 50%, ${dark} 100%)`;
         }
         
@@ -1250,7 +1251,6 @@ function renderAccountView() {
     setEl('account-email', c.email || '--');
     setEl('account-phone', c.phone || '—');
     setEl('account-country', (c.country || '--') + ' ' + (c.countryFlag || ''));
-    // 🆕 Remplacement de l'identifiant unique par le texte "Compte personnel"
     setEl('account-id', 'Compte personnel');
     setEl('account-created', c.createdAt ? new Date(c.createdAt).toLocaleDateString('fr-FR') : '--');
 }
