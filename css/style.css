@@ -1251,7 +1251,7 @@ body {
 .stats-grid-new {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 20px; /* 🆕 Espacement augmenté entre les cartes */
     margin-bottom: 20px;
 }
 
@@ -1291,12 +1291,12 @@ body {
     width: 30px;
     height: 30px;
     border-radius: 8px;
-    background-color: var(--primary-color-soft);
-    color: var(--primary-color);
+    background-color: transparent; /* 🆕 Fond coloré supprimé */
+    color: var(--primary-color); /* 🆕 Utilise la couleur de l'admin */
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 24px; /* 🆕 Icône agrandie */
 }
 
 .scn-info {
