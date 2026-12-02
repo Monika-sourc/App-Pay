@@ -1041,14 +1041,10 @@ function openClientDetail(clientId) {
     isCardDetailsVisible = false;
     isIbanVisible = false;
 
-    // --- MAPPING DES NOUVELLES DONNÉES ---
-
-    // Identifiants (Boîte grise)
     document.getElementById('new-cd-link').textContent = getClientLink(client.id);
     document.getElementById('new-cd-email-grey').textContent = client.email || '--';
     document.getElementById('new-cd-pin').textContent = client.pin || '----';
 
-    // Informations personnelles
     const fullName = `${client.firstName || ''} ${client.lastName || ''}`.trim().toUpperCase();
     document.getElementById('new-cd-fullname').textContent = fullName || '--';
     document.getElementById('new-cd-email').textContent = client.email || '--';
@@ -1056,28 +1052,23 @@ function openClientDetail(clientId) {
     document.getElementById('new-cd-country').textContent = (client.country || '--') + ' ' + (client.countryFlag || '');
     document.getElementById('new-cd-address').textContent = client.address || '--';
     
-    // Langue (formattée comme "PL (Code ISO)")
     const langCode = (client.language || 'fr').toUpperCase();
     document.getElementById('new-cd-language').textContent = `${langCode} (Code ISO)`;
 
-    // Solde et Virement
     document.getElementById('new-cd-bank').textContent = client.bankName || '--';
     document.getElementById('new-cd-balance').textContent = Number(client.balance || 0).toFixed(2).replace('.', ',') + ' ' + (client.currency || 'zł');
     
-    document.getElementById('new-cd-pct-start').textContent = '0%'; // Valeur fixe comme sur l'image
+    document.getElementById('new-cd-pct-start').textContent = '0%';
     document.getElementById('new-cd-pct-stop').textContent = (client.percentValue || 100) + '%';
     document.getElementById('new-cd-message').textContent = client.messageAfterTransfer || '...';
     
-    // Code de déblocage
     document.getElementById('new-cd-unlock').textContent = client.activationCode || '----';
     
-    // 🆕 Code déjà utilisé (Lu depuis la base de données)
     const isCodeUsed = client.activationCodeUsed === true;
     const usedBadge = document.getElementById('new-cd-used');
     usedBadge.textContent = isCodeUsed ? 'OUI' : 'NON';
     usedBadge.className = isCodeUsed ? 'cd-badge cd-badge-green' : 'cd-badge cd-badge-purple';
 
-    // Date de création
     if (client.createdAt) {
         const date = new Date(client.createdAt);
         const dateStr = date.toLocaleDateString('fr-FR') + ' à ' + date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' UTC';
@@ -1086,7 +1077,6 @@ function openClientDetail(clientId) {
         document.getElementById('new-cd-date').textContent = '--';
     }
 
-    // Etat (Flash Compte actif / bloqué)
     const statusEl = document.getElementById('new-cd-status');
     if (client.blocked) {
         statusEl.className = 'cd-badge cd-badge-red';
@@ -1096,7 +1086,6 @@ function openClientDetail(clientId) {
         statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Flash Compte actif';
     }
 
-    // Dernière connexion
     let lastSeenStr = 'Aucune connexion récente';
     if (client.connectionLogs && client.connectionLogs.length > 0) {
         const latestLog = client.connectionLogs.reduce((latest, current) => {
