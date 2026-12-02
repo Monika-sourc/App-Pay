@@ -27,6 +27,7 @@ import { BANKS_BY_COUNTRY, getBankLogoUrl } from './banks.js';
 let currentAdmin = null;
 let allLinks = [];
 let unsubLinksListener = null;
+let editingLinkToken = null; // 🆕 Pour savoir si on est en mode édition
 
 // --- GÉNÉRATION D'ID ET UTILITAIRES ---
 function generateId() {
@@ -62,10 +63,10 @@ function showToast(message, type = 'success') {
         return window.showToast(message, type);
     }
     const toast = document.createElement('div');
-    toast.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:15px 25px;border-radius:8px;z-index:99999;font-weight:bold;`;
+    toast.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:15px 25px;border-radius:8px;z-index:99999;font-weight:bold;max-width:90%;text-align:center;white-space:pre-line;`;
     toast.textContent = message;
     document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
+    setTimeout(() => toast.remove(), 5000);
 }
 
 // ============================================================
@@ -103,9 +104,14 @@ function injectAdminUI() {
                     <button id="btn-back-to-admin" class="btn-secondary" style="padding: 10px 15px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer;">Retour à l'administration</button>
                 </div>
 
-                <!-- Formulaire de création de lien -->
+                <!-- Formulaire de création / modification de lien -->
                 <form id="create-link-form" style="background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 30px;">
-                    <h3 style="margin-bottom: 20px; font-size: 16px; font-weight: 700;">Générer un nouveau lien</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 id="create-link-title" style="font-size: 16px; font-weight: 700; margin: 0;">Générer un nouveau lien</h3>
+                        <button type="button" id="btn-cancel-edit" style="display: none; background: #ef4444; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;">
+                            <i class="fa-solid fa-xmark"></i> Annuler la modification
+                        </button>
+                    </div>
                     
                     <div class="form-row">
                         <div class="form-group">
@@ -167,7 +173,7 @@ function injectAdminUI() {
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-create" style="width: 100%; margin-top: 15px;">Générer le lien d'inscription</button>
+                    <button type="submit" id="btn-submit-link" class="btn-create" style="width: 100%; margin-top: 15px;">Générer le lien d'inscription</button>
                 </form>
 
                 <!-- Liste des liens -->
@@ -187,10 +193,8 @@ function injectAdminUI() {
     const regInterface = document.getElementById('registration-interface');
     
     regCard.addEventListener('click', () => {
-        // On cache UNIQUEMENT les sections enfants directes, sans toucher à ce qui est dans regInterface
         const otherSections = container.querySelectorAll(':scope > .form-section, :scope > .clients-section');
         otherSections.forEach(s => s.style.display = 'none');
-        
         regCard.style.display = 'none';
         regInterface.style.display = 'block';
     });
@@ -198,9 +202,9 @@ function injectAdminUI() {
     document.getElementById('btn-back-to-admin').addEventListener('click', () => {
         const otherSections = container.querySelectorAll(':scope > .form-section, :scope > .clients-section');
         otherSections.forEach(s => s.style.display = '');
-        
         regCard.style.display = 'block';
         regInterface.style.display = 'none';
+        resetForm();
     });
 
     document.getElementById('l-country').addEventListener('change', (e) => {
@@ -214,11 +218,21 @@ function injectAdminUI() {
         }
     });
 
+    document.getElementById('btn-cancel-edit').addEventListener('click', resetForm);
+
     document.getElementById('create-link-form').addEventListener('submit', handleCreateLink);
 }
 
+function resetForm() {
+    editingLinkToken = null;
+    document.getElementById('create-link-form').reset();
+    document.getElementById('create-link-title').textContent = 'Générer un nouveau lien';
+    document.getElementById('btn-submit-link').innerHTML = 'Générer le lien d\'inscription';
+    document.getElementById('btn-cancel-edit').style.display = 'none';
+}
+
 // ============================================================
-// LOGIQUE MÉTIER
+// LOGIQUE MÉTIER : CRÉATION & MODIFICATION
 // ============================================================
 async function handleCreateLink(e) {
     e.preventDefault();
@@ -240,50 +254,99 @@ async function handleCreateLink(e) {
         return showToast("Veuillez remplir tous les champs.", 'error');
     }
 
-    const btn = e.target.querySelector('button[type="submit"]');
+    const btn = document.getElementById('btn-submit-link');
+    const originalBtnHTML = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Création...';
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Traitement...';
 
     try {
-        const token = generateId(); 
-        const linkUrl = `${window.location.origin}/register.html?token=${token}`;
+        let bankLogo = '';
+        try { bankLogo = getBankLogoUrl(bankDomain) || ''; } catch (e) { console.warn("Logo error", e); }
 
         const linkData = {
-            token,
-            adminId: currentAdmin.uid,
-            adminEmail: currentAdmin.email,
-            fullname,
-            email,
-            country,
-            currency,
-            language,
-            pin,
-            activationCode,
-            bankName,
-            bankDomain,
-            bankLogo: getBankLogoUrl(bankDomain),
-            status: 'pending',
-            createdAt: new Date().toISOString(),
-            createdAtServer: serverTimestamp()
+            fullname: String(fullname),
+            email: String(email),
+            country: String(country),
+            currency: String(currency),
+            language: String(language),
+            pin: String(pin),
+            activationCode: String(activationCode),
+            bankName: String(bankName || ''),
+            bankDomain: String(bankDomain),
+            bankLogo: String(bankLogo),
         };
 
-        await setDoc(doc(db, 'registration_links', token), linkData);
-        
-        showToast("Lien généré avec succès !", 'success');
-        e.target.reset();
-        
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(linkUrl).catch(() => {});
+        if (editingLinkToken) {
+            // 🆕 MODE MODIFICATION
+            await updateDoc(doc(db, 'registration_links', editingLinkToken), linkData);
+            showToast("Lien modifié avec succès !", 'success');
+            resetForm();
+        } else {
+            // MODE CRÉATION
+            const token = generateId(); 
+            const linkUrl = `${window.location.origin}/register.html?token=${token}`;
+
+            linkData.token = token;
+            linkData.adminId = currentAdmin.uid;
+            linkData.createdBy = currentAdmin.uid;
+            linkData.adminEmail = currentAdmin.email || '';
+            linkData.status = 'pending';
+            linkData.createdAt = new Date().toISOString();
+            linkData.createdAtServer = serverTimestamp();
+
+            await setDoc(doc(db, 'registration_links', token), linkData);
+            
+            showToast("Lien généré avec succès !", 'success');
+            e.target.reset();
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(linkUrl).catch(() => {});
+            }
         }
 
     } catch (err) {
-        console.error(err);
-        showToast("Erreur lors de la création.", 'error');
+        console.error('❌ [REG-LINK] Erreur:', err);
+        showToast(`Erreur : ${err.message}`, 'error');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = 'Générer le lien d\'inscription';
+        btn.innerHTML = originalBtnHTML;
     }
 }
+
+// 🆕 FONCTION POUR REMPLIR LE FORMULAIRE EN MODE ÉDITION
+window.handleEditLink = function(token) {
+    const link = allLinks.find(l => l.token === token);
+    if (!link || link.status !== 'pending') return;
+
+    editingLinkToken = token;
+
+    // Remplir les champs
+    document.getElementById('l-fullname').value = link.fullname || '';
+    document.getElementById('l-email').value = link.email || '';
+    document.getElementById('l-country').value = link.country || '';
+    
+    // Mettre à jour la liste des banques selon le pays
+    const bankSelect = document.getElementById('l-bank');
+    bankSelect.innerHTML = '<option value="">-- Sélectionner --</option>';
+    if (BANKS_BY_COUNTRY[link.country]) {
+        BANKS_BY_COUNTRY[link.country].forEach(bank => {
+            bankSelect.innerHTML += `<option value="${bank.domain}" data-name="${bank.name}">${bank.name}</option>`;
+        });
+    }
+    document.getElementById('l-currency').value = link.currency || 'zł';
+    document.getElementById('l-language').value = link.language || '';
+    document.getElementById('l-pin').value = link.pin || '';
+    document.getElementById('l-activation').value = link.activationCode || '';
+    bankSelect.value = link.bankDomain || '';
+
+    // Changer les textes
+    document.getElementById('create-link-title').innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Modifier le lien de ${link.fullname}`;
+    document.getElementById('btn-submit-link').innerHTML = 'Enregistrer les modifications';
+    document.getElementById('btn-cancel-edit').style.display = 'inline-block';
+
+    // Remonter en haut pour voir le formulaire
+    document.getElementById('create-link-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
 // ============================================================
 // AFFICHAGE DES LIENS (TEMPS RÉEL)
@@ -316,18 +379,20 @@ function loadLinks() {
 
             let buttons = '';
             if (isPending) {
+                // 🆕 3 BOUTONS POUR LES LIENS EN ATTENTE
                 buttons = `
-                    <button class="btn-send-link" onclick="window.handleSendLink('${link.token}')" style="background: #0ea5e9; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;"><i class="fa-solid fa-paper-plane"></i> Envoyer</button>
-                    <button class="btn-delete-link" onclick="window.handleDeleteLink('${link.token}')" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;"><i class="fa-solid fa-trash"></i> Supprimer</button>
+                    <button class="btn-send-link" onclick="window.handleSendLink('${link.token}')" style="background: #0ea5e9; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; width: 100%;"><i class="fa-solid fa-paper-plane"></i> Envoyer</button>
+                    <button class="btn-edit-link" onclick="window.handleEditLink('${link.token}')" style="background: #f59e0b; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; width: 100%;"><i class="fa-solid fa-pen"></i> Modifier</button>
+                    <button class="btn-delete-link" onclick="window.handleDeleteLink('${link.token}')" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; width: 100%;"><i class="fa-solid fa-trash"></i> Supprimer</button>
                 `;
             } else if (isRegistered) {
                 buttons = `
-                    <button class="btn-validate-link" onclick="window.handleValidateLink('${link.token}')" style="background: #22c55e; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;"><i class="fa-solid fa-check"></i> Valider</button>
-                    <button class="btn-delete-link" onclick="window.handleDeleteLink('${link.token}')" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;"><i class="fa-solid fa-trash"></i> Supprimer</button>
+                    <button class="btn-validate-link" onclick="window.handleValidateLink('${link.token}')" style="background: #22c55e; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; width: 100%;"><i class="fa-solid fa-check"></i> Valider</button>
+                    <button class="btn-delete-link" onclick="window.handleDeleteLink('${link.token}')" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; width: 100%;"><i class="fa-solid fa-trash"></i> Supprimer</button>
                 `;
             } else {
                 buttons = `
-                    <button class="btn-delete-link" onclick="window.handleDeleteLink('${link.token}')" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;"><i class="fa-solid fa-trash"></i> Supprimer</button>
+                    <button class="btn-delete-link" onclick="window.handleDeleteLink('${link.token}')" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; width: 100%;"><i class="fa-solid fa-trash"></i> Supprimer</button>
                 `;
             }
 
@@ -340,7 +405,7 @@ function loadLinks() {
                         <div style="margin-top: 8px; display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; background-color: ${badgeColor};">${badgeText}</div>
                         ${link.status === 'registered' ? `<div style="margin-top: 8px; font-size: 13px; color: #444;"><strong>Raison :</strong> ${link.clientDetails.reason}</div>` : ''}
                     </div>
-                    <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end;">
+                    <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; min-width: 110px;">
                         ${buttons}
                     </div>
                 </div>
@@ -367,8 +432,9 @@ window.handleSendLink = async function(token) {
         await sendRegistrationLinkEmail(link, linkUrl);
         showToast("Email envoyé avec succès !", 'success');
     } catch (err) {
-        console.error(err);
-        showToast("Erreur lors de l'envoi de l'email.", 'error');
+        console.error('❌ [SEND-LINK] Erreur:', err);
+        // 🆕 Afficher la vraie erreur pour comprendre le problème
+        showToast(`Erreur d'envoi : ${err.message || 'inconnue'}`, 'error');
     } finally {
         if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Envoyer'; }
     }
