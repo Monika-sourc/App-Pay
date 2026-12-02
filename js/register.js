@@ -17,14 +17,18 @@ const BASE_TEXTS = {
     subtitle: "Ce lien a été généré par notre service de crédit financier privé. Complétez le formulaire ci-dessous pour soumettre votre demande de prêt au traitement administratif.",
     lblFullname: "Nom et prénom",
     phFullname: "Votre nom complet",
+    lblDob: "Date de naissance",
     lblAddress: "Adresse de résidence ou de domicile",
     phAddress: "Votre adresse complète",
     lblPhone: "Numéro de téléphone actif",
-    phPhone: "+229 00 00 00 00",
+    phPhone: "+00 00 00 00 00",
     lblEmail: "Adresse Gmail",
     lblCountry: "Pays",
+    lblAmount: "Montant souhaité",
+    phAmount: "Ex: 5000",
     lblReason: "Raison de l'inscription",
     phReason: "Expliquez brièvement votre demande...",
+    lblConsent: "J'ai lu et j'accepte la politique de confidentialité et le traitement de mes données personnelles.",
     btnSubmit: "Terminer mon inscription",
     processing: "Votre inscription a bien été enregistrée. Elle est actuellement en cours de traitement par notre service administratif. Vous recevrez un email à votre adresse Gmail dès que votre dossier aura été traité et que vos identifiants de connexion seront disponibles. Merci pour votre confiance et votre patience.",
     expiredTitle: "Lien expiré",
@@ -34,11 +38,10 @@ const BASE_TEXTS = {
 let currentLinkData = null;
 let translatedTexts = null;
 
-// Fonction pour traduire TOUT le dictionnaire en UN SEUL appel API (ultra rapide)
+// Fonction pour traduire TOUT le dictionnaire en UN SEUL appel API
 async function getExactTranslations(targetLang) {
     if (targetLang === 'fr') return BASE_TEXTS;
 
-    // On vérifie si on a déjà la traduction en cache (localStorage) pour aller plus vite
     const cacheKey = `trans_reg_${targetLang}`;
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
@@ -46,19 +49,16 @@ async function getExactTranslations(targetLang) {
     }
 
     try {
-        // On prépare toutes les phrases séparées par un séparateur unique
         const keys = Object.keys(BASE_TEXTS);
         const textsToTranslate = keys.map(k => BASE_TEXTS[k]);
-        const joinedText = textsToTranslate.join(' ||| '); // Séparateur
+        const joinedText = textsToTranslate.join(' ||| ');
 
         const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl=${targetLang}&dt=t&q=${encodeURIComponent(joinedText)}`);
         const data = await response.json();
         
-        // Reconstruction du texte traduit
         let fullTranslatedText = data[0].map(item => item[0]).join('');
         let translatedArray = fullTranslatedText.split('|||').map(s => s.trim());
 
-        // Si l'API renvoie un nombre différent de segments, on utilise le fallback
         if (translatedArray.length !== keys.length) {
             console.warn("Découpage de traduction imparfait, on garde le français pour éviter de casser.");
             return BASE_TEXTS; 
@@ -69,7 +69,6 @@ async function getExactTranslations(targetLang) {
             newTranslations[key] = translatedArray[index] || BASE_TEXTS[key];
         });
 
-        // On sauvegarde en cache pour les prochaines fois
         localStorage.setItem(cacheKey, JSON.stringify(newTranslations));
         return newTranslations;
 
@@ -108,6 +107,7 @@ async function initRegistration() {
             document.body.setAttribute('dir', 'rtl');
             document.body.style.textAlign = 'right';
             document.querySelectorAll('label').forEach(el => el.style.justifyContent = 'flex-start');
+            document.getElementById('lbl-consent').style.textAlign = 'right';
         }
 
         if (currentLinkData.status !== 'pending') return showExpiredScreen();
@@ -119,19 +119,28 @@ async function initRegistration() {
         document.getElementById('lbl-fullname').innerHTML = `<i class="fa-solid fa-user"></i> ${translatedTexts.lblFullname}`;
         document.getElementById('reg-fullname').placeholder = translatedTexts.phFullname;
         
+        // 🆕 DATE DE NAISSANCE
+        document.getElementById('lbl-dob').innerHTML = `<i class="fa-solid fa-calendar-days"></i> ${translatedTexts.lblDob}`;
+        
         document.getElementById('lbl-address').innerHTML = `<i class="fa-solid fa-house"></i> ${translatedTexts.lblAddress}`;
         document.getElementById('reg-address').placeholder = translatedTexts.phAddress;
         
         document.getElementById('lbl-phone').innerHTML = `<i class="fa-solid fa-phone"></i> ${translatedTexts.lblPhone}`;
-        // On garde le placeholder dynamique du téléphone selon le pays (géré par le HTML ou le CSS), mais on applique la traduction de base
         document.getElementById('reg-phone').placeholder = translatedTexts.phPhone; 
         
         document.getElementById('lbl-email').innerHTML = `<i class="fa-solid fa-envelope"></i> ${translatedTexts.lblEmail}`;
         
         document.getElementById('lbl-country').innerHTML = `<i class="fa-solid fa-earth-americas"></i> ${translatedTexts.lblCountry}`;
         
+        // 🆕 MONTANT SOUHAITÉ
+        document.getElementById('lbl-amount').innerHTML = `<i class="fa-solid fa-money-bill-wave"></i> ${translatedTexts.lblAmount}`;
+        document.getElementById('reg-amount').placeholder = translatedTexts.phAmount;
+        
         document.getElementById('lbl-reason').innerHTML = `<i class="fa-solid fa-comment-dots"></i> ${translatedTexts.lblReason}`;
         document.getElementById('reg-reason').placeholder = translatedTexts.phReason;
+        
+        // 🆕 CONSENTEMENT
+        document.getElementById('lbl-consent').textContent = translatedTexts.lblConsent;
         
         btnSubmit.textContent = translatedTexts.btnSubmit;
         document.getElementById('processing-message').textContent = translatedTexts.processing;
@@ -171,17 +180,37 @@ form.addEventListener('submit', async (e) => {
     btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ...';
 
     const fullname = document.getElementById('reg-fullname').value.trim();
+    const dob = document.getElementById('reg-dob').value;
     const address = document.getElementById('reg-address').value.trim();
     const phone = document.getElementById('reg-phone').value.trim();
+    const amount = parseFloat(document.getElementById('reg-amount').value) || 0;
     const reason = document.getElementById('reg-reason').value.trim();
+    const consent = document.getElementById('reg-consent').checked;
+
+    // 🆕 Vérification du consentement
+    if (!consent) {
+        alert(translatedTexts.lblConsent); // Ou un message d'erreur spécifique
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = translatedTexts.btnSubmit;
+        return;
+    }
 
     try {
         const docRef = doc(db, 'registration_links', token);
         
+        // 🆕 Ajout des nouveaux champs dans Firestore
         await updateDoc(docRef, {
             status: 'registered',
             registeredAt: new Date().toISOString(),
-            clientDetails: { fullname, address, phone, reason }
+            clientDetails: {
+                fullname,
+                dateOfBirth: dob,
+                address,
+                phone,
+                requestedAmount: amount,
+                reason,
+                consentGiven: consent
+            }
         });
 
         if (currentLinkData.adminEmail) {
