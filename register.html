@@ -238,6 +238,33 @@
             color: #666;
             line-height: 1.3;
         }
+
+        /* 🆕 Style pour la case à cocher */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 12px;
+            margin-top: 5px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            accent-color: #ff7a00;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 11px;
+            color: #555;
+            line-height: 1.4;
+            cursor: pointer;
+            font-weight: 500;
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -255,6 +282,12 @@
                     <label id="lbl-fullname"><i class="fa-solid fa-user"></i> Nom et prénom</label>
                     <input type="text" id="reg-fullname" required placeholder="Votre nom complet">
                 </div>
+
+                <!-- 🆕 DATE DE NAISSANCE -->
+                <div class="form-group">
+                    <label id="lbl-dob"><i class="fa-solid fa-calendar-days"></i> Date de naissance</label>
+                    <input type="date" id="reg-dob" required>
+                </div>
                 
                 <div class="form-group">
                     <label id="lbl-address"><i class="fa-solid fa-house"></i> Adresse de résidence</label>
@@ -263,7 +296,6 @@
 
                 <div class="form-group">
                     <label id="lbl-phone"><i class="fa-solid fa-phone"></i> Numéro de téléphone actif</label>
-                    <!-- 🆕 Placeholder neutre au départ, le JS mettra le bon -->
                     <input type="tel" id="reg-phone" required placeholder="+00 00 00 00 00">
                 </div>
 
@@ -280,9 +312,23 @@
                     </div>
                 </div>
 
+                <!-- 🆕 MONTANT SOUHAITÉ -->
+                <div class="form-group">
+                    <label id="lbl-amount"><i class="fa-solid fa-money-bill-wave"></i> Montant souhaité</label>
+                    <input type="number" id="reg-amount" required placeholder="Ex: 5000">
+                </div>
+
                 <div class="form-group">
                     <label id="lbl-reason"><i class="fa-solid fa-comment-dots"></i> Raison de l'inscription</label>
                     <textarea id="reg-reason" required placeholder="Expliquez brièvement votre demande..."></textarea>
+                </div>
+
+                <!-- 🆕 CONSENTEMENT -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="reg-consent" required>
+                    <label for="reg-consent" id="lbl-consent">
+                        J'ai lu et j'accepte la politique de confidentialité et le traitement de mes données personnelles.
+                    </label>
                 </div>
 
                 <button type="submit" class="btn-submit" id="btn-submit">Terminer mon inscription</button>
@@ -313,9 +359,8 @@
         </div>
     </div>
 
-    <!-- SCRIPT DE CORRECTION DYNAMIQUE (TOUS LES PAYS) -->
+    <!-- SCRIPT DE CORRECTION DYNAMIQUE -->
     <script>
-        // 🆕 Dictionnaire complet des indicatifs téléphoniques mondiaux
         const COUNTRY_DIAL_CODES = {
             "Afghanistan": "+93", "Afrique du Sud": "+27", "Albanie": "+355", "Algérie": "+213",
             "Allemagne": "+49", "Andorre": "+376", "Angola": "+244", "Arabie Saoudite": "+966",
@@ -380,23 +425,17 @@
                 if (currentCountryRaw && currentCountryRaw !== lastCountry) {
                     lastCountry = currentCountryRaw;
                     
-                    // Nettoyage du nom du pays (on enlève les emojis éventuels)
                     const cleanCountry = currentCountryRaw.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '').replace(/\s+/g, ' ').trim();
                     
-                    // 1. Mise à jour de l'indicatif téléphonique (ex: +244 pour l'Angola)
                     if (COUNTRY_DIAL_CODES[cleanCountry]) {
                         phoneInput.placeholder = COUNTRY_DIAL_CODES[cleanCountry] + " 00 00 00 00";
                     } else {
-                        phoneInput.placeholder = "+00 00 00 00 00"; // Fallback générique
+                        phoneInput.placeholder = "+00 00 00 00 00";
                     }
                     
-                    // 2. Mise à jour du drapeau
                     if (COUNTRY_FLAGS[cleanCountry]) {
                         flagSpan.textContent = COUNTRY_FLAGS[cleanCountry];
-                        countryInput.value = cleanCountry; // On nettoie le champ
-                    } else {
-                        // Si le drapeau n'est pas dans notre petite liste, on le laisse tel qu'il est
-                        // ou on met un drapeau par défaut. L'admin a déjà mis le bon drapeau dans le nom.
+                        countryInput.value = cleanCountry;
                     }
                 }
             }, 300);
