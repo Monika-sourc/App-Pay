@@ -31,16 +31,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 15px;
         }
 
         .reg-container {
             background: #ffffff;
             width: 100%;
-            max-width: 550px;
-            /* 1. CARTE RENDUE RECTANGULAIRE */
-            border-radius: 4px; 
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+            max-width: 420px; /* 🆕 Réduit de 550px à 420px */
+            border-radius: 4px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
             overflow: hidden;
             display: none;
             animation: fadeIn 0.4s ease;
@@ -51,68 +50,67 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .reg-header {
             background: linear-gradient(135deg, #0a1128 0%, #1c3b70 100%);
             color: white;
-            padding: 35px 25px;
+            padding: 20px 15px; /* 🆕 Réduit */
             text-align: center;
         }
 
         .reg-header i {
-            font-size: 45px;
-            margin-bottom: 15px;
+            font-size: 32px; /* 🆕 Réduit */
+            margin-bottom: 8px;
             color: #ff7a00;
         }
 
         .reg-header h1 {
-            font-size: 24px;
+            font-size: 19px; /* 🆕 Réduit */
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .reg-header p {
-            font-size: 15px;
+            font-size: 13px; /* 🆕 Réduit */
             opacity: 0.9;
-            line-height: 1.5;
+            line-height: 1.4;
         }
 
         .reg-body {
-            padding: 35px 30px;
+            padding: 20px 15px; /* 🆕 Réduit */
         }
 
         .form-group {
-            margin-bottom: 22px;
+            margin-bottom: 14px; /* 🆕 Réduit */
         }
 
-        /* 5. ICÔNES AU DÉBUT DES LABELS */
         .form-group label {
             display: flex;
             align-items: center;
-            font-size: 14px;
+            font-size: 13px; /* 🆕 Réduit */
             font-weight: 700;
             color: #444;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
         }
 
         .form-group label i {
             color: #ff7a00;
-            margin-right: 8px;
-            font-size: 16px;
-            width: 18px;
+            margin-right: 6px;
+            font-size: 14px;
+            width: 16px;
             text-align: center;
         }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 14px 15px;
-            border: 2px solid #e8eaee;
-            border-radius: 6px;
-            font-size: 16px;
+            padding: 10px 12px; /* 🆕 Réduit */
+            border: 1px solid #e8eaee;
+            border-radius: 4px;
+            font-size: 14px; /* 🆕 Réduit */
             color: #333;
             outline: none;
             transition: border-color 0.2s;
@@ -135,7 +133,7 @@
 
         .form-group textarea {
             resize: vertical;
-            min-height: 80px;
+            min-height: 60px; /* 🆕 Réduit */
         }
 
         .btn-submit {
@@ -143,14 +141,14 @@
             background: #ff7a00;
             color: white;
             border: none;
-            border-radius: 6px;
-            padding: 16px;
-            font-size: 17px;
+            border-radius: 4px;
+            padding: 12px; /* 🆕 Réduit */
+            font-size: 15px; /* 🆕 Réduit */
             font-weight: 700;
             cursor: pointer;
             transition: background 0.2s, transform 0.1s;
-            margin-top: 10px;
-            box-shadow: 0 8px 25px rgba(255, 122, 0, 0.35);
+            margin-top: 5px;
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3);
         }
 
         .btn-submit:hover {
@@ -165,47 +163,47 @@
         /* --- ÉCRAN DE TRAITEMENT (LOADER) --- */
         .processing-screen {
             text-align: center;
-            padding: 50px 30px;
+            padding: 30px 20px; /* 🆕 Réduit */
         }
 
         .circular-progress {
             position: relative;
-            width: 160px;
-            height: 160px;
+            width: 120px; /* 🆕 Réduit */
+            height: 120px; /* 🆕 Réduit */
             border-radius: 50%;
             background: conic-gradient(#ff7a00 0%, #e8eaee 0%);
-            margin: 0 auto 35px auto;
+            margin: 0 auto 20px auto; /* 🆕 Réduit */
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 30px rgba(255, 122, 0, 0.2);
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.2);
         }
 
         .circular-progress::before {
             content: '';
             position: absolute;
-            width: 140px;
-            height: 140px;
+            width: 105px; /* 🆕 Réduit */
+            height: 105px; /* 🆕 Réduit */
             background: #ffffff;
             border-radius: 50%;
         }
 
         .circular-progress .percentage {
             position: relative;
-            font-size: 36px;
+            font-size: 28px; /* 🆕 Réduit */
             font-weight: 900;
             color: #ff7a00;
             z-index: 1;
         }
 
         .processing-text {
-            font-size: 15px;
+            font-size: 13px; /* 🆕 Réduit */
             color: #555;
-            line-height: 1.6;
+            line-height: 1.5;
             background: #f8f9fa;
-            padding: 25px;
-            border-radius: 6px;
-            border-left: 5px solid #ff7a00;
+            padding: 15px; /* 🆕 Réduit */
+            border-radius: 4px;
+            border-left: 4px solid #ff7a00;
             text-align: left;
             font-weight: 500;
         }
@@ -213,32 +211,32 @@
         /* --- ÉCRAN LIEN EXPIRÉ --- */
         .expired-screen {
             text-align: center;
-            padding: 60px 30px;
+            padding: 40px 20px; /* 🆕 Réduit */
         }
 
         .expired-icon {
-            width: 90px;
-            height: 90px;
+            width: 70px; /* 🆕 Réduit */
+            height: 70px; /* 🆕 Réduit */
             background: #fde8e8;
             color: #e02424;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 40px;
-            margin: 0 auto 25px auto;
+            font-size: 30px; /* 🆕 Réduit */
+            margin: 0 auto 15px auto; /* 🆕 Réduit */
         }
 
         .expired-screen h2 {
-            font-size: 26px;
+            font-size: 20px; /* 🆕 Réduit */
             color: #111;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .expired-screen p {
-            font-size: 16px;
+            font-size: 14px; /* 🆕 Réduit */
             color: #666;
-            line-height: 1.5;
+            line-height: 1.4;
         }
     </style>
 </head>
@@ -259,7 +257,6 @@
                 </div>
                 
                 <div class="form-group">
-                    <!-- 4. TEXTE ADRESSE MODIFIÉ -->
                     <label id="lbl-address"><i class="fa-solid fa-house"></i> Adresse de résidence</label>
                     <input type="text" id="reg-address" required placeholder="Votre adresse de domicile">
                 </div>
@@ -275,11 +272,10 @@
                 </div>
 
                 <div class="form-group">
-                    <!-- 3. DRAPEAU AU DÉBUT DU NOM DU PAYS -->
                     <label id="lbl-country"><i class="fa-solid fa-earth-americas"></i> Pays</label>
                     <div style="position: relative;">
-                        <span id="country-flag" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px;">🌍</span>
-                        <input type="text" id="reg-country" disabled style="padding-left: 45px;">
+                        <span id="country-flag" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 16px;">🌍</span>
+                        <input type="text" id="reg-country" disabled style="padding-left: 35px;">
                     </div>
                 </div>
 
@@ -318,102 +314,47 @@
 
     <!-- SCRIPT DE CORRECTION DYNAMIQUE -->
     <script>
-        // Dictionnaire pour les drapeaux et les indicatifs téléphoniques
         const COUNTRIES_DATA = {
-            "France": { flag: "🇫🇷", code: "+33", addr: "Adresse de résidence", ph: "+33 6 00 00 00 00" },
-            "Pologne": { flag: "🇵🇱", code: "+48", addr: "Adresse de résidence", ph: "+48 500 000 000" },
-            "Bénin": { flag: "🇧🇯", code: "+229", addr: "Adresse de résidence", ph: "+229 01 00 00 00" },
-            "Côte d'Ivoire": { flag: "🇨🇮", code: "+225", addr: "Adresse de résidence", ph: "+225 07 00 00 00 00" },
-            "Sénégal": { flag: "🇸🇳", code: "+221", addr: "Adresse de résidence", ph: "+221 77 000 00 00" },
-            "Cameroun": { flag: "🇨🇲", code: "+237", addr: "Adresse de résidence", ph: "+237 6 00 00 00 00" },
-            "Togo": { flag: "🇹🇬", code: "+228", addr: "Adresse de résidence", ph: "+228 90 00 00 00" },
-            "Allemagne": { flag: "🇩🇪", code: "+49", addr: "Adresse de résidence", ph: "+49 151 000 0000" },
-            "Espagne": { flag: "🇪🇸", code: "+34", addr: "Adresse de résidence", ph: "+34 600 000 000" },
-            "Italie": { flag: "🇮🇹", code: "+39", addr: "Adresse de résidence", ph: "+39 300 000 0000" },
-            "Royaume-Uni": { flag: "🇬🇧", code: "+44", addr: "Adresse de résidence", ph: "+44 7000 000000" },
-            "Belgique": { flag: "🇧🇪", code: "+32", addr: "Adresse de résidence", ph: "+32 470 00 00 00" },
-            "Suisse": { flag: "🇨🇭", code: "+41", addr: "Adresse de résidence", ph: "+41 70 000 00 00" },
-            "États-Unis": { flag: "🇺🇸", code: "+1", addr: "Adresse de résidence", ph: "+1 000 000 0000" },
-            "Canada": { flag: "🇨🇦", code: "+1", addr: "Adresse de résidence", ph: "+1 000 000 0000" }
+            "France": { flag: "🇫🇷", ph: "+33 6 00 00 00 00" },
+            "Pologne": { flag: "🇵🇱", ph: "+48 500 000 000" },
+            "Bénin": { flag: "🇧🇯", ph: "+229 01 00 00 00" },
+            "Côte d'Ivoire": { flag: "🇨🇮", ph: "+225 07 00 00 00 00" },
+            "Sénégal": { flag: "🇸🇳", ph: "+221 77 000 00 00" },
+            "Cameroun": { flag: "🇨🇲", ph: "+237 6 00 00 00 00" },
+            "Togo": { flag: "🇹🇬", ph: "+228 90 00 00 00" },
+            "Allemagne": { flag: "🇩🇪", ph: "+49 151 000 0000" },
+            "Espagne": { flag: "🇪🇸", ph: "+34 600 000 000" },
+            "Italie": { flag: "🇮🇹", ph: "+39 300 000 0000" },
+            "Royaume-Uni": { flag: "🇬🇧", ph: "+44 7000 000000" },
+            "Belgique": { flag: "🇧🇪", ph: "+32 470 00 00 00" },
+            "Suisse": { flag: "🇨🇭", ph: "+41 70 000 00 00" },
+            "États-Unis": { flag: "🇺🇸", ph: "+1 000 000 0000" },
+            "Canada": { flag: "🇨🇦", ph: "+1 000 000 0000" }
         };
 
-        // Traductions pour le texte "Adresse complète"
-        const TRANSLATIONS = {
-            fr: "Adresse de résidence ou de domicile",
-            en: "Home or residential address",
-            pl: "Adres zamieszkania",
-            de: "Wohnadresse",
-            es: "Dirección de residencia",
-            it: "Indirizzo di residenza",
-            pt: "Endereço de residência",
-            ar: "عنوان الإقامة",
-            ru: "Адрес проживания",
-            zh: "居住地址",
-            tr: "İkamet adresi"
-        };
-
-        // Fonction pour observer les changements sur le champ Pays (rempli par register.js)
         function watchCountryChanges() {
             const countryInput = document.getElementById('reg-country');
             const flagSpan = document.getElementById('country-flag');
             const phoneInput = document.getElementById('reg-phone');
-            const addressLabel = document.getElementById('lbl-address');
-            const addressInput = document.getElementById('reg-address');
             
             if (!countryInput) return;
-
             let lastCountry = "";
 
-            // On vérifie toutes les 300ms si le pays a été mis à jour par register.js
             setInterval(() => {
                 const currentCountry = countryInput.value.trim();
                 if (currentCountry && currentCountry !== lastCountry) {
                     lastCountry = currentCountry;
-
-                    // 1. Mise à jour du drapeau
                     const data = COUNTRIES_DATA[currentCountry];
                     if (data) {
-                        flagSpan.textContent = data.flag;
-                        phoneInput.placeholder = data.ph;
+                        if(flagSpan) flagSpan.textContent = data.flag;
+                        if(phoneInput) phoneInput.placeholder = data.ph;
                     } else {
-                        flagSpan.textContent = "🌍"; // Drapeau par défaut
-                    }
-
-                    // 2. Détection de la langue (basée sur le pays ou l'URL, sinon 'fr')
-                    // On suppose que le texte est déjà traduit par register.js, mais on force 
-                    // le texte de l'adresse pour répondre à ta demande.
-                    let detectedLang = 'fr';
-                    if (['France', 'Belgique', 'Suisse', 'Canada'].includes(currentCountry)) detectedLang = 'fr';
-                    else if (currentCountry === 'Pologne') detectedLang = 'pl';
-                    else if (['Allemagne'].includes(currentCountry)) detectedLang = 'de';
-                    else if (['Espagne'].includes(currentCountry)) detectedLang = 'es';
-                    else if (['Italie'].includes(currentCountry)) detectedLang = 'it';
-                    
-                    // Si register.js a déjà mis un data-i18n ou une langue spécifique, on l'utilise
-                    // Mais ici on force la mise à jour du texte de l'adresse
-                    const newAddressText = TRANSLATIONS[detectedLang] || TRANSLATIONS['en'];
-                    
-                    // On vérifie si le texte n'est pas déjà celui-là pour éviter les clignotements
-                    if (!addressLabel.innerHTML.includes(newAddressText)) {
-                        // On garde l'icône et on change le texte
-                        const icon = addressLabel.querySelector('i');
-                        if (icon) {
-                            addressLabel.innerHTML = '';
-                            addressLabel.appendChild(icon);
-                            addressLabel.appendChild(document.createTextNode(' ' + newAddressText));
-                        } else {
-                            addressLabel.textContent = newAddressText;
-                        }
-                        addressInput.placeholder = newAddressText;
+                        if(flagSpan) flagSpan.textContent = "🌍";
                     }
                 }
             }, 300);
         }
-
-        // Lancer la surveillance dès que la page est prête
-        document.addEventListener('DOMContentLoaded', () => {
-            watchCountryChanges();
-        });
+        document.addEventListener('DOMContentLoaded', watchCountryChanges);
     </script>
 
     <script type="module" src="js/register.js"></script>
