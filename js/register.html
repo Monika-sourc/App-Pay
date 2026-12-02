@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Younited</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Titillium Web', sans-serif;
+        }
+
+        body {
+            background-color: #dbeafe;
+            background-image: 
+                radial-gradient(circle at 0% 100%, #1e40af 0%, transparent 70%),
+                radial-gradient(circle at 100% 100%, #059669 0%, transparent 70%),
+                radial-gradient(circle at 100% 0%, #3b82f6 0%, transparent 60%),
+                linear-gradient(135deg, #eff6ff 0%, #bfdbfe 50%, #60a5fa 100%);
+            background-attachment: fixed;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .reg-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .reg-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reg-header {
+            background: linear-gradient(135deg, #0a1128 0%, #1c3b70 100%);
+            color: white;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        .reg-header i {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #ff7a00;
+        }
+
+        .reg-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .reg-header p {
+            font-size: 15px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .reg-body {
+            padding: 35px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid #e8eaee;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #ff7a00;
+            background: #fff;
+        }
+
+        .form-group input:disabled {
+            background-color: #eef1f5;
+            color: #666;
+            cursor: not-allowed;
+            border-color: #dcdfe6;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #ff7a00;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 10px;
+            box-shadow: 0 8px 25px rgba(255, 122, 0, 0.35);
+        }
+
+        .btn-submit:hover {
+            background: #e66d00;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* --- ÉCRAN DE TRAITEMENT (LOADER) --- */
+        .processing-screen {
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .circular-progress {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(#ff7a00 0%, #e8eaee 0%);
+            margin: 0 auto 35px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(255, 122, 0, 0.2);
+        }
+
+        .circular-progress::before {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+
+        .circular-progress .percentage {
+            position: relative;
+            font-size: 36px;
+            font-weight: 900;
+            color: #ff7a00;
+            z-index: 1;
+        }
+
+        .processing-text {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #ff7a00;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        /* --- ÉCRAN LIEN EXPIRÉ --- */
+        .expired-screen {
+            text-align: center;
+            padding: 60px 30px;
+        }
+
+        .expired-icon {
+            width: 90px;
+            height: 90px;
+            background: #fde8e8;
+            color: #e02424;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 25px auto;
+        }
+
+        .expired-screen h2 {
+            font-size: 26px;
+            color: #111;
+            margin-bottom: 15px;
+        }
+
+        .expired-screen p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ÉCRAN 1 : FORMULAIRE D'INSCRIPTION -->
+    <div class="reg-container" id="form-screen">
+        <div class="reg-header">
+            <i class="fa-solid fa-building-columns"></i>
+            <h1 id="page-title">Complétez votre inscription</h1>
+            <p id="page-subtitle">Ce lien a été généré par notre service de crédit financier privé. Complétez le formulaire ci-dessous pour soumettre votre demande de prêt au traitement administratif.</p>
+        </div>
+        <div class="reg-body">
+            <form id="registration-form">
+                <div class="form-group">
+                    <label id="lbl-fullname">Nom et prénom</label>
+                    <input type="text" id="reg-fullname" required placeholder="Votre nom complet">
+                </div>
+                
+                <div class="form-group">
+                    <label id="lbl-address">Adresse domiciliaire</label>
+                    <input type="text" id="reg-address" required placeholder="Votre adresse complète">
+                </div>
+
+                <div class="form-group">
+                    <label id="lbl-phone">Numéro de téléphone actif</label>
+                    <input type="tel" id="reg-phone" required placeholder="+229 00 00 00 00">
+                </div>
+
+                <div class="form-group">
+                    <label id="lbl-email">Adresse Gmail</label>
+                    <input type="email" id="reg-email" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label id="lbl-country">Pays</label>
+                    <input type="text" id="reg-country" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label id="lbl-reason">Raison de l'inscription</label>
+                    <textarea id="reg-reason" required placeholder="Expliquez brièvement votre demande..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btn-submit">Terminer mon inscription</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ÉCRAN 2 : TRAITEMENT EN COURS -->
+    <div class="reg-container" id="processing-screen">
+        <div class="processing-screen">
+            <div class="circular-progress" id="progress-circle">
+                <div class="percentage" id="progress-text">0%</div>
+            </div>
+            <div class="processing-text" id="processing-message">
+                Votre inscription a bien été enregistrée. Elle est actuellement en cours de traitement par notre service administratif. Vous recevrez un email à votre adresse Gmail dès que votre dossier aura été traité et que vos identifiants de connexion seront disponibles. Merci pour votre confiance et votre patience.
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉCRAN 3 : LIEN EXPIRÉ -->
+    <div class="reg-container" id="expired-screen">
+        <div class="expired-screen">
+            <div class="expired-icon">
+                <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <h2 id="expired-title">Lien expiré</h2>
+            <p id="expired-desc">Ce lien d'inscription a déjà été utilisé ou a été révoqué. Il ne peut plus être utilisé pour une nouvelle inscription.</p>
+        </div>
+    </div>
+
+    <script type="module" src="js/register.js"></script>
+</body>
+</html>
