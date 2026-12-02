@@ -317,7 +317,12 @@ async function sendEmailRequest(payload) {
                 signal: controller.signal
             });
             clearTimeout(timeoutId);
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            
+            // 🆕 Si la réponse n'est pas OK, on lit le message d'erreur exact de l'API
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`HTTP ${response.status} - ${errorText}`);
+            }
             return await response.json();
         } catch (error) {
             clearTimeout(timeoutId);
@@ -330,10 +335,9 @@ async function sendEmailRequest(payload) {
     } catch (err) {
         console.warn("⚠️ API Primaire échouée:", err.message);
         
-        // Si l'API principale refuse le format (400), on ne tente pas l'API de secours 
-        // car elle est réservée aux emails de bienvenue.
+        // Si c'est une erreur 400, on arrête tout et on affiche l'erreur exacte.
         if (err.message.includes('400')) {
-            throw new Error("Format d'email refusé par l'API principale.");
+            throw err; 
         }
         
         console.warn("Tentative sur l'API de secours...");
@@ -367,7 +371,7 @@ export async function sendRegistrationLinkEmail(client, registrationLink) {
         </div>
     `;
 
-    // 🆕 FORMAT EXACT (identique à emails.js)
+    // 🆕 FORMAT EXACT
     const payload = {
         to: client.email,
         subject: t.subjLink,
