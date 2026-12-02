@@ -27,7 +27,238 @@ import { BANKS_BY_COUNTRY, getBankLogoUrl } from './banks.js';
 let currentAdmin = null;
 let allLinks = [];
 let unsubLinksListener = null;
-let editingLinkToken = null; // 🆕 Pour savoir si on est en mode édition
+let editingLinkToken = null; // Pour savoir si on est en mode édition
+
+// --- 🆕 LISTE COMPLÈTE DES PAYS (Récupérée de admin.js) ---
+const COUNTRY_LIST = [
+    { name: "Afghanistan", flag: "🇦🇫" }, { name: "Afrique du Sud", flag: "🇿🇦" },
+    { name: "Albanie", flag: "🇦🇱" }, { name: "Algérie", flag: "🇩🇿" },
+    { name: "Allemagne", flag: "🇩🇪" }, { name: "Andorre", flag: "🇦🇩" },
+    { name: "Angola", flag: "🇦🇴" }, { name: "Arabie Saoudite", flag: "🇸🇦" },
+    { name: "Argentine", flag: "🇦🇷" }, { name: "Arménie", flag: "🇦🇲" },
+    { name: "Australie", flag: "🇦🇺" }, { name: "Autriche", flag: "🇦🇹" },
+    { name: "Azerbaïdjan", flag: "🇦🇿" }, { name: "Bahamas", flag: "🇧🇸" },
+    { name: "Bahreïn", flag: "🇧🇭" }, { name: "Bangladesh", flag: "🇧🇩" },
+    { name: "Barbade", flag: "🇧🇧" }, { name: "Belgique", flag: "🇧🇪" },
+    { name: "Belize", flag: "🇧🇿" }, { name: "Bénin", flag: "🇧🇯" },
+    { name: "Bhoutan", flag: "🇧🇹" }, { name: "Biélorussie", flag: "🇧🇾" },
+    { name: "Birmanie", flag: "🇲🇲" }, { name: "Bolivie", flag: "🇧🇴" },
+    { name: "Bosnie-Herzégovine", flag: "🇧🇦" }, { name: "Botswana", flag: "🇧🇼" },
+    { name: "Brésil", flag: "🇧🇷" }, { name: "Brunei", flag: "🇧🇳" },
+    { name: "Bulgarie", flag: "🇧🇬" }, { name: "Burkina Faso", flag: "🇧🇫" },
+    { name: "Burundi", flag: "🇧🇮" }, { name: "Cambodge", flag: "🇰🇭" },
+    { name: "Cameroun", flag: "🇨🇲" }, { name: "Canada", flag: "🇨🇦" },
+    { name: "Cap-Vert", flag: "🇨🇻" }, { name: "Chili", flag: "🇨🇱" },
+    { name: "Chine", flag: "🇨🇳" }, { name: "Chypre", flag: "🇨🇾" },
+    { name: "Colombie", flag: "🇨🇴" }, { name: "Comores", flag: "🇰🇲" },
+    { name: "Congo", flag: "🇨🇬" }, { name: "Corée du Sud", flag: "🇰🇷" },
+    { name: "Costa Rica", flag: "🇨🇷" }, { name: "Côte d'Ivoire", flag: "🇨🇮" },
+    { name: "Croatie", flag: "🇭🇷" }, { name: "Cuba", flag: "🇨🇺" },
+    { name: "Danemark", flag: "🇩🇰" }, { name: "Djibouti", flag: "🇩🇯" },
+    { name: "Égypte", flag: "🇪🇬" }, { name: "Émirats Arabes Unis", flag: "🇦🇪" },
+    { name: "Équateur", flag: "🇪🇨" }, { name: "Espagne", flag: "🇪🇸" },
+    { name: "Estonie", flag: "🇪🇪" }, { name: "États-Unis", flag: "🇺🇸" },
+    { name: "Éthiopie", flag: "🇪🇹" }, { name: "Finlande", flag: "🇫🇮" },
+    { name: "France", flag: "🇫🇷" }, { name: "Gabon", flag: "🇬🇦" },
+    { name: "Gambie", flag: "🇬🇲" }, { name: "Géorgie", flag: "🇬🇪" },
+    { name: "Ghana", flag: "🇬🇭" }, { name: "Grèce", flag: "🇬🇷" },
+    { name: "Guatemala", flag: "🇬🇹" }, { name: "Guinée", flag: "🇬🇳" },
+    { name: "Guinée-Bissau", flag: "🇬🇼" }, { name: "Guyana", flag: "🇬🇾" },
+    { name: "Haïti", flag: "🇭🇹" }, { name: "Honduras", flag: "🇭🇳" },
+    { name: "Hongrie", flag: "🇭🇺" }, { name: "Inde", flag: "🇮🇳" },
+    { name: "Indonésie", flag: "🇮🇩" }, { name: "Irak", flag: "🇮🇶" },
+    { name: "Iran", flag: "🇮🇷" }, { name: "Irlande", flag: "🇮🇪" },
+    { name: "Islande", flag: "🇮🇸" }, { name: "Israël", flag: "🇮🇱" },
+    { name: "Italie", flag: "🇮🇹" }, { name: "Jamaïque", flag: "🇯🇲" },
+    { name: "Japon", flag: "🇯🇵" }, { name: "Jordanie", flag: "🇯🇴" },
+    { name: "Kazakhstan", flag: "🇰🇿" }, { name: "Kenya", flag: "🇰🇪" },
+    { name: "Koweït", flag: "🇰🇼" }, { name: "Laos", flag: "🇱🇦" },
+    { name: "Lesotho", flag: "🇱🇸" }, { name: "Lettonie", flag: "🇱🇻" },
+    { name: "Liban", flag: "🇱🇧" }, { name: "Libéria", flag: "🇱🇷" },
+    { name: "Libye", flag: "🇱🇾" }, { name: "Liechtenstein", flag: "🇱🇮" },
+    { name: "Lituanie", flag: "🇱🇹" }, { name: "Luxembourg", flag: "🇱🇺" },
+    { name: "Macédoine du Nord", flag: "🇲🇰" }, { name: "Madagascar", flag: "🇲🇬" },
+    { name: "Malaisie", flag: "🇲🇾" }, { name: "Malawi", flag: "🇲🇼" },
+    { name: "Mali", flag: "🇲🇱" }, { name: "Malte", flag: "🇲🇹" },
+    { name: "Maroc", flag: "🇲🇦" }, { name: "Maurice", flag: "🇲🇺" },
+    { name: "Mauritanie", flag: "🇲🇷" }, { name: "Mexique", flag: "🇲🇽" },
+    { name: "Moldavie", flag: "🇲🇩" }, { name: "Monaco", flag: "🇲🇨" },
+    { name: "Mongolie", flag: "🇲🇳" }, { name: "Monténégro", flag: "🇲🇪" },
+    { name: "Mozambique", flag: "🇲🇿" }, { name: "Namibie", flag: "🇳🇦" },
+    { name: "Népal", flag: "🇳🇵" }, { name: "Nicaragua", flag: "🇳🇮" },
+    { name: "Niger", flag: "🇳🇪" }, { name: "Nigéria", flag: "🇳🇬" },
+    { name: "Norvège", flag: "🇳🇴" }, { name: "Nouvelle-Zélande", flag: "🇳🇿" },
+    { name: "Oman", flag: "🇴🇲" }, { name: "Ouganda", flag: "🇺🇬" },
+    { name: "Ouzbékistan", flag: "🇺🇿" }, { name: "Pakistan", flag: "🇵🇰" },
+    { name: "Palestine", flag: "🇵🇸" }, { name: "Panama", flag: "🇵🇦" },
+    { name: "Paraguay", flag: "🇵🇾" }, { name: "Pays-Bas", flag: "🇳🇱" },
+    { name: "Pérou", flag: "🇵🇪" }, { name: "Philippines", flag: "🇵🇭" },
+    { name: "Pologne", flag: "🇵🇱" }, { name: "Portugal", flag: "🇵🇹" },
+    { name: "Qatar", flag: "🇶🇦" }, { name: "République Démocratique du Congo", flag: "🇨🇩" },
+    { name: "République Dominicaine", flag: "🇩🇴" }, { name: "République Tchèque", flag: "🇨🇿" },
+    { name: "Roumanie", flag: "🇷🇴" }, { name: "Royaume-Uni", flag: "🇬🇧" },
+    { name: "Russie", flag: "🇷🇺" }, { name: "Rwanda", flag: "🇷🇼" },
+    { name: "Sénégal", flag: "🇸🇳" }, { name: "Serbie", flag: "🇷🇸" },
+    { name: "Seychelles", flag: "🇸🇨" }, { name: "Sierra Leone", flag: "🇸🇱" },
+    { name: "Singapour", flag: "🇸🇬" }, { name: "Slovaquie", flag: "🇸🇰" },
+    { name: "Slovénie", flag: "🇸🇮" }, { name: "Somalie", flag: "🇸🇴" },
+    { name: "Soudan", flag: "🇸🇩" }, { name: "Sri Lanka", flag: "🇱🇰" },
+    { name: "Suède", flag: "🇸🇪" }, { name: "Suisse", flag: "🇨🇭" },
+    { name: "Suriname", flag: "🇸🇷" }, { name: "Syrie", flag: "🇸🇾" },
+    { name: "Tanzanie", flag: "🇹🇿" }, { name: "Tchad", flag: "🇹🇩" },
+    { name: "Thaïlande", flag: "🇹🇭" }, { name: "Togo", flag: "🇹🇬" },
+    { name: "Tunisie", flag: "🇹🇳" }, { name: "Turquie", flag: "🇹🇷" },
+    { name: "Ukraine", flag: "🇺🇦" }, { name: "Uruguay", flag: "🇺🇾" },
+    { name: "Venezuela", flag: "🇻🇪" }, { name: "Vietnam", flag: "🇻🇳" },
+    { name: "Yémen", flag: "🇾🇪" }, { name: "Zambie", flag: "🇿🇲" },
+    { name: "Zimbabwe", flag: "🇿🇼" }
+];
+
+// --- 🆕 LISTE COMPLÈTE DES DEVISES (Récupérée de admin.js) ---
+const CURRENCY_LIST = [
+    { value: "zł", label: "zł - Zloty polonais", group: "🌍 Devises principales" },
+    { value: "€", label: "€ - Euro", group: "🌍 Devises principales" },
+    { value: "$", label: "$ - Dollar américain", group: "🌍 Devises principales" },
+    { value: "£", label: "£ - Livre sterling", group: "🌍 Devises principales" },
+    { value: "CHF", label: "CHF - Franc suisse", group: "🌍 Devises principales" },
+    { value: "¥", label: "¥ - Yen japonais", group: "🌍 Devises principales" },
+    { value: "¥ CNY", label: "¥ - Yuan chinois (CNY)", group: "🌍 Devises principales" },
+    { value: "CAD", label: "CAD - Dollar canadien", group: "🌍 Devises principales" },
+    { value: "AUD", label: "AUD - Dollar australien", group: "🌍 Devises principales" },
+    { value: "NZD", label: "NZD - Dollar néo-zélandais", group: "🌍 Devises principales" },
+    { value: "RUB", label: "₽ - Rouble russe (RUB)", group: "🇪🇺 Europe" },
+    { value: "UAH", label: "₴ - Hryvnia ukrainienne (UAH)", group: "🇪🇺 Europe" },
+    { value: "BYN", label: "Br - Rouble biélorusse (BYN)", group: "🇪🇺 Europe" },
+    { value: "TRY", label: "₺ - Livre turque (TRY)", group: "🇪🇺 Europe" },
+    { value: "SEK", label: "kr - Couronne suédoise (SEK)", group: "🇪🇺 Europe" },
+    { value: "NOK", label: "kr - Couronne norvégienne (NOK)", group: "🇪🇺 Europe" },
+    { value: "DKK", label: "kr - Couronne danoise (DKK)", group: "🇪🇺 Europe" },
+    { value: "ISK", label: "kr - Couronne islandaise (ISK)", group: "🇪🇺 Europe" },
+    { value: "CZK", label: "Kč - Couronne tchèque (CZK)", group: "🇪🇺 Europe" },
+    { value: "HUF", label: "Ft - Forint hongrois (HUF)", group: "🇪🇺 Europe" },
+    { value: "RON", label: "lei - Leu roumain (RON)", group: "🇪🇺 Europe" },
+    { value: "BGN", label: "лв - Lev bulgare (BGN)", group: "🇪🇺 Europe" },
+    { value: "RSD", label: "дин - Dinar serbe (RSD)", group: "🇪🇺 Europe" },
+    { value: "BAM", label: "KM - Mark convertible (BAM)", group: "🇪🇺 Europe" },
+    { value: "MKD", label: "ден - Denar macédonien (MKD)", group: "🇪🇺 Europe" },
+    { value: "ALL", label: "L - Lek albanais (ALL)", group: "🇪🇺 Europe" },
+    { value: "MDL", label: "L - Leu moldave (MDL)", group: "🇪🇺 Europe" },
+    { value: "GEL", label: "₾ - Lari géorgien (GEL)", group: "🇪🇺 Europe" },
+    { value: "AMD", label: "֏ - Dram arménien (AMD)", group: "🇪🇺 Europe" },
+    { value: "AZN", label: "₼ - Manat azerbaïdjanais (AZN)", group: "🇪🇺 Europe" },
+    { value: "MXN", label: "$ - Peso mexicain (MXN)", group: "🌎 Amérique" },
+    { value: "BRL", label: "R$ - Réal brésilien (BRL)", group: "🌎 Amérique" },
+    { value: "ARS", label: "$ - Peso argentin (ARS)", group: "🌎 Amérique" },
+    { value: "CLP", label: "$ - Peso chilien (CLP)", group: "🌎 Amérique" },
+    { value: "COP", label: "$ - Peso colombien (COP)", group: "🌎 Amérique" },
+    { value: "PEN", label: "S/ - Sol péruvien (PEN)", group: "🌎 Amérique" },
+    { value: "BOB", label: "Bs. - Boliviano (BOB)", group: "🌎 Amérique" },
+    { value: "PYG", label: "₲ - Guaraní paraguayen (PYG)", group: "🌎 Amérique" },
+    { value: "UYU", label: "$U - Peso uruguayen (UYU)", group: "🌎 Amérique" },
+    { value: "VES", label: "Bs. - Bolívar vénézuélien (VES)", group: "🌎 Amérique" },
+    { value: "CRC", label: "₡ - Colón costaricien (CRC)", group: "🌎 Amérique" },
+    { value: "GTQ", label: "Q - Quetzal guatémaltèque (GTQ)", group: "🌎 Amérique" },
+    { value: "HNL", label: "L - Lempira hondurien (HNL)", group: "🌎 Amérique" },
+    { value: "NIO", label: "C$ - Córdoba nicaraguayen (NIO)", group: "🌎 Amérique" },
+    { value: "PAB", label: "B/. - Balboa panaméen (PAB)", group: "🌎 Amérique" },
+    { value: "DOP", label: "RD$ - Peso dominicain (DOP)", group: "🌎 Amérique" },
+    { value: "CUP", label: "$ - Peso cubain (CUP)", group: "🌎 Amérique" },
+    { value: "HTG", label: "G - Gourde haïtienne (HTG)", group: "🌎 Amérique" },
+    { value: "JMD", label: "J$ - Dollar jamaïcain (JMD)", group: "🌎 Amérique" },
+    { value: "TTD", label: "TT$ - Dollar trinidadien (TTD)", group: "🌎 Amérique" },
+    { value: "BBD", label: "Bds$ - Dollar barbadien (BBD)", group: "🌎 Amérique" },
+    { value: "BSD", label: "B$ - Dollar bahaméen (BSD)", group: "🌎 Amérique" },
+    { value: "BZD", label: "BZ$ - Dollar bélizien (BZD)", group: "🌎 Amérique" },
+    { value: "XCD", label: "EC$ - Dollar des Caraïbes orientales (XCD)", group: "🌎 Amérique" },
+    { value: "SRD", label: "$ - Dollar surinamais (SRD)", group: "🌎 Amérique" },
+    { value: "GYD", label: "G$ - Dollar guyanien (GYD)", group: "🌎 Amérique" },
+    { value: "INR", label: "₹ - Roupie indienne (INR)", group: "🌏 Asie" },
+    { value: "PKR", label: "₨ - Roupie pakistanaise (PKR)", group: "🌏 Asie" },
+    { value: "BDT", label: "৳ - Taka bangladais (BDT)", group: "🌏 Asie" },
+    { value: "LKR", label: "රු - Roupie srilankaise (LKR)", group: "🌏 Asie" },
+    { value: "NPR", label: "रू - Roupie népalaise (NPR)", group: "🌏 Asie" },
+    { value: "BTN", label: "Nu. - Ngultrum bhoutanais (BTN)", group: "🌏 Asie" },
+    { value: "MMK", label: "K - Kyat birman (MMK)", group: "🌏 Asie" },
+    { value: "THB", label: "฿ - Baht thaïlandais (THB)", group: "🌏 Asie" },
+    { value: "VND", label: "₫ - Dong vietnamien (VND)", group: "🌏 Asie" },
+    { value: "PHP", label: "₱ - Peso philippin (PHP)", group: "🌏 Asie" },
+    { value: "IDR", label: "Rp - Roupie indonésienne (IDR)", group: "🌏 Asie" },
+    { value: "MYR", label: "RM - Ringgit malaisien (MYR)", group: "🌏 Asie" },
+    { value: "SGD", label: "S$ - Dollar singapourien (SGD)", group: "🌏 Asie" },
+    { value: "HKD", label: "HK$ - Dollar de Hong Kong (HKD)", group: "🌏 Asie" },
+    { value: "TWD", label: "NT$ - Nouveau dollar taïwanais (TWD)", group: "🌏 Asie" },
+    { value: "MOP", label: "MOP$ - Pataca macanaise (MOP)", group: "🌏 Asie" },
+    { value: "KRW", label: "₩ - Won sud-coréen (KRW)", group: "🌏 Asie" },
+    { value: "KHR", label: "៛ - Riel cambodgien (KHR)", group: "🌏 Asie" },
+    { value: "LAK", label: "₭ - Kip laotien (LAK)", group: "🌏 Asie" },
+    { value: "BND", label: "B$ - Dollar brunéien (BND)", group: "🌏 Asie" },
+    { value: "MVR", label: "Rf - Rufiyaa maldivienne (MVR)", group: "🌏 Asie" },
+    { value: "MNT", label: "₮ - Tugrik mongol (MNT)", group: "🌏 Asie" },
+    { value: "KZT", label: "₸ - Tenge kazakh (KZT)", group: "🌏 Asie" },
+    { value: "UZS", label: "soʻm - Sum ouzbek (UZS)", group: "🌏 Asie" },
+    { value: "SAR", label: "﷼ - Riyal saoudien (SAR)", group: "🕌 Moyen-Orient" },
+    { value: "AED", label: "د.إ - Dirham des Émirats (AED)", group: "🕌 Moyen-Orient" },
+    { value: "QAR", label: "ر.ق - Riyal qatari (QAR)", group: "🕌 Moyen-Orient" },
+    { value: "KWD", label: "د.ك - Dinar koweïtien (KWD)", group: "🕌 Moyen-Orient" },
+    { value: "BHD", label: "د.ب - Dinar bahreïni (BHD)", group: "🕌 Moyen-Orient" },
+    { value: "OMR", label: "ر.ع. - Rial omanais (OMR)", group: "🕌 Moyen-Orient" },
+    { value: "JOD", label: "د.أ - Dinar jordanien (JOD)", group: "🕌 Moyen-Orient" },
+    { value: "LBP", label: "ل.ل - Livre libanaise (LBP)", group: "🕌 Moyen-Orient" },
+    { value: "ILS", label: "₪ - Shekel israélien (ILS)", group: "🕌 Moyen-Orient" },
+    { value: "IQD", label: "ع.د - Dinar irakien (IQD)", group: "🕌 Moyen-Orient" },
+    { value: "SYP", label: "£S - Livre syrienne (SYP)", group: "🕌 Moyen-Orient" },
+    { value: "YER", label: "﷼ - Rial yéménite (YER)", group: "🕌 Moyen-Orient" },
+    { value: "IRR", label: "﷼ - Rial iranien (IRR)", group: "🕌 Moyen-Orient" },
+    { value: "AFN", label: "؋ - Afghani afghan (AFN)", group: "🕌 Moyen-Orient" },
+    { value: "NGN", label: "₦ - Naira nigérian (NGN)", group: "🌍 Afrique" },
+    { value: "GHS", label: "₵ - Cedi ghanéen (GHS)", group: "🌍 Afrique" },
+    { value: "KES", label: "KSh - Shilling kényan (KES)", group: "🌍 Afrique" },
+    { value: "ZAR", label: "R - Rand sud-africain (ZAR)", group: "🌍 Afrique" },
+    { value: "MAD", label: "د.م. - Dirham marocain (MAD)", group: "🌍 Afrique" },
+    { value: "DZD", label: "د.ج - Dinar algérien (DZD)", group: "🌍 Afrique" },
+    { value: "TND", label: "د.ت - Dinar tunisien (TND)", group: "🌍 Afrique" },
+    { value: "EGP", label: "E£ - Livre égyptienne (EGP)", group: "🌍 Afrique" },
+    { value: "FCFA", label: "FCFA - Franc CFA (XOF/XAF)", group: "🌍 Afrique" },
+    { value: "ETB", label: "Br - Birr éthiopien (ETB)", group: "🌍 Afrique" },
+    { value: "UGX", label: "USh - Shilling ougandais (UGX)", group: "🌍 Afrique" },
+    { value: "TZS", label: "TSh - Shilling tanzanien (TZS)", group: "🌍 Afrique" },
+    { value: "RWF", label: "FRw - Franc rwandais (RWF)", group: "🌍 Afrique" },
+    { value: "BIF", label: "FBu - Franc burundais (BIF)", group: "🌍 Afrique" },
+    { value: "CDF", label: "FC - Franc congolais (CDF)", group: "🌍 Afrique" },
+    { value: "AOA", label: "Kz - Kwanza angolais (AOA)", group: "🌍 Afrique" },
+    { value: "MZN", label: "MT - Metical mozambicain (MZN)", group: "🌍 Afrique" },
+    { value: "ZMW", label: "ZK - Kwacha zambien (ZMW)", group: "🌍 Afrique" },
+    { value: "ZWL", label: "Z$ - Dollar zimbabwéen (ZWL)", group: "🌍 Afrique" },
+    { value: "BWP", label: "P - Pula botswanais (BWP)", group: "🌍 Afrique" },
+    { value: "NAD", label: "N$ - Dollar namibien (NAD)", group: "🌍 Afrique" },
+    { value: "SZL", label: "E - Lilangeni swazi (SZL)", group: "🌍 Afrique" },
+    { value: "LSL", label: "L - Loti lesothan (LSL)", group: "🌍 Afrique" },
+    { value: "MWK", label: "MK - Kwacha malawite (MWK)", group: "🌍 Afrique" },
+    { value: "MGA", label: "Ar - Ariary malgache (MGA)", group: "🌍 Afrique" },
+    { value: "MUR", label: "₨ - Roupie mauricienne (MUR)", group: "🌍 Afrique" },
+    { value: "SCR", label: "₨ - Roupie seychelloise (SCR)", group: "🌍 Afrique" },
+    { value: "KMF", label: "CF - Franc comorien (KMF)", group: "🌍 Afrique" },
+    { value: "DJF", label: "Fdj - Franc djiboutien (DJF)", group: "🌍 Afrique" },
+    { value: "SOS", label: "Sh - Shilling somalien (SOS)", group: "🌍 Afrique" },
+    { value: "SDG", label: "ج.س. - Livre soudanaise (SDG)", group: "🌍 Afrique" },
+    { value: "LYD", label: "ل.د - Dinar libyen (LYD)", group: "🌍 Afrique" },
+    { value: "MRU", label: "UM - Ouguiya mauritanien (MRU)", group: "🌍 Afrique" },
+    { value: "GMD", label: "D - Dalasi gambien (GMD)", group: "🌍 Afrique" },
+    { value: "GNF", label: "FG - Franc guinéen (GNF)", group: "🌍 Afrique" },
+    { value: "SLE", label: "Le - Leone sierra-léonais (SLE)", group: "🌍 Afrique" },
+    { value: "LRD", label: "L$ - Dollar libérien (LRD)", group: "🌍 Afrique" },
+    { value: "CVE", label: "$ - Escudo cap-verdien (CVE)", group: "🌍 Afrique" },
+    { value: "STN", label: "Db - Dobra santoméen (STN)", group: "🌍 Afrique" },
+    { value: "ERN", label: "Nfk - Nakfa érythréen (ERN)", group: "🌍 Afrique" },
+    { value: "SSP", label: "£ - Livre sud-soudanaise (SSP)", group: "🌍 Afrique" },
+    { value: "FJD", label: "FJ$ - Dollar fidjien (FJD)", group: "🌊 Océanie" },
+    { value: "PGK", label: "K - Kina papou-néo-guinéen (PGK)", group: "🌊 Océanie" },
+    { value: "WST", label: "WS$ - Tala samoan (WST)", group: "🌊 Océanie" },
+    { value: "TOP", label: "T$ - Pa'anga tongien (TOP)", group: "🌊 Océanie" },
+    { value: "VUV", label: "VT - Vatu vanuatais (VUV)", group: "🌊 Océanie" },
+    { value: "SBD", label: "SI$ - Dollar des Îles Salomon (SBD)", group: "🌊 Océanie" },
+    { value: "XPF", label: "₣ - Franc pacifique (XPF)", group: "🌊 Océanie" }
+];
 
 // --- GÉNÉRATION D'ID ET UTILITAIRES ---
 function generateId() {
@@ -51,7 +282,7 @@ function generateCardDetails() {
 
 function generateIbanDetails(countryName) {
     const rand = (len) => Math.floor(Math.random() * Math.pow(10, len)).toString().padStart(len, '0');
-    const countryPrefixMap = { "Pologne": "PL", "France": "FR", "Allemagne": "DE", "Espagne": "ES", "Italie": "IT", "Royaume-Uni": "GB", "Belgique": "BE", "Suisse": "CH", "Israël": "IL", "États-Unis": "US", "Canada": "CA", "Bénin": "BJ", "Côte d'Ivoire": "CI", "Sénégal": "SN", "Cameroun": "CM", "Togo": "TG" };
+    const countryPrefixMap = { "Pologne": "PL", "France": "FR", "Allemagne": "DE", "Espagne": "ES", "Italie": "IT", "Royaume-Uni": "GB", "Belgique": "BE", "Suisse": "CH", "Israël": "IL", "États-Unis": "US", "Canada": "CA", "Bénin": "BJ", "Côte d'Ivoire": "CI", "Sénégal": "SN", "Cameroun": "CM", "Togo": "TG", "Maroc": "MA", "Tunisie": "TN", "Algérie": "DZ", "Égypte": "EG", "Nigéria": "NG", "Ghana": "GH", "Afrique du Sud": "ZA", "Kenya": "KE", "Chine": "CN", "Japon": "JP", "Inde": "IN", "Brésil": "BR", "Argentine": "AR", "Mexique": "MX", "Australie": "AU", "Nouvelle-Zélande": "NZ", "Russie": "RU", "Turquie": "TR", "Pays-Bas": "NL", "Portugal": "PT", "Suède": "SE", "Norvège": "NO", "Danemark": "DK", "Finlande": "FI", "Irlande": "IE", "Autriche": "AT", "Grèce": "GR" };
     const prefix = countryPrefixMap[countryName] || "FR"; 
     const iban = `${prefix}${rand(2)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)}`;
     const swift = `WBKP${prefix}PP${rand(3)}`;
@@ -69,6 +300,23 @@ function showToast(message, type = 'success') {
     setTimeout(() => toast.remove(), 5000);
 }
 
+// Fonction pour générer les options du select Devise
+function buildCurrencyOptionsHTML(selectedCurrency) {
+    const groups = {};
+    CURRENCY_LIST.forEach(c => {
+        const g = c.group || 'Autres';
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(c);
+    });
+
+    return Object.entries(groups).map(([groupName, currencies]) => {
+        const options = currencies.map(c =>
+            `<option value="${c.value}" ${selectedCurrency === c.value ? 'selected' : ''}>${c.label}</option>`
+        ).join('');
+        return `<optgroup label="${groupName}">${options}</optgroup>`;
+    }).join('');
+}
+
 // ============================================================
 // INJECTION DE L'INTERFACE DANS L'ADMINISTRATION
 // ============================================================
@@ -76,7 +324,6 @@ function injectAdminUI() {
     const container = document.querySelector('.admin-container');
     if (!container) return;
 
-    // Si l'interface a déjà été injectée, on ne le refait pas
     if (document.getElementById('registration-card')) return;
 
     const cardHTML = `
@@ -129,18 +376,14 @@ function injectAdminUI() {
                             <label>Pays</label>
                             <select id="l-country" required>
                                 <option value="">-- Sélectionner --</option>
-                                ${Object.keys(BANKS_BY_COUNTRY).map(c => `<option value="${c}">${c}</option>`).join('')}
+                                ${COUNTRY_LIST.map(c => `<option value="${c.name}" data-flag="${c.flag}">${c.flag} ${c.name}</option>`).join('')}
                             </select>
                         </div>
                         <div class="form-group">
                             <label>Devise</label>
                             <select id="l-currency" required>
-                                <option value="zł">zł</option>
-                                <option value="€">€</option>
-                                <option value="$">$</option>
-                                <option value="£">£</option>
-                                <option value="CHF">CHF</option>
-                                <option value="CAD">CAD</option>
+                                <option value="">-- Sélectionner --</option>
+                                ${buildCurrencyOptionsHTML('')}
                             </select>
                         </div>
                     </div>
@@ -207,19 +450,23 @@ function injectAdminUI() {
         resetForm();
     });
 
+    // Mise à jour des banques quand le pays change
     document.getElementById('l-country').addEventListener('change', (e) => {
         const country = e.target.value;
         const bankSelect = document.getElementById('l-bank');
         bankSelect.innerHTML = '<option value="">-- Sélectionner --</option>';
+        
         if (BANKS_BY_COUNTRY[country]) {
             BANKS_BY_COUNTRY[country].forEach(bank => {
                 bankSelect.innerHTML += `<option value="${bank.domain}" data-name="${bank.name}">${bank.name}</option>`;
             });
+        } else {
+            // Si le pays n'a pas de banque spécifique, on met un fallback
+            bankSelect.innerHTML += `<option value="international-bank" data-name="Banque Internationale">Banque Internationale</option>`;
         }
     });
 
     document.getElementById('btn-cancel-edit').addEventListener('click', resetForm);
-
     document.getElementById('create-link-form').addEventListener('submit', handleCreateLink);
 }
 
@@ -263,10 +510,15 @@ async function handleCreateLink(e) {
         let bankLogo = '';
         try { bankLogo = getBankLogoUrl(bankDomain) || ''; } catch (e) { console.warn("Logo error", e); }
 
+        // Récupération du drapeau du pays
+        const countryOption = document.querySelector(`#l-country option[value="${country}"]`);
+        const countryFlag = countryOption ? countryOption.dataset.flag : '';
+
         const linkData = {
             fullname: String(fullname),
             email: String(email),
             country: String(country),
+            countryFlag: String(countryFlag),
             currency: String(currency),
             language: String(language),
             pin: String(pin),
@@ -277,12 +529,10 @@ async function handleCreateLink(e) {
         };
 
         if (editingLinkToken) {
-            // 🆕 MODE MODIFICATION
             await updateDoc(doc(db, 'registration_links', editingLinkToken), linkData);
             showToast("Lien modifié avec succès !", 'success');
             resetForm();
         } else {
-            // MODE CRÉATION
             const token = generateId(); 
             const linkUrl = `${window.location.origin}/register.html?token=${token}`;
 
@@ -298,7 +548,11 @@ async function handleCreateLink(e) {
             
             showToast("Lien généré avec succès !", 'success');
             e.target.reset();
-            
+            document.getElementById('l-bank').innerHTML = '<option value="">-- Sélectionner --</option>';
+            if (BANKS_BY_COUNTRY['France']) {
+                BANKS_BY_COUNTRY['France'].forEach(b => document.getElementById('l-bank').innerHTML += `<option value="${b.domain}" data-name="${b.name}">${b.name}</option>`);
+            }
+
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(linkUrl).catch(() => {});
             }
@@ -313,38 +567,38 @@ async function handleCreateLink(e) {
     }
 }
 
-// 🆕 FONCTION POUR REMPLIR LE FORMULAIRE EN MODE ÉDITION
 window.handleEditLink = function(token) {
     const link = allLinks.find(l => l.token === token);
     if (!link || link.status !== 'pending') return;
 
     editingLinkToken = token;
 
-    // Remplir les champs
     document.getElementById('l-fullname').value = link.fullname || '';
     document.getElementById('l-email').value = link.email || '';
-    document.getElementById('l-country').value = link.country || '';
     
-    // Mettre à jour la liste des banques selon le pays
+    const countrySelect = document.getElementById('l-country');
+    countrySelect.value = link.country || '';
+    
     const bankSelect = document.getElementById('l-bank');
     bankSelect.innerHTML = '<option value="">-- Sélectionner --</option>';
     if (BANKS_BY_COUNTRY[link.country]) {
         BANKS_BY_COUNTRY[link.country].forEach(bank => {
             bankSelect.innerHTML += `<option value="${bank.domain}" data-name="${bank.name}">${bank.name}</option>`;
         });
+    } else {
+        bankSelect.innerHTML += `<option value="international-bank" data-name="Banque Internationale">Banque Internationale</option>`;
     }
+    
     document.getElementById('l-currency').value = link.currency || 'zł';
     document.getElementById('l-language').value = link.language || '';
     document.getElementById('l-pin').value = link.pin || '';
     document.getElementById('l-activation').value = link.activationCode || '';
     bankSelect.value = link.bankDomain || '';
 
-    // Changer les textes
     document.getElementById('create-link-title').innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Modifier le lien de ${link.fullname}`;
     document.getElementById('btn-submit-link').innerHTML = 'Enregistrer les modifications';
     document.getElementById('btn-cancel-edit').style.display = 'inline-block';
 
-    // Remonter en haut pour voir le formulaire
     document.getElementById('create-link-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
@@ -379,7 +633,6 @@ function loadLinks() {
 
             let buttons = '';
             if (isPending) {
-                // 🆕 3 BOUTONS POUR LES LIENS EN ATTENTE
                 buttons = `
                     <button class="btn-send-link" onclick="window.handleSendLink('${link.token}')" style="background: #0ea5e9; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; width: 100%;"><i class="fa-solid fa-paper-plane"></i> Envoyer</button>
                     <button class="btn-edit-link" onclick="window.handleEditLink('${link.token}')" style="background: #f59e0b; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; width: 100%;"><i class="fa-solid fa-pen"></i> Modifier</button>
@@ -400,7 +653,7 @@ function loadLinks() {
                 <div style="background: white; border: 1px solid #e8eaee; border-radius: 8px; padding: 15px; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
                     <div>
                         <div style="font-size: 16px; font-weight: bold; color: #111;">${link.fullname} <span style="font-size: 13px; color: #666; font-weight: normal;">(${link.email})</span></div>
-                        <div style="font-size: 13px; color: #666; margin-top: 4px;">Pays : ${link.country} | Devise : ${link.currency}</div>
+                        <div style="font-size: 13px; color: #666; margin-top: 4px;">Pays : ${link.countryFlag || ''} ${link.country} | Devise : ${link.currency}</div>
                         <div style="font-size: 12px; color: #888; margin-top: 4px;">Créé le : ${new Date(link.createdAt).toLocaleDateString()}</div>
                         <div style="margin-top: 8px; display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; background-color: ${badgeColor};">${badgeText}</div>
                         ${link.status === 'registered' ? `<div style="margin-top: 8px; font-size: 13px; color: #444;"><strong>Raison :</strong> ${link.clientDetails.reason}</div>` : ''}
@@ -433,7 +686,6 @@ window.handleSendLink = async function(token) {
         showToast("Email envoyé avec succès !", 'success');
     } catch (err) {
         console.error('❌ [SEND-LINK] Erreur:', err);
-        // 🆕 Afficher la vraie erreur pour comprendre le problème
         showToast(`Erreur d'envoi : ${err.message || 'inconnue'}`, 'error');
     } finally {
         if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Envoyer'; }
@@ -476,7 +728,7 @@ window.handleValidateLink = async function(token) {
             firstName: firstName,
             lastName: lastName,
             country: link.country,
-            countryFlag: '',
+            countryFlag: link.countryFlag || '',
             address: link.clientDetails.address,
             email: link.email,
             phone: link.clientDetails.phone,
