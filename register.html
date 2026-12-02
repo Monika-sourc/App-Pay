@@ -31,15 +31,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 15px;
+            padding: 10px;
         }
 
         .reg-container {
             background: #ffffff;
             width: 100%;
-            max-width: 420px; /* 🆕 Réduit de 550px à 420px */
-            border-radius: 4px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            max-width: 380px; /* 🆕 Réduit de 420px à 380px */
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
             overflow: hidden;
             display: none;
             animation: fadeIn 0.4s ease;
@@ -50,67 +50,67 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .reg-header {
             background: linear-gradient(135deg, #0a1128 0%, #1c3b70 100%);
             color: white;
-            padding: 20px 15px; /* 🆕 Réduit */
+            padding: 15px 10px; /* 🆕 Réduit */
             text-align: center;
         }
 
         .reg-header i {
-            font-size: 32px; /* 🆕 Réduit */
-            margin-bottom: 8px;
+            font-size: 26px; /* 🆕 Réduit */
+            margin-bottom: 5px;
             color: #ff7a00;
         }
 
         .reg-header h1 {
-            font-size: 19px; /* 🆕 Réduit */
+            font-size: 16px; /* 🆕 Réduit */
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .reg-header p {
-            font-size: 13px; /* 🆕 Réduit */
+            font-size: 11px; /* 🆕 Réduit */
             opacity: 0.9;
-            line-height: 1.4;
+            line-height: 1.3;
         }
 
         .reg-body {
-            padding: 20px 15px; /* 🆕 Réduit */
+            padding: 15px 12px; /* 🆕 Réduit */
         }
 
         .form-group {
-            margin-bottom: 14px; /* 🆕 Réduit */
+            margin-bottom: 10px; /* 🆕 Réduit */
         }
 
         .form-group label {
             display: flex;
             align-items: center;
-            font-size: 13px; /* 🆕 Réduit */
+            font-size: 12px; /* 🆕 Réduit */
             font-weight: 700;
             color: #444;
-            margin-bottom: 5px;
+            margin-bottom: 3px;
         }
 
         .form-group label i {
             color: #ff7a00;
-            margin-right: 6px;
-            font-size: 14px;
-            width: 16px;
+            margin-right: 5px;
+            font-size: 13px;
+            width: 14px;
             text-align: center;
         }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 10px 12px; /* 🆕 Réduit */
+            padding: 8px 10px; /* 🆕 Réduit */
             border: 1px solid #e8eaee;
             border-radius: 4px;
-            font-size: 14px; /* 🆕 Réduit */
+            font-size: 13px; /* 🆕 Réduit */
             color: #333;
             outline: none;
             transition: border-color 0.2s;
@@ -133,7 +133,7 @@
 
         .form-group textarea {
             resize: vertical;
-            min-height: 60px; /* 🆕 Réduit */
+            min-height: 50px; /* 🆕 Réduit */
         }
 
         .btn-submit {
@@ -142,13 +142,13 @@
             color: white;
             border: none;
             border-radius: 4px;
-            padding: 12px; /* 🆕 Réduit */
-            font-size: 15px; /* 🆕 Réduit */
+            padding: 10px; /* 🆕 Réduit */
+            font-size: 14px; /* 🆕 Réduit */
             font-weight: 700;
             cursor: pointer;
             transition: background 0.2s, transform 0.1s;
             margin-top: 5px;
-            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3);
+            box-shadow: 0 4px 10px rgba(255, 122, 0, 0.3);
         }
 
         .btn-submit:hover {
@@ -163,47 +163,47 @@
         /* --- ÉCRAN DE TRAITEMENT (LOADER) --- */
         .processing-screen {
             text-align: center;
-            padding: 30px 20px; /* 🆕 Réduit */
+            padding: 20px 15px; /* 🆕 Réduit */
         }
 
         .circular-progress {
             position: relative;
-            width: 120px; /* 🆕 Réduit */
-            height: 120px; /* 🆕 Réduit */
+            width: 100px; /* 🆕 Réduit */
+            height: 100px; /* 🆕 Réduit */
             border-radius: 50%;
             background: conic-gradient(#ff7a00 0%, #e8eaee 0%);
-            margin: 0 auto 20px auto; /* 🆕 Réduit */
+            margin: 0 auto 15px auto; /* 🆕 Réduit */
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.2);
+            box-shadow: 0 4px 10px rgba(255, 122, 0, 0.2);
         }
 
         .circular-progress::before {
             content: '';
             position: absolute;
-            width: 105px; /* 🆕 Réduit */
-            height: 105px; /* 🆕 Réduit */
+            width: 85px; /* 🆕 Réduit */
+            height: 85px; /* 🆕 Réduit */
             background: #ffffff;
             border-radius: 50%;
         }
 
         .circular-progress .percentage {
             position: relative;
-            font-size: 28px; /* 🆕 Réduit */
+            font-size: 22px; /* 🆕 Réduit */
             font-weight: 900;
             color: #ff7a00;
             z-index: 1;
         }
 
         .processing-text {
-            font-size: 13px; /* 🆕 Réduit */
+            font-size: 12px; /* 🆕 Réduit */
             color: #555;
-            line-height: 1.5;
+            line-height: 1.4;
             background: #f8f9fa;
-            padding: 15px; /* 🆕 Réduit */
+            padding: 12px; /* 🆕 Réduit */
             border-radius: 4px;
-            border-left: 4px solid #ff7a00;
+            border-left: 3px solid #ff7a00;
             text-align: left;
             font-weight: 500;
         }
@@ -211,32 +211,32 @@
         /* --- ÉCRAN LIEN EXPIRÉ --- */
         .expired-screen {
             text-align: center;
-            padding: 40px 20px; /* 🆕 Réduit */
+            padding: 30px 15px; /* 🆕 Réduit */
         }
 
         .expired-icon {
-            width: 70px; /* 🆕 Réduit */
-            height: 70px; /* 🆕 Réduit */
+            width: 60px; /* 🆕 Réduit */
+            height: 60px; /* 🆕 Réduit */
             background: #fde8e8;
             color: #e02424;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px; /* 🆕 Réduit */
-            margin: 0 auto 15px auto; /* 🆕 Réduit */
+            font-size: 24px; /* 🆕 Réduit */
+            margin: 0 auto 10px auto; /* 🆕 Réduit */
         }
 
         .expired-screen h2 {
-            font-size: 20px; /* 🆕 Réduit */
+            font-size: 18px; /* 🆕 Réduit */
             color: #111;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .expired-screen p {
-            font-size: 14px; /* 🆕 Réduit */
+            font-size: 12px; /* 🆕 Réduit */
             color: #666;
-            line-height: 1.4;
+            line-height: 1.3;
         }
     </style>
 </head>
@@ -274,8 +274,8 @@
                 <div class="form-group">
                     <label id="lbl-country"><i class="fa-solid fa-earth-americas"></i> Pays</label>
                     <div style="position: relative;">
-                        <span id="country-flag" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 16px;">🌍</span>
-                        <input type="text" id="reg-country" disabled style="padding-left: 35px;">
+                        <span id="country-flag" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 14px;">🌍</span>
+                        <input type="text" id="reg-country" disabled style="padding-left: 30px;">
                     </div>
                 </div>
 
@@ -314,22 +314,56 @@
 
     <!-- SCRIPT DE CORRECTION DYNAMIQUE -->
     <script>
-        const COUNTRIES_DATA = {
-            "France": { flag: "🇫🇷", ph: "+33 6 00 00 00 00" },
-            "Pologne": { flag: "🇵🇱", ph: "+48 500 000 000" },
-            "Bénin": { flag: "🇧🇯", ph: "+229 01 00 00 00" },
-            "Côte d'Ivoire": { flag: "🇨🇮", ph: "+225 07 00 00 00 00" },
-            "Sénégal": { flag: "🇸🇳", ph: "+221 77 000 00 00" },
-            "Cameroun": { flag: "🇨🇲", ph: "+237 6 00 00 00 00" },
-            "Togo": { flag: "🇹🇬", ph: "+228 90 00 00 00" },
-            "Allemagne": { flag: "🇩🇪", ph: "+49 151 000 0000" },
-            "Espagne": { flag: "🇪🇸", ph: "+34 600 000 000" },
-            "Italie": { flag: "🇮🇹", ph: "+39 300 000 0000" },
-            "Royaume-Uni": { flag: "🇬🇧", ph: "+44 7000 000000" },
-            "Belgique": { flag: "🇧🇪", ph: "+32 470 00 00 00" },
-            "Suisse": { flag: "🇨🇭", ph: "+41 70 000 00 00" },
-            "États-Unis": { flag: "🇺🇸", ph: "+1 000 000 0000" },
-            "Canada": { flag: "🇨🇦", ph: "+1 000 000 0000" }
+        const COUNTRY_PHONE_MAP = {
+            "France": "+33 6 00 00 00 00",
+            "Pologne": "+48 500 000 000",
+            "Bénin": "+229 01 00 00 00",
+            "Côte d'Ivoire": "+225 07 00 00 00 00",
+            "Sénégal": "+221 77 000 00 00",
+            "Cameroun": "+237 6 00 00 00 00",
+            "Togo": "+228 90 00 00 00",
+            "Allemagne": "+49 151 000 0000",
+            "Espagne": "+34 600 000 000",
+            "Italie": "+39 300 000 0000",
+            "Royaume-Uni": "+44 7000 000000",
+            "Belgique": "+32 470 00 00 00",
+            "Suisse": "+41 70 000 00 00",
+            "États-Unis": "+1 000 000 0000",
+            "Canada": "+1 000 000 0000",
+            "Maroc": "+212 600 000 000",
+            "Tunisie": "+216 20 000 000",
+            "Algérie": "+213 500 000 000",
+            "Égypte": "+20 100 000 0000",
+            "Nigéria": "+234 800 000 0000",
+            "Ghana": "+233 20 000 0000",
+            "Afrique du Sud": "+27 60 000 0000",
+            "Kenya": "+254 700 000 000",
+            "Chine": "+86 130 0000 0000",
+            "Japon": "+81 90 0000 0000",
+            "Inde": "+91 90000 00000",
+            "Brésil": "+55 11 90000 0000",
+            "Argentine": "+54 9 11 0000 0000",
+            "Mexique": "+52 55 0000 0000",
+            "Australie": "+61 400 000 000",
+            "Nouvelle-Zélande": "+64 21 000 0000",
+            "Russie": "+7 900 000 0000",
+            "Turquie": "+90 500 000 0000",
+            "Pays-Bas": "+31 6 0000 0000",
+            "Portugal": "+351 900 000 000",
+            "Suède": "+46 70 000 0000",
+            "Norvège": "+47 400 00 000",
+            "Danemark": "+45 20 00 00 00",
+            "Finlande": "+358 40 000 0000",
+            "Irlande": "+353 80 000 0000",
+            "Autriche": "+43 600 000000",
+            "Grèce": "+30 690 000 0000"
+        };
+
+        const COUNTRY_FLAGS = {
+            "France": "🇫🇷", "Pologne": "🇵🇱", "Bénin": "🇧🇯", "Côte d'Ivoire": "🇨🇮", 
+            "Sénégal": "🇸🇳", "Cameroun": "🇨🇲", "Togo": "🇹🇬", "Allemagne": "🇩🇪", 
+            "Espagne": "🇪🇸", "Italie": "🇮🇹", "Royaume-Uni": "🇬🇧", "Belgique": "🇧🇪", 
+            "Suisse": "🇨🇭", "États-Unis": "🇺🇸", "Canada": "🇨🇦"
         };
 
         function watchCountryChanges() {
@@ -341,19 +375,30 @@
             let lastCountry = "";
 
             setInterval(() => {
-                const currentCountry = countryInput.value.trim();
-                if (currentCountry && currentCountry !== lastCountry) {
-                    lastCountry = currentCountry;
-                    const data = COUNTRIES_DATA[currentCountry];
-                    if (data) {
-                        if(flagSpan) flagSpan.textContent = data.flag;
-                        if(phoneInput) phoneInput.placeholder = data.ph;
+                const currentCountryRaw = countryInput.value.trim();
+                if (currentCountryRaw && currentCountryRaw !== lastCountry) {
+                    lastCountry = currentCountryRaw;
+                    
+                    // 🆕 On nettoie le nom du pays pour enlever les emojis éventuels
+                    const cleanCountry = currentCountryRaw.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '').replace(/\s+/g, ' ').trim();
+                    
+                    // 1. Mise à jour de l'indicatif téléphonique
+                    if (COUNTRY_PHONE_MAP[cleanCountry]) {
+                        phoneInput.placeholder = COUNTRY_PHONE_MAP[cleanCountry];
+                    }
+                    
+                    // 2. Mise à jour du drapeau
+                    if (COUNTRY_FLAGS[cleanCountry]) {
+                        flagSpan.textContent = COUNTRY_FLAGS[cleanCountry];
+                        // On remplace la valeur de l'input pour enlever le drapeau qui était collé au nom
+                        countryInput.value = cleanCountry;
                     } else {
-                        if(flagSpan) flagSpan.textContent = "🌍";
+                        flagSpan.textContent = "🌍";
                     }
                 }
             }, 300);
         }
+
         document.addEventListener('DOMContentLoaded', watchCountryChanges);
     </script>
 
