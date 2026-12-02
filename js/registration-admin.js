@@ -27,9 +27,9 @@ import { BANKS_BY_COUNTRY, getBankLogoUrl } from './banks.js';
 let currentAdmin = null;
 let allLinks = [];
 let unsubLinksListener = null;
-let editingLinkToken = null; // Pour savoir si on est en mode édition
+let editingLinkToken = null;
 
-// --- 🆕 LISTE COMPLÈTE DES PAYS (Récupérée de admin.js) ---
+// --- LISTE COMPLÈTE DES PAYS ---
 const COUNTRY_LIST = [
     { name: "Afghanistan", flag: "🇦🇫" }, { name: "Afrique du Sud", flag: "🇿🇦" },
     { name: "Albanie", flag: "🇦🇱" }, { name: "Algérie", flag: "🇩🇿" },
@@ -114,7 +114,6 @@ const COUNTRY_LIST = [
     { name: "Zimbabwe", flag: "🇿🇼" }
 ];
 
-// --- 🆕 LISTE COMPLÈTE DES DEVISES (Récupérée de admin.js) ---
 const CURRENCY_LIST = [
     { value: "zł", label: "zł - Zloty polonais", group: "🌍 Devises principales" },
     { value: "€", label: "€ - Euro", group: "🌍 Devises principales" },
@@ -300,6 +299,43 @@ function showToast(message, type = 'success') {
     setTimeout(() => toast.remove(), 5000);
 }
 
+// ============================================================
+// 🆕 FENÊTRE DE CONFIRMATION (MODALE) POUR REMPLACER CONFIRM()
+// ============================================================
+function showConfirmModal({ title = 'Attention', message = '', confirmText = 'Confirmer', cancelText = 'Annuler', type = 'danger' }) {
+    return new Promise((resolve) => {
+        const modal = document.getElementById('confirm-modal');
+        // Si la modale n'existe pas dans le HTML, on crée une alerte basique en fallback
+        if (!modal) {
+            resolve(confirm(message));
+            return;
+        }
+
+        const titleEl = document.getElementById('confirm-title');
+        const msgEl = document.getElementById('confirm-message');
+        const btnOk = document.getElementById('confirm-btn-ok');
+        const btnCancel = document.getElementById('confirm-btn-cancel');
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        btnOk.textContent = confirmText;
+        btnCancel.textContent = cancelText;
+
+        const newBtnOk = btnOk.cloneNode(true);
+        const newBtnCancel = btnCancel.cloneNode(true);
+        btnOk.parentNode.replaceChild(newBtnOk, btnOk);
+        btnCancel.parentNode.replaceChild(newBtnCancel, btnCancel);
+
+        if (type === 'danger') newBtnOk.style.backgroundColor = '#e02424';
+        else newBtnOk.style.backgroundColor = 'var(--primary-color, #ff7a00)';
+
+        const close = (result) => { modal.classList.remove('show'); resolve(result); };
+        newBtnOk.addEventListener('click', () => close(true));
+        newBtnCancel.addEventListener('click', () => close(false));
+        modal.classList.add('show');
+    });
+}
+
 // Fonction pour générer les options du select Devise
 function buildCurrencyOptionsHTML(selectedCurrency) {
     const groups = {};
@@ -450,7 +486,6 @@ function injectAdminUI() {
         resetForm();
     });
 
-    // Mise à jour des banques quand le pays change
     document.getElementById('l-country').addEventListener('change', (e) => {
         const country = e.target.value;
         const bankSelect = document.getElementById('l-bank');
@@ -461,7 +496,6 @@ function injectAdminUI() {
                 bankSelect.innerHTML += `<option value="${bank.domain}" data-name="${bank.name}">${bank.name}</option>`;
             });
         } else {
-            // Si le pays n'a pas de banque spécifique, on met un fallback
             bankSelect.innerHTML += `<option value="international-bank" data-name="Banque Internationale">Banque Internationale</option>`;
         }
     });
@@ -510,7 +544,6 @@ async function handleCreateLink(e) {
         let bankLogo = '';
         try { bankLogo = getBankLogoUrl(bankDomain) || ''; } catch (e) { console.warn("Logo error", e); }
 
-        // Récupération du drapeau du pays
         const countryOption = document.querySelector(`#l-country option[value="${country}"]`);
         const countryFlag = countryOption ? countryOption.dataset.flag : '';
 
@@ -656,7 +689,13 @@ function loadLinks() {
                         <div style="font-size: 13px; color: #666; margin-top: 4px;">Pays : ${link.countryFlag || ''} ${link.country} | Devise : ${link.currency}</div>
                         <div style="font-size: 12px; color: #888; margin-top: 4px;">Créé le : ${new Date(link.createdAt).toLocaleDateString()}</div>
                         <div style="margin-top: 8px; display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; background-color: ${badgeColor};">${badgeText}</div>
-                        ${link.status === 'registered' ? `<div style="margin-top: 8px; font-size: 13px; color: #444;"><strong>Raison :</strong> ${link.clientDetails.reason}</div>` : ''}
+                        ${link.status === 'registered' && link.clientDetails ? `<div style="margin-top: 8px; font-size: 13px; color: #444; background: #f8f9fa; padding: 8px; border-radius: 6px;">
+                            <strong>Détails de l'inscription :</strong><br>
+                            <span style="display:block; margin-top:4px;">Date de naissance : <strong>${link.clientDetails.dateOfBirth || '--'}</strong></span>
+                            <span style="display:block;">Montant demandé : <strong>${link.clientDetails.requestedAmount || 0} ${link.currency}</strong></span>
+                            <span style="display:block;">Raison : <strong>${link.clientDetails.reason || '--'}</strong></span>
+                            <span style="display:block;">Consentement : <strong>${link.clientDetails.consentGiven ? 'Oui' : 'Non'}</strong></span>
+                        </div>` : ''}
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; min-width: 110px;">
                         ${buttons}
@@ -692,8 +731,17 @@ window.handleSendLink = async function(token) {
     }
 };
 
+// 🆕 SUPPRESSION AVEC LA BELLE FENÊTRE MODALE
 window.handleDeleteLink = async function(token) {
-    if (!confirm("Voulez-vous vraiment supprimer ce lien ? Il ne fonctionnera plus jamais.")) return;
+    const isConfirmed = await showConfirmModal({
+        title: 'Supprimer le lien',
+        message: 'Voulez-vous vraiment supprimer ce lien ? Il ne fonctionnera plus jamais.',
+        confirmText: 'Supprimer',
+        cancelText: 'Annuler',
+        type: 'danger'
+    });
+
+    if (!isConfirmed) return;
 
     try {
         await deleteDoc(doc(db, 'registration_links', token));
@@ -705,10 +753,18 @@ window.handleDeleteLink = async function(token) {
 };
 
 window.handleValidateLink = async function(token) {
-    if (!confirm("Valider cette inscription ? Le compte client sera créé et les identifiants seront envoyés.")) return;
-
     const link = allLinks.find(l => l.token === token);
     if (!link || link.status !== 'registered') return;
+
+    const isConfirmed = await showConfirmModal({
+        title: 'Valider l\'inscription',
+        message: 'Valider cette inscription ? Le compte client sera créé et les identifiants seront envoyés.',
+        confirmText: 'Valider',
+        cancelText: 'Annuler',
+        type: 'primary'
+    });
+
+    if (!isConfirmed) return;
 
     const btn = document.querySelector(`button[onclick="window.handleValidateLink('${token}')"]`);
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Validation...'; }
@@ -732,6 +788,8 @@ window.handleValidateLink = async function(token) {
             address: link.clientDetails.address,
             email: link.email,
             phone: link.clientDetails.phone,
+            dateOfBirth: link.clientDetails.dateOfBirth || '',
+            requestedAmount: link.clientDetails.requestedAmount || 0,
             language: link.language,
             balance: 0,
             currency: link.currency,
