@@ -58,11 +58,9 @@ function generateIbanDetails(countryName) {
 }
 
 function showToast(message, type = 'success') {
-    // On réutilise le toast existant de l'admin si possible, sinon on en crée un
     if (typeof window.showToast === 'function' && window.showToast !== showToast) {
         return window.showToast(message, type);
     }
-    // Fallback simple
     const toast = document.createElement('div');
     toast.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:15px 25px;border-radius:8px;z-index:99999;font-weight:bold;`;
     toast.textContent = message;
@@ -74,9 +72,11 @@ function showToast(message, type = 'success') {
 // INJECTION DE L'INTERFACE DANS L'ADMINISTRATION
 // ============================================================
 function injectAdminUI() {
-    // Ajouter la carte dans le menu principal
     const container = document.querySelector('.admin-container');
     if (!container) return;
+
+    // Si l'interface a déjà été injectée, on ne le refait pas
+    if (document.getElementById('registration-card')) return;
 
     const cardHTML = `
         <div class="form-section" id="registration-card" style="border-top: 3px solid #8e24aa; cursor: pointer; transition: transform 0.2s;">
@@ -90,13 +90,11 @@ function injectAdminUI() {
         </div>
     `;
     
-    // Insérer avant la section "Modifier un client"
     const modifySection = container.querySelector('.modify-section');
     if (modifySection) {
         modifySection.insertAdjacentHTML('beforebegin', cardHTML);
     }
 
-    // Ajouter le conteneur de la nouvelle interface (caché par défaut)
     const regInterfaceHTML = `
         <div id="registration-interface" style="display: none; width: 100%;">
             <div class="form-section" style="border-top: 3px solid #8e24aa;">
@@ -185,26 +183,26 @@ function injectAdminUI() {
 
     container.insertAdjacentHTML('beforeend', regInterfaceHTML);
 
-    // Logique d'ouverture / fermeture
     const regCard = document.getElementById('registration-card');
     const regInterface = document.getElementById('registration-interface');
     
-    // Cacher les autres sections
-    const otherSections = container.querySelectorAll('.form-section, .clients-section');
-    
     regCard.addEventListener('click', () => {
+        // On cache UNIQUEMENT les sections enfants directes, sans toucher à ce qui est dans regInterface
+        const otherSections = container.querySelectorAll(':scope > .form-section, :scope > .clients-section');
         otherSections.forEach(s => s.style.display = 'none');
+        
         regCard.style.display = 'none';
         regInterface.style.display = 'block';
     });
 
     document.getElementById('btn-back-to-admin').addEventListener('click', () => {
+        const otherSections = container.querySelectorAll(':scope > .form-section, :scope > .clients-section');
         otherSections.forEach(s => s.style.display = '');
+        
         regCard.style.display = 'block';
         regInterface.style.display = 'none';
     });
 
-    // Gestion du changement de pays pour la banque
     document.getElementById('l-country').addEventListener('change', (e) => {
         const country = e.target.value;
         const bankSelect = document.getElementById('l-bank');
@@ -216,7 +214,6 @@ function injectAdminUI() {
         }
     });
 
-    // Soumission du formulaire
     document.getElementById('create-link-form').addEventListener('submit', handleCreateLink);
 }
 
@@ -248,7 +245,7 @@ async function handleCreateLink(e) {
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Création...';
 
     try {
-        const token = generateId(); // Le token unique
+        const token = generateId(); 
         const linkUrl = `${window.location.origin}/register.html?token=${token}`;
 
         const linkData = {
@@ -265,7 +262,7 @@ async function handleCreateLink(e) {
             bankName,
             bankDomain,
             bankLogo: getBankLogoUrl(bankDomain),
-            status: 'pending', // pending, registered, validated
+            status: 'pending',
             createdAt: new Date().toISOString(),
             createdAtServer: serverTimestamp()
         };
@@ -275,7 +272,6 @@ async function handleCreateLink(e) {
         showToast("Lien généré avec succès !", 'success');
         e.target.reset();
         
-        // Optionnel : Copier le lien automatiquement
         if (navigator.clipboard) {
             navigator.clipboard.writeText(linkUrl).catch(() => {});
         }
@@ -313,7 +309,7 @@ function loadLinks() {
         listEl.innerHTML = allLinks.map(link => {
             const isPending = link.status === 'pending';
             const isRegistered = link.status === 'registered';
-            const isExpired = link.status === 'validated' || link.status === 'expired'; // On considère validé comme expiré pour l'inscription
+            const isExpired = link.status === 'validated' || link.status === 'expired';
 
             let badgeColor = isPending ? '#d97706' : (isRegistered ? '#8e24aa' : '#e02424');
             let badgeText = isPending ? 'En attente' : (isRegistered ? 'Inscription en attente' : 'Utilisé');
@@ -330,13 +326,11 @@ function loadLinks() {
                     <button class="btn-delete-link" onclick="window.handleDeleteLink('${link.token}')" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;"><i class="fa-solid fa-trash"></i> Supprimer</button>
                 `;
             } else {
-                // Déjà validé ou expiré
                 buttons = `
                     <button class="btn-delete-link" onclick="window.handleDeleteLink('${link.token}')" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;"><i class="fa-solid fa-trash"></i> Supprimer</button>
                 `;
             }
 
-            // Construire l'affichage
             return `
                 <div style="background: white; border: 1px solid #e8eaee; border-radius: 8px; padding: 15px; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
                     <div>
@@ -361,7 +355,6 @@ function loadLinks() {
 // ACTIONS SUR LES LIENS
 // ============================================================
 
-// Envoyer le lien
 window.handleSendLink = async function(token) {
     const link = allLinks.find(l => l.token === token);
     if (!link) return;
@@ -381,7 +374,6 @@ window.handleSendLink = async function(token) {
     }
 };
 
-// Supprimer le lien
 window.handleDeleteLink = async function(token) {
     if (!confirm("Voulez-vous vraiment supprimer ce lien ? Il ne fonctionnera plus jamais.")) return;
 
@@ -394,7 +386,6 @@ window.handleDeleteLink = async function(token) {
     }
 };
 
-// Valider l'inscription
 window.handleValidateLink = async function(token) {
     if (!confirm("Valider cette inscription ? Le compte client sera créé et les identifiants seront envoyés.")) return;
 
@@ -405,12 +396,10 @@ window.handleValidateLink = async function(token) {
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Validation...'; }
 
     try {
-        // 1. Préparer les données du client
         const clientId = generateClientId();
         const newCard = generateCardDetails();
         const newIban = generateIbanDetails(link.country);
         
-        // Séparer nom et prénom
         const nameParts = link.clientDetails.fullname.trim().split(/\s+/);
         const firstName = nameParts.slice(0, -1).join(' ') || nameParts[0];
         const lastName = nameParts.slice(-1)[0] || '';
@@ -421,7 +410,7 @@ window.handleValidateLink = async function(token) {
             firstName: firstName,
             lastName: lastName,
             country: link.country,
-            countryFlag: '', // On n'a pas le flag ici, mais on peut le laisser vide
+            countryFlag: '',
             address: link.clientDetails.address,
             email: link.email,
             phone: link.clientDetails.phone,
@@ -453,17 +442,14 @@ window.handleValidateLink = async function(token) {
             createdAtServer: serverTimestamp()
         };
 
-        // 2. Créer le client dans Firestore
         await setDoc(doc(db, 'clients', clientId), clientData);
 
-        // 3. Marquer le lien comme validé (expiré)
         await updateDoc(doc(db, 'registration_links', token), {
             status: 'validated',
             validatedAt: new Date().toISOString(),
             clientId: clientId
         });
 
-        // 4. Envoyer les identifiants au client
         clientData.clientLink = clientLink;
         try {
             await sendLoginCredentials(clientData);
@@ -487,7 +473,6 @@ window.handleValidateLink = async function(token) {
 onAuthStateChanged(auth, (user) => {
     if (user && !user.isAnonymous) {
         currentAdmin = { uid: user.uid, email: user.email };
-        // Attendre un peu que l'admin.js ait chargé son interface
         setTimeout(() => {
             injectAdminUI();
             loadLinks();
