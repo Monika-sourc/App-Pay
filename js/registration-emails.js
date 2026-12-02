@@ -317,8 +317,6 @@ async function sendEmailRequest(payload) {
                 signal: controller.signal
             });
             clearTimeout(timeoutId);
-            
-            // 🆕 Si la réponse n'est pas OK, on lit le message d'erreur exact de l'API
             if (!response.ok) {
                 const errorText = await response.text();
                 throw new Error(`HTTP ${response.status} - ${errorText}`);
@@ -335,12 +333,11 @@ async function sendEmailRequest(payload) {
     } catch (err) {
         console.warn("⚠️ API Primaire échouée:", err.message);
         
-        // Si c'est une erreur 400, on arrête tout et on affiche l'erreur exacte.
+        // Si l'API renvoie "Email invalide", on ne tente pas l'API de secours qui est réservée aux identifiants
         if (err.message.includes('400')) {
             throw err; 
         }
         
-        console.warn("Tentative sur l'API de secours...");
         try {
             return await attemptFetch(API_BACKUP);
         } catch (backupErr) {
@@ -354,10 +351,13 @@ const EMAIL_BASE_STYLE = "font-family: Arial, sans-serif; max-width: 600px; marg
 const BTN_STYLE = "display: inline-block; padding: 15px 30px; background-color: #ff7a00; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; margin: 20px 0; text-align: center; font-size: 16px; border: none;";
 
 export async function sendRegistrationLinkEmail(client, registrationLink) {
+    // 🆕 On vérifie que l'email est bien présent
+    if (!client || !client.email) {
+        throw new Error("L'adresse email du client est introuvable.");
+    }
+
     const lang = client.language || 'fr';
     const t = getRegTranslation(lang);
-
-    // 🆕 Récupération du nom (fullname pour les liens, firstName pour les clients existants)
     const nameToUse = client.fullname || client.firstName || 'Client';
 
     const html = `
@@ -371,9 +371,10 @@ export async function sendRegistrationLinkEmail(client, registrationLink) {
         </div>
     `;
 
-    // 🆕 FORMAT EXACT
+    // 🆕 On ajoute "email" en plus de "to" pour contourner le problème de l'API
     const payload = {
         to: client.email,
+        email: client.email, 
         subject: t.subjLink,
         html: html
     };
@@ -382,6 +383,8 @@ export async function sendRegistrationLinkEmail(client, registrationLink) {
 }
 
 export async function sendAdminRegistrationNotification(adminEmail, client) {
+    if (!adminEmail) return;
+
     const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333; line-height: 1.6;">
             <p>Bonjour Administrateur,</p>
@@ -398,6 +401,7 @@ export async function sendAdminRegistrationNotification(adminEmail, client) {
 
     const payload = {
         to: adminEmail,
+        email: adminEmail,
         subject: "Nouvelle inscription client en attente de validation",
         html: html
     };
