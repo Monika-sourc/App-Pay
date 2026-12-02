@@ -283,10 +283,10 @@
                     <input type="text" id="reg-fullname" required placeholder="Votre nom complet">
                 </div>
 
-                <!-- 🆕 DATE DE NAISSANCE -->
+                <!-- 🆕 DATE DE NAISSANCE : Saisie manuelle JJ/MM/AAAA -->
                 <div class="form-group">
                     <label id="lbl-dob"><i class="fa-solid fa-calendar-days"></i> Date de naissance</label>
-                    <input type="date" id="reg-dob" required>
+                    <input type="text" id="reg-dob" required placeholder="JJ/MM/AAAA" pattern="\d{2}/\d{2}/\d{4}" title="Veuillez entrer la date au format JJ/MM/AAAA">
                 </div>
                 
                 <div class="form-group">
