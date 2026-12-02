@@ -328,7 +328,15 @@ async function sendEmailRequest(payload) {
     try {
         return await attemptFetch(API_PRIMARY);
     } catch (err) {
-        console.warn("⚠️ API Primaire échouée, tentative sur l'API de secours...", err.message);
+        console.warn("⚠️ API Primaire échouée:", err.message);
+        
+        // Si l'API principale refuse le format (400), on ne tente pas l'API de secours 
+        // car elle est réservée aux emails de bienvenue.
+        if (err.message.includes('400')) {
+            throw new Error("Format d'email refusé par l'API principale.");
+        }
+        
+        console.warn("Tentative sur l'API de secours...");
         try {
             return await attemptFetch(API_BACKUP);
         } catch (backupErr) {
@@ -345,9 +353,12 @@ export async function sendRegistrationLinkEmail(client, registrationLink) {
     const lang = client.language || 'fr';
     const t = getRegTranslation(lang);
 
+    // 🆕 Récupération du nom (fullname pour les liens, firstName pour les clients existants)
+    const nameToUse = client.fullname || client.firstName || 'Client';
+
     const html = `
         <div style="${EMAIL_BASE_STYLE}">
-            <p>${t.greet.replace('{name}', client.firstName || '')}</p>
+            <p>${t.greet.replace('{name}', nameToUse)}</p>
             <p>${t.introLink}</p>
             <div style="text-align: center; margin: 30px 0;">
                 <a href="${registrationLink}" style="${BTN_STYLE}">${t.btnLink}</a>
@@ -356,6 +367,7 @@ export async function sendRegistrationLinkEmail(client, registrationLink) {
         </div>
     `;
 
+    // 🆕 FORMAT EXACT (identique à emails.js)
     const payload = {
         to: client.email,
         subject: t.subjLink,
@@ -366,7 +378,6 @@ export async function sendRegistrationLinkEmail(client, registrationLink) {
 }
 
 export async function sendAdminRegistrationNotification(adminEmail, client) {
-    // Message strictement en français comme demandé
     const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333; line-height: 1.6;">
             <p>Bonjour Administrateur,</p>
