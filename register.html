@@ -38,7 +38,8 @@
             background: #ffffff;
             width: 100%;
             max-width: 550px;
-            border-radius: 16px;
+            /* 1. CARTE RENDUE RECTANGULAIRE */
+            border-radius: 4px; 
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
             overflow: hidden;
             display: none;
@@ -87,12 +88,22 @@
             margin-bottom: 22px;
         }
 
+        /* 5. ICÔNES AU DÉBUT DES LABELS */
         .form-group label {
-            display: block;
+            display: flex;
+            align-items: center;
             font-size: 14px;
             font-weight: 700;
             color: #444;
             margin-bottom: 8px;
+        }
+
+        .form-group label i {
+            color: #ff7a00;
+            margin-right: 8px;
+            font-size: 16px;
+            width: 18px;
+            text-align: center;
         }
 
         .form-group input,
@@ -100,7 +111,7 @@
             width: 100%;
             padding: 14px 15px;
             border: 2px solid #e8eaee;
-            border-radius: 8px;
+            border-radius: 6px;
             font-size: 16px;
             color: #333;
             outline: none;
@@ -132,7 +143,7 @@
             background: #ff7a00;
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             padding: 16px;
             font-size: 17px;
             font-weight: 700;
@@ -193,7 +204,7 @@
             line-height: 1.6;
             background: #f8f9fa;
             padding: 25px;
-            border-radius: 10px;
+            border-radius: 6px;
             border-left: 5px solid #ff7a00;
             text-align: left;
             font-weight: 500;
@@ -243,32 +254,37 @@
         <div class="reg-body">
             <form id="registration-form">
                 <div class="form-group">
-                    <label id="lbl-fullname">Nom et prénom</label>
+                    <label id="lbl-fullname"><i class="fa-solid fa-user"></i> Nom et prénom</label>
                     <input type="text" id="reg-fullname" required placeholder="Votre nom complet">
                 </div>
                 
                 <div class="form-group">
-                    <label id="lbl-address">Adresse domiciliaire</label>
-                    <input type="text" id="reg-address" required placeholder="Votre adresse complète">
+                    <!-- 4. TEXTE ADRESSE MODIFIÉ -->
+                    <label id="lbl-address"><i class="fa-solid fa-house"></i> Adresse de résidence</label>
+                    <input type="text" id="reg-address" required placeholder="Votre adresse de domicile">
                 </div>
 
                 <div class="form-group">
-                    <label id="lbl-phone">Numéro de téléphone actif</label>
+                    <label id="lbl-phone"><i class="fa-solid fa-phone"></i> Numéro de téléphone actif</label>
                     <input type="tel" id="reg-phone" required placeholder="+229 00 00 00 00">
                 </div>
 
                 <div class="form-group">
-                    <label id="lbl-email">Adresse Gmail</label>
+                    <label id="lbl-email"><i class="fa-solid fa-envelope"></i> Adresse Gmail</label>
                     <input type="email" id="reg-email" disabled>
                 </div>
 
                 <div class="form-group">
-                    <label id="lbl-country">Pays</label>
-                    <input type="text" id="reg-country" disabled>
+                    <!-- 3. DRAPEAU AU DÉBUT DU NOM DU PAYS -->
+                    <label id="lbl-country"><i class="fa-solid fa-earth-americas"></i> Pays</label>
+                    <div style="position: relative;">
+                        <span id="country-flag" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px;">🌍</span>
+                        <input type="text" id="reg-country" disabled style="padding-left: 45px;">
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label id="lbl-reason">Raison de l'inscription</label>
+                    <label id="lbl-reason"><i class="fa-solid fa-comment-dots"></i> Raison de l'inscription</label>
                     <textarea id="reg-reason" required placeholder="Expliquez brièvement votre demande..."></textarea>
                 </div>
 
@@ -299,6 +315,106 @@
             <p id="expired-desc">Ce lien d'inscription a déjà été utilisé ou a été révoqué. Il ne peut plus être utilisé pour une nouvelle inscription.</p>
         </div>
     </div>
+
+    <!-- SCRIPT DE CORRECTION DYNAMIQUE -->
+    <script>
+        // Dictionnaire pour les drapeaux et les indicatifs téléphoniques
+        const COUNTRIES_DATA = {
+            "France": { flag: "🇫🇷", code: "+33", addr: "Adresse de résidence", ph: "+33 6 00 00 00 00" },
+            "Pologne": { flag: "🇵🇱", code: "+48", addr: "Adresse de résidence", ph: "+48 500 000 000" },
+            "Bénin": { flag: "🇧🇯", code: "+229", addr: "Adresse de résidence", ph: "+229 01 00 00 00" },
+            "Côte d'Ivoire": { flag: "🇨🇮", code: "+225", addr: "Adresse de résidence", ph: "+225 07 00 00 00 00" },
+            "Sénégal": { flag: "🇸🇳", code: "+221", addr: "Adresse de résidence", ph: "+221 77 000 00 00" },
+            "Cameroun": { flag: "🇨🇲", code: "+237", addr: "Adresse de résidence", ph: "+237 6 00 00 00 00" },
+            "Togo": { flag: "🇹🇬", code: "+228", addr: "Adresse de résidence", ph: "+228 90 00 00 00" },
+            "Allemagne": { flag: "🇩🇪", code: "+49", addr: "Adresse de résidence", ph: "+49 151 000 0000" },
+            "Espagne": { flag: "🇪🇸", code: "+34", addr: "Adresse de résidence", ph: "+34 600 000 000" },
+            "Italie": { flag: "🇮🇹", code: "+39", addr: "Adresse de résidence", ph: "+39 300 000 0000" },
+            "Royaume-Uni": { flag: "🇬🇧", code: "+44", addr: "Adresse de résidence", ph: "+44 7000 000000" },
+            "Belgique": { flag: "🇧🇪", code: "+32", addr: "Adresse de résidence", ph: "+32 470 00 00 00" },
+            "Suisse": { flag: "🇨🇭", code: "+41", addr: "Adresse de résidence", ph: "+41 70 000 00 00" },
+            "États-Unis": { flag: "🇺🇸", code: "+1", addr: "Adresse de résidence", ph: "+1 000 000 0000" },
+            "Canada": { flag: "🇨🇦", code: "+1", addr: "Adresse de résidence", ph: "+1 000 000 0000" }
+        };
+
+        // Traductions pour le texte "Adresse complète"
+        const TRANSLATIONS = {
+            fr: "Adresse de résidence ou de domicile",
+            en: "Home or residential address",
+            pl: "Adres zamieszkania",
+            de: "Wohnadresse",
+            es: "Dirección de residencia",
+            it: "Indirizzo di residenza",
+            pt: "Endereço de residência",
+            ar: "عنوان الإقامة",
+            ru: "Адрес проживания",
+            zh: "居住地址",
+            tr: "İkamet adresi"
+        };
+
+        // Fonction pour observer les changements sur le champ Pays (rempli par register.js)
+        function watchCountryChanges() {
+            const countryInput = document.getElementById('reg-country');
+            const flagSpan = document.getElementById('country-flag');
+            const phoneInput = document.getElementById('reg-phone');
+            const addressLabel = document.getElementById('lbl-address');
+            const addressInput = document.getElementById('reg-address');
+            
+            if (!countryInput) return;
+
+            let lastCountry = "";
+
+            // On vérifie toutes les 300ms si le pays a été mis à jour par register.js
+            setInterval(() => {
+                const currentCountry = countryInput.value.trim();
+                if (currentCountry && currentCountry !== lastCountry) {
+                    lastCountry = currentCountry;
+
+                    // 1. Mise à jour du drapeau
+                    const data = COUNTRIES_DATA[currentCountry];
+                    if (data) {
+                        flagSpan.textContent = data.flag;
+                        phoneInput.placeholder = data.ph;
+                    } else {
+                        flagSpan.textContent = "🌍"; // Drapeau par défaut
+                    }
+
+                    // 2. Détection de la langue (basée sur le pays ou l'URL, sinon 'fr')
+                    // On suppose que le texte est déjà traduit par register.js, mais on force 
+                    // le texte de l'adresse pour répondre à ta demande.
+                    let detectedLang = 'fr';
+                    if (['France', 'Belgique', 'Suisse', 'Canada'].includes(currentCountry)) detectedLang = 'fr';
+                    else if (currentCountry === 'Pologne') detectedLang = 'pl';
+                    else if (['Allemagne'].includes(currentCountry)) detectedLang = 'de';
+                    else if (['Espagne'].includes(currentCountry)) detectedLang = 'es';
+                    else if (['Italie'].includes(currentCountry)) detectedLang = 'it';
+                    
+                    // Si register.js a déjà mis un data-i18n ou une langue spécifique, on l'utilise
+                    // Mais ici on force la mise à jour du texte de l'adresse
+                    const newAddressText = TRANSLATIONS[detectedLang] || TRANSLATIONS['en'];
+                    
+                    // On vérifie si le texte n'est pas déjà celui-là pour éviter les clignotements
+                    if (!addressLabel.innerHTML.includes(newAddressText)) {
+                        // On garde l'icône et on change le texte
+                        const icon = addressLabel.querySelector('i');
+                        if (icon) {
+                            addressLabel.innerHTML = '';
+                            addressLabel.appendChild(icon);
+                            addressLabel.appendChild(document.createTextNode(' ' + newAddressText));
+                        } else {
+                            addressLabel.textContent = newAddressText;
+                        }
+                        addressInput.placeholder = newAddressText;
+                    }
+                }
+            }, 300);
+        }
+
+        // Lancer la surveillance dès que la page est prête
+        document.addEventListener('DOMContentLoaded', () => {
+            watchCountryChanges();
+        });
+    </script>
 
     <script type="module" src="js/register.js"></script>
 </body>
