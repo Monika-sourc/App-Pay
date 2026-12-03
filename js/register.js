@@ -119,8 +119,10 @@ async function initRegistration() {
         document.getElementById('lbl-fullname').innerHTML = `<i class="fa-solid fa-user"></i> ${translatedTexts.lblFullname}`;
         document.getElementById('reg-fullname').placeholder = translatedTexts.phFullname;
         
-        // 🆕 DATE DE NAISSANCE
+        // 🆕 DATE DE NAISSANCE (Attribution de la langue et du label)
         document.getElementById('lbl-dob').innerHTML = `<i class="fa-solid fa-calendar-days"></i> ${translatedTexts.lblDob}`;
+        const dobInput = document.getElementById('reg-dob');
+        dobInput.setAttribute('lang', lang); // Demande au navigateur d'afficher le sélecteur dans cette langue (si supporté)
         
         document.getElementById('lbl-address').innerHTML = `<i class="fa-solid fa-house"></i> ${translatedTexts.lblAddress}`;
         document.getElementById('reg-address').placeholder = translatedTexts.phAddress;
@@ -132,14 +134,14 @@ async function initRegistration() {
         
         document.getElementById('lbl-country').innerHTML = `<i class="fa-solid fa-earth-americas"></i> ${translatedTexts.lblCountry}`;
         
-        // 🆕 MONTANT SOUHAITÉ
+        // MONTANT SOUHAITÉ
         document.getElementById('lbl-amount').innerHTML = `<i class="fa-solid fa-money-bill-wave"></i> ${translatedTexts.lblAmount}`;
         document.getElementById('reg-amount').placeholder = translatedTexts.phAmount;
         
         document.getElementById('lbl-reason').innerHTML = `<i class="fa-solid fa-comment-dots"></i> ${translatedTexts.lblReason}`;
         document.getElementById('reg-reason').placeholder = translatedTexts.phReason;
         
-        // 🆕 CONSENTEMENT
+        // CONSENTEMENT
         document.getElementById('lbl-consent').textContent = translatedTexts.lblConsent;
         
         btnSubmit.textContent = translatedTexts.btnSubmit;
@@ -180,16 +182,15 @@ form.addEventListener('submit', async (e) => {
     btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ...';
 
     const fullname = document.getElementById('reg-fullname').value.trim();
-    const dob = document.getElementById('reg-dob').value;
+    const dob = document.getElementById('reg-dob').value; // Format YYYY-MM-DD renvoyé par l'input natif
     const address = document.getElementById('reg-address').value.trim();
     const phone = document.getElementById('reg-phone').value.trim();
     const amount = parseFloat(document.getElementById('reg-amount').value) || 0;
     const reason = document.getElementById('reg-reason').value.trim();
     const consent = document.getElementById('reg-consent').checked;
 
-    // 🆕 Vérification du consentement
     if (!consent) {
-        alert(translatedTexts.lblConsent); // Ou un message d'erreur spécifique
+        alert(translatedTexts.lblConsent);
         btnSubmit.disabled = false;
         btnSubmit.textContent = translatedTexts.btnSubmit;
         return;
