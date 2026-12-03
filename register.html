@@ -97,6 +97,33 @@
             padding: 0 10px; overflow: hidden;
         }
         
+        /* 🆕 LIGNES FIXES SÉPARÉES EN 3 */
+        .picker-highlight-overlay {
+            position: absolute;
+            top: 50%;
+            left: 10px; /* Aligné avec le padding */
+            right: 10px;
+            transform: translateY(-50%);
+            height: 56px; /* Hauteur d'un élément */
+            display: flex;
+            pointer-events: none; /* Laisse passer les clics */
+            z-index: 1;
+        }
+        .highlight-col {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .highlight-line {
+            position: absolute;
+            bottom: 10px; /* Ajuste la position de la ligne sous le texte */
+            width: 60%; /* Longueur de la petite ligne */
+            height: 2px; /* Épaisseur */
+            background-color: #888;
+            border-radius: 2px;
+        }
+
         .date-picker-body::before, .date-picker-body::after {
             content: ''; position: absolute; left: 0; right: 0; height: 60px; z-index: 2; pointer-events: none;
         }
@@ -106,25 +133,22 @@
         .picker-column {
             flex: 1; overflow-y: scroll; scroll-snap-type: y mandatory;
             scrollbar-width: none; -ms-overflow-style: none; position: relative;
-            padding: 62px 0; /* Ajusté pour centrer parfaitement avec la nouvelle hauteur */
+            padding: 62px 0;
+            z-index: 3; /* Au-dessus des lignes */
         }
         .picker-column::-webkit-scrollbar { display: none; }
         
-        /* 🆕 ESPACEMENT AUGMENTÉ ENTRE LES LIGNES ET LE TEXTE */
         .picker-item {
             height: 56px; 
             display: flex; align-items: center; justify-content: center;
             font-size: 16px; color: #888; scroll-snap-align: center; cursor: pointer;
-            border-top: 2px solid transparent;
-            border-bottom: 2px solid transparent;
             transition: all 0.2s;
         }
         
+        /* 🆕 On enlève les bordures pour ne laisser que les lignes fixes */
         .picker-item.active { 
             font-weight: 700; 
             color: #111; 
-            border-top: 2px solid #555;
-            border-bottom: 2px solid #555;
         }
         
         .date-picker-footer {
@@ -228,6 +252,14 @@
         <div class="date-picker-modal">
             <div class="date-picker-header" id="date-picker-title">Définir la date</div>
             <div class="date-picker-body">
+                
+                <!-- 🆕 LIGNES FIXES SÉPARÉES -->
+                <div class="picker-highlight-overlay">
+                    <div class="highlight-col"><div class="highlight-line"></div></div>
+                    <div class="highlight-col"><div class="highlight-line"></div></div>
+                    <div class="highlight-col"><div class="highlight-line"></div></div>
+                </div>
+
                 <div class="picker-column" id="picker-day"></div>
                 <div class="picker-column" id="picker-month"></div>
                 <div class="picker-column" id="picker-year"></div>
