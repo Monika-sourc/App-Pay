@@ -305,7 +305,6 @@ function showToast(message, type = 'success') {
 function showConfirmModal({ title = 'Attention', message = '', confirmText = 'Confirmer', cancelText = 'Annuler', type = 'danger' }) {
     return new Promise((resolve) => {
         const modal = document.getElementById('confirm-modal');
-        // Si la modale n'existe pas dans le HTML, on crée une alerte basique en fallback
         if (!modal) {
             resolve(confirm(message));
             return;
@@ -471,19 +470,38 @@ function injectAdminUI() {
     const regCard = document.getElementById('registration-card');
     const regInterface = document.getElementById('registration-interface');
     
-    regCard.addEventListener('click', () => {
+    // 🆕 FONCTIONS POUR GERER L'AFFICHAGE
+    const openRegInterface = () => {
         const otherSections = container.querySelectorAll(':scope > .form-section, :scope > .clients-section');
         otherSections.forEach(s => s.style.display = 'none');
         regCard.style.display = 'none';
         regInterface.style.display = 'block';
-    });
+    };
 
-    document.getElementById('btn-back-to-admin').addEventListener('click', () => {
+    const closeRegInterface = () => {
         const otherSections = container.querySelectorAll(':scope > .form-section, :scope > .clients-section');
         otherSections.forEach(s => s.style.display = '');
         regCard.style.display = 'block';
         regInterface.style.display = 'none';
         resetForm();
+    };
+
+    // 🆕 GESTION DE L'HISTORIQUE DU NAVIGATEUR (BOUTON RETOUR DU TÉLÉPHONE)
+    regCard.addEventListener('click', () => {
+        history.pushState({ view: 'registration' }, '', '#registration');
+        openRegInterface();
+    });
+
+    document.getElementById('btn-back-to-admin').addEventListener('click', () => {
+        history.back(); // Déclenche l'événement popstate
+    });
+
+    window.addEventListener('popstate', (e) => {
+        if (e.state && e.state.view === 'registration') {
+            openRegInterface();
+        } else {
+            closeRegInterface();
+        }
     });
 
     document.getElementById('l-country').addEventListener('change', (e) => {
@@ -731,7 +749,6 @@ window.handleSendLink = async function(token) {
     }
 };
 
-// 🆕 SUPPRESSION AVEC LA BELLE FENÊTRE MODALE
 window.handleDeleteLink = async function(token) {
     const isConfirmed = await showConfirmModal({
         title: 'Supprimer le lien',
@@ -849,6 +866,9 @@ window.handleValidateLink = async function(token) {
 onAuthStateChanged(auth, (user) => {
     if (user && !user.isAnonymous) {
         currentAdmin = { uid: user.uid, email: user.email };
+        // 🆕 On pousse un état initial pour empêcher le retour de quitter l'admin immédiatement
+        history.replaceState({ view: 'admin' }, '', window.location.href);
+        
         setTimeout(() => {
             injectAdminUI();
             loadLinks();
