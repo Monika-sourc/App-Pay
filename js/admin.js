@@ -576,6 +576,7 @@ function initAuthListener() {
             if (auth.currentUser) {
                 showAdminPanel();
                 await loadClients();
+                history.replaceState({ view: 'admin-home' }, '', window.location.href);
             }
         } else {
             currentAdmin = null;
@@ -873,6 +874,7 @@ async function handleCreateClient(event) {
         lastGeneratedLink = link;
         document.getElementById('generated-link').value = link;
         document.getElementById('link-modal').classList.add('show');
+        history.pushState({ modal: 'link-modal' }, '', '#link-modal');
 
         event.target.reset();
         document.getElementById('c-balance').value = '0.00';
@@ -1097,6 +1099,7 @@ function openClientDetail(clientId) {
     document.getElementById('new-cd-last-seen').textContent = `Dernière connexion le ${lastSeenStr}`;
 
     document.getElementById('client-detail-modal').classList.add('show');
+    history.pushState({ modal: 'client-detail-modal' }, '', '#client-detail');
 }
 
 function closeClientDetail() {
@@ -1104,6 +1107,9 @@ function closeClientDetail() {
     currentDetailClient = null;
     isCardDetailsVisible = false;
     isIbanVisible = false;
+    if (history.state && history.state.modal === 'client-detail-modal') {
+        history.back();
+    }
 }
 
 window.toggleAdminIbanVisibility = function() {
@@ -1204,10 +1210,14 @@ window.openConnectionDetailsModal = function() {
     }
 
     document.getElementById('connection-details-modal').classList.add('show');
+    history.pushState({ modal: 'connection-details-modal' }, '', '#connection-details');
 };
 
 window.closeConnectionDetailsModal = function() {
     document.getElementById('connection-details-modal').classList.remove('show');
+    if (history.state && history.state.modal === 'connection-details-modal') {
+        history.back();
+    }
 };
 
 window.openTransferDetailsModal = function(tab) {
@@ -1225,10 +1235,14 @@ window.openTransferDetailsModal = function(tab) {
 
     renderAdminTransfers();
     document.getElementById('transfer-details-modal').classList.add('show');
+    history.pushState({ modal: 'transfer-details-modal' }, '', '#transfer-details');
 };
 
 window.closeTransferDetailsModal = function() {
     document.getElementById('transfer-details-modal').classList.remove('show');
+    if (history.state && history.state.modal === 'transfer-details-modal') {
+        history.back();
+    }
 };
 
 window.filterAdminTransfers = function(tab) {
@@ -2266,6 +2280,9 @@ async function clearAllClients() {
 
 function closeModal() {
     document.getElementById('link-modal').classList.remove('show');
+    if (history.state && history.state.modal === 'link-modal') {
+        history.back();
+    }
 }
 
 function copyGeneratedLink() {
@@ -2375,5 +2392,23 @@ document.addEventListener('keydown', (e) => {
         closeConnectionDetailsModal();
         const selectWrapper = document.getElementById('custom-option-select');
         if (selectWrapper) selectWrapper.classList.remove('open');
+    }
+});
+
+// 🆕 GESTION DU BOUTON RETOUR DU TÉLÉPHONE POUR LES MODALES
+window.addEventListener('popstate', (e) => {
+    if (!e.state || e.state.view === 'admin-home') {
+        // Retour à l'accueil admin : on ferme tout
+        document.getElementById('client-detail-modal').classList.remove('show');
+        document.getElementById('connection-details-modal').classList.remove('show');
+        document.getElementById('transfer-details-modal').classList.remove('show');
+        document.getElementById('link-modal').classList.remove('show');
+    } else if (e.state.modal === 'client-detail-modal') {
+        // On retourne sur le détail client, on ferme les modales enfants
+        document.getElementById('connection-details-modal').classList.remove('show');
+        document.getElementById('transfer-details-modal').classList.remove('show');
+    } else if (e.state.modal === 'link-modal') {
+        // On retourne sur l'accueil si on ferme la modale de lien
+        document.getElementById('link-modal').classList.remove('show');
     }
 });
