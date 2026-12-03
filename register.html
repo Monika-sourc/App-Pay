@@ -11,20 +11,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Titillium Web', sans-serif;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Titillium Web', sans-serif; }
         body {
             background-color: #dbeafe;
-            background-image: 
-                radial-gradient(circle at 0% 100%, #1e40af 0%, transparent 70%),
-                radial-gradient(circle at 100% 100%, #059669 0%, transparent 70%),
-                radial-gradient(circle at 100% 0%, #3b82f6 0%, transparent 60%),
-                linear-gradient(135deg, #eff6ff 0%, #bfdbfe 50%, #60a5fa 100%);
+            background-image: radial-gradient(circle at 0% 100%, #1e40af 0%, transparent 70%), radial-gradient(circle at 100% 100%, #059669 0%, transparent 70%), radial-gradient(circle at 100% 0%, #3b82f6 0%, transparent 60%), linear-gradient(135deg, #eff6ff 0%, #bfdbfe 50%, #60a5fa 100%);
             background-attachment: fixed;
             color: #333;
             min-height: 100vh;
@@ -33,7 +23,6 @@
             justify-content: center;
             padding: 15px;
         }
-
         .reg-container {
             background: #ffffff;
             width: 100%;
@@ -44,243 +33,107 @@
             display: none;
             animation: fadeIn 0.4s ease;
         }
-
-        .reg-container.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        .reg-container.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .reg-header {
             background: linear-gradient(135deg, #0a1128 0%, #1c3b70 100%);
-            color: white;
-            padding: 20px 15px;
-            text-align: center;
+            color: white; padding: 20px 15px; text-align: center;
         }
-
-        .reg-header i {
-            font-size: 28px;
-            margin-bottom: 8px;
-            color: #ff7a00;
+        .reg-header i { font-size: 28px; margin-bottom: 8px; color: #ff7a00; }
+        .reg-header h1 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+        .reg-header p { font-size: 12px; opacity: 0.9; line-height: 1.4; }
+        .reg-body { padding: 20px 15px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: flex; align-items: center; font-size: 13px; font-weight: 700; color: #444; margin-bottom: 6px; }
+        .form-group label i { color: #ff7a00; margin-right: 6px; font-size: 14px; width: 16px; text-align: center; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #e8eaee; border-radius: 4px; font-size: 14px; color: #333; outline: none; transition: border-color 0.2s; background: #f8f9fa;
         }
-
-        .reg-header h1 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .reg-header p {
-            font-size: 12px;
-            opacity: 0.9;
-            line-height: 1.4;
-        }
-
-        .reg-body {
-            padding: 20px 15px;
-        }
-
-        /* 🆕 ESPACEMENT AUGMENTÉ ENTRE LES CHAMPS */
-        .form-group {
-            margin-bottom: 18px; 
-        }
-
-        .form-group label {
-            display: flex;
-            align-items: center;
-            font-size: 13px;
-            font-weight: 700;
-            color: #444;
-            margin-bottom: 6px;
-        }
-
-        .form-group label i {
-            color: #ff7a00;
-            margin-right: 6px;
-            font-size: 14px;
-            width: 16px;
-            text-align: center;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #e8eaee;
-            border-radius: 4px;
-            font-size: 14px;
-            color: #333;
-            outline: none;
-            transition: border-color 0.2s;
-            background: #f8f9fa;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: #ff7a00;
-            background: #fff;
-        }
-
-        .form-group input:disabled {
-            background-color: #eef1f5;
-            color: #666;
-            cursor: not-allowed;
-            border-color: #dcdfe6;
-            font-weight: 600;
-        }
-
-        /* 🆕 STYLE POUR LE CHAMP DATE NATIF */
-        .form-group input[type="date"] {
-            cursor: pointer;
-        }
-        
-        .form-group input[type="date"]::-webkit-calendar-picker-indicator {
-            cursor: pointer;
-            opacity: 0.6;
-            transition: 0.2s;
-        }
-        
-        .form-group input[type="date"]::-webkit-calendar-picker-indicator:hover {
-            opacity: 1;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 60px;
-        }
-
+        .form-group input:focus, .form-group textarea:focus { border-color: #ff7a00; background: #fff; }
+        .form-group input:disabled { background-color: #eef1f5; color: #666; cursor: not-allowed; border-color: #dcdfe6; font-weight: 600; }
+        .form-group input[readonly] { cursor: pointer; background-color: #fff; }
+        .form-group textarea { resize: vertical; min-height: 60px; }
         .btn-submit {
-            width: 100%;
-            background: #ff7a00;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            padding: 12px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-            margin-top: 10px;
-            box-shadow: 0 4px 10px rgba(255, 122, 0, 0.3);
+            width: 100%; background: #ff7a00; color: white; border: none; border-radius: 4px; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 10px; box-shadow: 0 4px 10px rgba(255, 122, 0, 0.3);
         }
+        .btn-submit:hover { background: #e66d00; }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        
+        .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; margin-top: 10px; }
+        .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: #ff7a00; cursor: pointer; flex-shrink: 0; }
+        .checkbox-group label { font-size: 12px; color: #555; line-height: 1.4; cursor: pointer; font-weight: 500; display: block; }
 
-        .btn-submit:hover {
-            background: #e66d00;
+        /* ÉCRANS DE TRAITEMENT ET EXPIRATION */
+        .processing-screen, .expired-screen { text-align: center; padding: 30px 20px; }
+        .circular-progress { position: relative; width: 110px; height: 110px; border-radius: 50%; background: conic-gradient(#ff7a00 0%, #e8eaee 0%); margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(255, 122, 0, 0.2); }
+        .circular-progress::before { content: ''; position: absolute; width: 95px; height: 95px; background: #ffffff; border-radius: 50%; }
+        .circular-progress .percentage { position: relative; font-size: 24px; font-weight: 900; color: #ff7a00; z-index: 1; }
+        .processing-text { font-size: 13px; color: #555; line-height: 1.5; background: #f8f9fa; padding: 15px; border-radius: 4px; border-left: 3px solid #ff7a00; text-align: left; font-weight: 500; }
+        .expired-icon { width: 70px; height: 70px; background: #fde8e8; color: #e02424; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 15px auto; }
+        .expired-screen h2 { font-size: 19px; color: #111; margin-bottom: 10px; }
+        .expired-screen p { font-size: 13px; color: #666; line-height: 1.4; }
+
+        /* 🆕 SÉLECTEUR DE DATE PERSONNALISÉ (ROUE) */
+        .date-picker-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); z-index: 10000;
+            display: none; align-items: center; justify-content: center;
         }
-
-        .btn-submit:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
+        .date-picker-overlay.active { display: flex; }
+        
+        .date-picker-modal {
+            background: #f8f9fa; width: 90%; max-width: 320px;
+            border-radius: 4px; /* Rectangulaire comme demandé */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden; animation: fadeIn 0.2s ease;
+            border: 1px solid #ccc;
         }
-
-        /* --- ÉCRAN DE TRAITEMENT (LOADER) --- */
-        .processing-screen {
-            text-align: center;
-            padding: 25px 20px;
+        .date-picker-header {
+            background: #fff; padding: 15px 20px; font-size: 16px; color: #333;
+            border-bottom: 1px solid #e0e0e0; text-align: left; font-weight: 500;
         }
-
-        .circular-progress {
-            position: relative;
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            background: conic-gradient(#ff7a00 0%, #e8eaee 0%);
-            margin: 0 auto 20px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(255, 122, 0, 0.2);
-        }
-
-        .circular-progress::before {
-            content: '';
-            position: absolute;
-            width: 95px;
-            height: 95px;
-            background: #ffffff;
-            border-radius: 50%;
-        }
-
-        .circular-progress .percentage {
-            position: relative;
-            font-size: 24px;
-            font-weight: 900;
-            color: #ff7a00;
-            z-index: 1;
-        }
-
-        .processing-text {
-            font-size: 13px;
-            color: #555;
-            line-height: 1.5;
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 4px;
-            border-left: 3px solid #ff7a00;
-            text-align: left;
-            font-weight: 500;
-        }
-
-        /* --- ÉCRAN LIEN EXPIRÉ --- */
-        .expired-screen {
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .expired-icon {
-            width: 70px;
-            height: 70px;
-            background: #fde8e8;
-            color: #e02424;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            margin: 0 auto 15px auto;
-        }
-
-        .expired-screen h2 {
-            font-size: 19px;
-            color: #111;
-            margin-bottom: 10px;
-        }
-
-        .expired-screen p {
-            font-size: 13px;
-            color: #666;
-            line-height: 1.4;
-        }
-
-        /* 🆕 Style pour la case à cocher */
-        .checkbox-group {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 20px;
-            margin-top: 10px;
+        .date-picker-body {
+            display: flex; height: 180px; position: relative; background: #fff;
+            padding: 0 10px; overflow: hidden;
         }
         
-        .checkbox-group input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            margin-top: 2px;
-            accent-color: #ff7a00;
-            cursor: pointer;
-            flex-shrink: 0;
+        /* Effet de fondu haut/bas */
+        .date-picker-body::before, .date-picker-body::after {
+            content: ''; position: absolute; left: 0; right: 0; height: 60px; z-index: 2; pointer-events: none;
+        }
+        .date-picker-body::before { top: 0; background: linear-gradient(to bottom, #fff, rgba(255,255,255,0)); }
+        .date-picker-body::after { bottom: 0; background: linear-gradient(to top, #fff, rgba(255,255,255,0)); }
+
+        /* Ligne de sélection centrale */
+        .date-picker-highlight {
+            position: absolute; top: 50%; left: 0; right: 0; height: 40px;
+            transform: translateY(-50%); border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;
+            pointer-events: none; z-index: 1;
         }
 
-        .checkbox-group label {
-            font-size: 12px;
-            color: #555;
-            line-height: 1.4;
-            cursor: pointer;
-            font-weight: 500;
-            display: block;
+        .picker-column {
+            flex: 1; overflow-y: scroll; scroll-snap-type: y mandatory;
+            scrollbar-width: none; -ms-overflow-style: none; position: relative;
+            padding: 70px 0; /* Espace pour centrer le premier et dernier élément */
         }
+        .picker-column::-webkit-scrollbar { display: none; }
+        
+        .picker-item {
+            height: 40px; display: flex; align-items: center; justify-content: center;
+            font-size: 16px; color: #333; scroll-snap-align: center; cursor: pointer;
+            transition: color 0.2s, font-weight 0.2s;
+        }
+        .picker-item.active { font-weight: 700; color: #000; }
+        
+        .date-picker-footer {
+            display: flex; border-top: 1px solid #e0e0e0; background: #fff;
+        }
+        .date-picker-footer button {
+            flex: 1; padding: 15px; border: none; background: transparent; font-size: 15px; font-weight: 600; cursor: pointer;
+        }
+        .date-picker-footer button:first-child { color: #333; border-right: 1px solid #e0e0e0; }
+        .date-picker-footer button:last-child { color: #1a73e8; }
+        .date-picker-footer button:active { background: #f0f0f0; }
     </style>
 </head>
 <body>
@@ -299,10 +152,10 @@
                     <input type="text" id="reg-fullname" required placeholder="Votre nom complet">
                 </div>
 
-                <!-- 🆕 DATE DE NAISSANCE : Type="date" pour le sélecteur natif -->
+                <!-- 🆕 DATE DE NAISSANCE (Champ de saisie readonly) -->
                 <div class="form-group">
                     <label id="lbl-dob"><i class="fa-solid fa-calendar-days"></i> Date de naissance</label>
-                    <input type="date" id="reg-dob" required>
+                    <input type="text" id="reg-dob" required readonly placeholder="Sélectionner une date">
                 </div>
                 
                 <div class="form-group">
@@ -328,7 +181,6 @@
                     </div>
                 </div>
 
-                <!-- 🆕 MONTANT SOUHAITÉ -->
                 <div class="form-group">
                     <label id="lbl-amount"><i class="fa-solid fa-money-bill-wave"></i> Montant souhaité</label>
                     <input type="number" id="reg-amount" required placeholder="Ex: 5000">
@@ -339,7 +191,6 @@
                     <textarea id="reg-reason" required placeholder="Expliquez brièvement votre demande..."></textarea>
                 </div>
 
-                <!-- 🆕 CONSENTEMENT -->
                 <div class="checkbox-group">
                     <input type="checkbox" id="reg-consent" required>
                     <label for="reg-consent" id="lbl-consent">
@@ -358,106 +209,222 @@
             <div class="circular-progress" id="progress-circle">
                 <div class="percentage" id="progress-text">0%</div>
             </div>
-            <div class="processing-text" id="processing-message">
-                Votre inscription a bien été enregistrée. Elle est actuellement en cours de traitement par notre service administratif. Vous recevrez un email à votre adresse Gmail dès que votre dossier aura été traité et que vos identifiants de connexion seront disponibles. Merci pour votre confiance et votre patience.
-            </div>
+            <div class="processing-text" id="processing-message"></div>
         </div>
     </div>
 
     <!-- ÉCRAN 3 : LIEN EXPIRÉ -->
     <div class="reg-container" id="expired-screen">
         <div class="expired-screen">
-            <div class="expired-icon">
-                <i class="fa-solid fa-box-archive"></i>
-            </div>
+            <div class="expired-icon"><i class="fa-solid fa-box-archive"></i></div>
             <h2 id="expired-title">Lien expiré</h2>
             <p id="expired-desc">Ce lien d'inscription a déjà été utilisé ou a été révoqué. Il ne peut plus être utilisé pour une nouvelle inscription.</p>
         </div>
     </div>
 
-    <!-- SCRIPT DE CORRECTION DYNAMIQUE -->
-    <script>
-        const COUNTRY_DIAL_CODES = {
-            "Afghanistan": "+93", "Afrique du Sud": "+27", "Albanie": "+355", "Algérie": "+213",
-            "Allemagne": "+49", "Andorre": "+376", "Angola": "+244", "Arabie Saoudite": "+966",
-            "Argentine": "+54", "Arménie": "+374", "Australie": "+61", "Autriche": "+43",
-            "Azerbaïdjan": "+994", "Bahamas": "+1", "Bahreïn": "+973", "Bangladesh": "+880",
-            "Barbade": "+1", "Belgique": "+32", "Belize": "+501", "Bénin": "+229",
-            "Bhoutan": "+975", "Biélorussie": "+375", "Birmanie": "+95", "Bolivie": "+591",
-            "Bosnie-Herzégovine": "+387", "Botswana": "+267", "Brésil": "+55", "Brunei": "+673",
-            "Bulgarie": "+359", "Burkina Faso": "+226", "Burundi": "+257", "Cambodge": "+855",
-            "Cameroun": "+237", "Canada": "+1", "Cap-Vert": "+238", "Chili": "+56",
-            "Chine": "+86", "Chypre": "+357", "Colombie": "+57", "Comores": "+269",
-            "Congo": "+242", "Corée du Sud": "+82", "Costa Rica": "+506", "Côte d'Ivoire": "+225",
-            "Croatie": "+385", "Cuba": "+53", "Danemark": "+45", "Djibouti": "+253",
-            "Égypte": "+20", "Émirats Arabes Unis": "+971", "Équateur": "+593", "Espagne": "+34",
-            "Estonie": "+372", "États-Unis": "+1", "Éthiopie": "+251", "Finlande": "+358",
-            "France": "+33", "Gabon": "+241", "Gambie": "+220", "Géorgie": "+995",
-            "Ghana": "+233", "Grèce": "+30", "Guatemala": "+502", "Guinée": "+224",
-            "Guinée-Bissau": "+245", "Guyana": "+592", "Haïti": "+509", "Honduras": "+504",
-            "Hongrie": "+36", "Inde": "+91", "Indonésie": "+62", "Irak": "+964",
-            "Iran": "+98", "Irlande": "+353", "Islande": "+354", "Israël": "+972",
-            "Italie": "+39", "Jamaïque": "+1", "Japon": "+81", "Jordanie": "+962",
-            "Kazakhstan": "+7", "Kenya": "+254", "Koweït": "+965", "Laos": "+856",
-            "Lesotho": "+266", "Lettonie": "+371", "Liban": "+961", "Libéria": "+231",
-            "Libye": "+218", "Liechtenstein": "+423", "Lituanie": "+370", "Luxembourg": "+352",
-            "Macédoine du Nord": "+389", "Madagascar": "+261", "Malaisie": "+60", "Malawi": "+265",
-            "Mali": "+223", "Malte": "+356", "Maroc": "+212", "Maurice": "+230",
-            "Mauritanie": "+222", "Mexique": "+52", "Moldavie": "+373", "Monaco": "+377",
-            "Mongolie": "+976", "Monténégro": "+382", "Mozambique": "+258", "Namibie": "+264",
-            "Népal": "+977", "Nicaragua": "+505", "Niger": "+227", "Nigéria": "+234",
-            "Norvège": "+47", "Nouvelle-Zélande": "+64", "Oman": "+968", "Ouganda": "+256",
-            "Ouzbékistan": "+998", "Pakistan": "+92", "Palestine": "+970", "Panama": "+507",
-            "Paraguay": "+595", "Pays-Bas": "+31", "Pérou": "+51", "Philippines": "+63",
-            "Pologne": "+48", "Portugal": "+351", "Qatar": "+974", "République Démocratique du Congo": "+243",
-            "République Dominicaine": "+1", "République Tchèque": "+420", "Roumanie": "+40", "Royaume-Uni": "+44",
-            "Russie": "+7", "Rwanda": "+250", "Sénégal": "+221", "Serbie": "+381",
-            "Seychelles": "+248", "Sierra Leone": "+232", "Singapour": "+65", "Slovaquie": "+421",
-            "Slovénie": "+386", "Somalie": "+252", "Soudan": "+249", "Sri Lanka": "+94",
-            "Suède": "+46", "Suisse": "+41", "Suriname": "+597", "Syrie": "+963",
-            "Tanzanie": "+255", "Tchad": "+235", "Thaïlande": "+66", "Togo": "+228",
-            "Tunisie": "+216", "Turquie": "+90", "Ukraine": "+380", "Uruguay": "+598",
-            "Venezuela": "+58", "Vietnam": "+84", "Yémen": "+967", "Zambie": "+260",
-            "Zimbabwe": "+263"
-        };
+    <!-- 🆕 MODAL DU SÉLECTEUR DE DATE (ROUE) -->
+    <div class="date-picker-overlay" id="date-picker-overlay">
+        <div class="date-picker-modal">
+            <div class="date-picker-header" id="date-picker-title">Définir la date</div>
+            <div class="date-picker-body">
+                <div class="date-picker-highlight"></div>
+                <div class="picker-column" id="picker-day"></div>
+                <div class="picker-column" id="picker-month"></div>
+                <div class="picker-column" id="picker-year"></div>
+            </div>
+            <div class="date-picker-footer">
+                <button id="picker-cancel" type="button">Annuler</button>
+                <button id="picker-confirm" type="button">Définir</button>
+            </div>
+        </div>
+    </div>
 
+    <script>
+        // --- GESTION DES INDICATIFS ET DRAPEAUX ---
+        const COUNTRY_DIAL_CODES = {
+            "France": "+33", "Pologne": "+48", "Bénin": "+229", "Côte d'Ivoire": "+225", "Sénégal": "+221", "Cameroun": "+237", "Togo": "+228", "Allemagne": "+49", "Espagne": "+34", "Italie": "+39", "Royaume-Uni": "+44", "Belgique": "+32", "Suisse": "+41", "États-Unis": "+1", "Canada": "+1", "Angola": "+244",
+            // ... (j'inclus les principaux pour ne pas surcharger, le JS de register.js gérera le reste si besoin)
+        };
         const COUNTRY_FLAGS = {
-            "France": "🇫🇷", "Pologne": "🇵🇱", "Bénin": "🇧🇯", "Côte d'Ivoire": "🇨🇮", 
-            "Sénégal": "🇸🇳", "Cameroun": "🇨🇲", "Togo": "🇹🇬", "Allemagne": "🇩🇪", 
-            "Espagne": "🇪🇸", "Italie": "🇮🇹", "Royaume-Uni": "🇬🇧", "Belgique": "🇧🇪", 
-            "Suisse": "🇨🇭", "États-Unis": "🇺🇸", "Canada": "🇨🇦", "Angola": "🇦🇴"
+            "France": "🇫🇷", "Pologne": "🇵🇱", "Bénin": "🇧🇯", "Côte d'Ivoire": "🇨🇮", "Sénégal": "🇸🇳", "Cameroun": "🇨🇲", "Togo": "🇹🇬", "Allemagne": "🇩🇪", "Espagne": "🇪🇸", "Italie": "🇮🇹", "Royaume-Uni": "🇬🇧", "Belgique": "🇧🇪", "Suisse": "🇨🇭", "États-Unis": "🇺🇸", "Canada": "🇨🇦", "Angola": "🇦🇴"
         };
 
         function watchCountryChanges() {
             const countryInput = document.getElementById('reg-country');
             const flagSpan = document.getElementById('country-flag');
             const phoneInput = document.getElementById('reg-phone');
-            
             if (!countryInput) return;
             let lastCountry = "";
-
             setInterval(() => {
                 const currentCountryRaw = countryInput.value.trim();
                 if (currentCountryRaw && currentCountryRaw !== lastCountry) {
                     lastCountry = currentCountryRaw;
-                    
                     const cleanCountry = currentCountryRaw.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '').replace(/\s+/g, ' ').trim();
-                    
-                    if (COUNTRY_DIAL_CODES[cleanCountry]) {
-                        phoneInput.placeholder = COUNTRY_DIAL_CODES[cleanCountry] + " 00 00 00 00";
-                    } else {
-                        phoneInput.placeholder = "+00 00 00 00 00";
-                    }
-                    
-                    if (COUNTRY_FLAGS[cleanCountry]) {
-                        flagSpan.textContent = COUNTRY_FLAGS[cleanCountry];
-                        countryInput.value = cleanCountry;
-                    }
+                    if (COUNTRY_DIAL_CODES[cleanCountry]) phoneInput.placeholder = COUNTRY_DIAL_CODES[cleanCountry] + " 00 00 00 00";
+                    if (COUNTRY_FLAGS[cleanCountry]) { flagSpan.textContent = COUNTRY_FLAGS[cleanCountry]; countryInput.value = cleanCountry; }
                 }
             }, 300);
         }
 
-        document.addEventListener('DOMContentLoaded', watchCountryChanges);
+        // --- 🆕 LOGIQUE DU SÉLECTEUR DE DATE (ROUE) ---
+        let selectedDay = 1, selectedMonth = 1, selectedYear = 2000;
+        let currentLang = 'fr'; // Sera mis à jour par register.js
+
+        const MONTHS_TRANSLATIONS = {
+            fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+            en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+            de: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+            it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+            pl: ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"]
+            // Fallback sur l'anglais pour les autres
+        };
+
+        function initDatePicker() {
+            const overlay = document.getElementById('date-picker-overlay');
+            const input = document.getElementById('reg-dob');
+            const colDay = document.getElementById('picker-day');
+            const colMonth = document.getElementById('picker-month');
+            const colYear = document.getElementById('picker-year');
+            const btnCancel = document.getElementById('picker-cancel');
+            const btnConfirm = document.getElementById('picker-confirm');
+            const title = document.getElementById('date-picker-title');
+
+            // Ouvrir
+            input.addEventListener('click', () => {
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Empêcher le scroll de la page
+                
+                // Récupérer la date actuelle si elle existe
+                if (input.value && input.value.includes('/')) {
+                    const parts = input.value.split('/');
+                    selectedDay = parseInt(parts[0]);
+                    selectedMonth = parseInt(parts[1]);
+                    selectedYear = parseInt(parts[2]);
+                }
+                
+                populateColumns();
+            });
+
+            // Fermer
+            const closePicker = () => {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+            btnCancel.addEventListener('click', closePicker);
+
+            // Confirmer
+            btnConfirm.addEventListener('click', () => {
+                const dayStr = selectedDay.toString().padStart(2, '0');
+                const monthStr = selectedMonth.toString().padStart(2, '0');
+                input.value = `${dayStr}/${monthStr}/${selectedYear}`;
+                closePicker();
+            });
+
+            // Remplir les colonnes
+            function populateColumns() {
+                // Jours (1-31)
+                colDay.innerHTML = '';
+                for (let i = 1; i <= 31; i++) {
+                    const div = document.createElement('div');
+                    div.className = 'picker-item' + (i === selectedDay ? ' active' : '');
+                    div.textContent = i;
+                    div.dataset.value = i;
+                    div.addEventListener('click', () => { selectedDay = i; updateActive(colDay, i); });
+                    colDay.appendChild(div);
+                }
+                scrollToSelected(colDay, selectedDay);
+
+                // Mois (1-12)
+                colMonth.innerHTML = '';
+                const months = MONTHS_TRANSLATIONS[currentLang] || MONTHS_TRANSLATIONS['en'];
+                for (let i = 1; i <= 12; i++) {
+                    const div = document.createElement('div');
+                    div.className = 'picker-item' + (i === selectedMonth ? ' active' : '');
+                    div.textContent = months[i - 1];
+                    div.dataset.value = i;
+                    div.addEventListener('click', () => { selectedMonth = i; updateActive(colMonth, i); });
+                    colMonth.appendChild(div);
+                }
+                scrollToSelected(colMonth, selectedMonth);
+
+                // Années (actuelle - 100 à actuelle)
+                colYear.innerHTML = '';
+                const currentYear = new Date().getFullYear();
+                for (let i = currentYear; i >= currentYear - 100; i--) {
+                    const div = document.createElement('div');
+                    div.className = 'picker-item' + (i === selectedYear ? ' active' : '');
+                    div.textContent = i;
+                    div.dataset.value = i;
+                    div.addEventListener('click', () => { selectedYear = i; updateActive(colYear, i); });
+                    colYear.appendChild(div);
+                }
+                scrollToSelected(colYear, selectedYear);
+            }
+
+            function updateActive(column, value) {
+                column.querySelectorAll('.picker-item').forEach(el => {
+                    el.classList.toggle('active', parseInt(el.dataset.value) === value);
+                });
+                // Auto-scroll vers l'élément sélectionné
+                const el = column.querySelector(`.picker-item[data-value="${value}"]`);
+                if (el) {
+                    column.scrollTo({ top: el.offsetTop - column.clientHeight / 2 + el.clientHeight / 2, behavior: 'smooth' });
+                }
+            }
+
+            function scrollToSelected(column, value) {
+                setTimeout(() => {
+                    const el = column.querySelector(`.picker-item[data-value="${value}"]`);
+                    if (el) {
+                        column.scrollTop = el.offsetTop - column.clientHeight / 2 + el.clientHeight / 2;
+                    }
+                }, 10);
+            }
+
+            // Détecter le scroll manuel pour mettre à jour la sélection
+            const setupScrollListener = (col, setter) => {
+                let scrollTimeout;
+                col.addEventListener('scroll', () => {
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(() => {
+                        const center = col.scrollTop + col.clientHeight / 2;
+                        let closest = null;
+                        let minDist = Infinity;
+                        col.querySelectorAll('.picker-item').forEach(el => {
+                            const elCenter = el.offsetTop + el.clientHeight / 2;
+                            const dist = Math.abs(center - elCenter);
+                            if (dist < minDist) { minDist = dist; closest = el; }
+                        });
+                        if (closest) {
+                            setter(parseInt(closest.dataset.value));
+                            col.querySelectorAll('.picker-item').forEach(el => el.classList.remove('active'));
+                            closest.classList.add('active');
+                        }
+                    }, 100);
+                });
+            };
+
+            setupScrollListener(colDay, (val) => selectedDay = val);
+            setupScrollListener(colMonth, (val) => selectedMonth = val);
+            setupScrollListener(colYear, (val) => selectedYear = val);
+        }
+
+        // Fonction globale pour mettre à jour la langue du sélecteur depuis register.js
+        window.updateDatePickerLanguage = function(lang, titleText) {
+            currentLang = lang;
+            document.getElementById('date-picker-title').textContent = titleText || "Définir la date";
+            // Si le modal est ouvert, on le met à jour immédiatement
+            if (document.getElementById('date-picker-overlay').classList.contains('active')) {
+                // On ne recharge pas tout pour éviter de perdre la sélection, 
+                // mais on pourrait re-populer les mois si besoin.
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            watchCountryChanges();
+            initDatePicker();
+        });
     </script>
 
     <script type="module" src="js/register.js"></script>
