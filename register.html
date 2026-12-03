@@ -73,7 +73,7 @@
         .expired-screen h2 { font-size: 19px; color: #111; margin-bottom: 10px; }
         .expired-screen p { font-size: 13px; color: #666; line-height: 1.4; }
 
-        /* 🆕 SÉLECTEUR DE DATE PERSONNALISÉ (ROUE) */
+        /* SÉLECTEUR DE DATE PERSONNALISÉ (ROUE) */
         .date-picker-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.5); z-index: 10000;
@@ -83,7 +83,7 @@
         
         .date-picker-modal {
             background: #f8f9fa; width: 90%; max-width: 320px;
-            border-radius: 4px; /* Rectangulaire comme demandé */
+            border-radius: 4px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             overflow: hidden; animation: fadeIn 0.2s ease;
             border: 1px solid #ccc;
@@ -97,14 +97,12 @@
             padding: 0 10px; overflow: hidden;
         }
         
-        /* Effet de fondu haut/bas */
         .date-picker-body::before, .date-picker-body::after {
             content: ''; position: absolute; left: 0; right: 0; height: 60px; z-index: 2; pointer-events: none;
         }
         .date-picker-body::before { top: 0; background: linear-gradient(to bottom, #fff, rgba(255,255,255,0)); }
         .date-picker-body::after { bottom: 0; background: linear-gradient(to top, #fff, rgba(255,255,255,0)); }
 
-        /* Ligne de sélection centrale */
         .date-picker-highlight {
             position: absolute; top: 50%; left: 0; right: 0; height: 40px;
             transform: translateY(-50%); border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;
@@ -114,7 +112,7 @@
         .picker-column {
             flex: 1; overflow-y: scroll; scroll-snap-type: y mandatory;
             scrollbar-width: none; -ms-overflow-style: none; position: relative;
-            padding: 70px 0; /* Espace pour centrer le premier et dernier élément */
+            padding: 70px 0;
         }
         .picker-column::-webkit-scrollbar { display: none; }
         
@@ -152,7 +150,6 @@
                     <input type="text" id="reg-fullname" required placeholder="Votre nom complet">
                 </div>
 
-                <!-- 🆕 DATE DE NAISSANCE (Champ de saisie readonly) -->
                 <div class="form-group">
                     <label id="lbl-dob"><i class="fa-solid fa-calendar-days"></i> Date de naissance</label>
                     <input type="text" id="reg-dob" required readonly placeholder="Sélectionner une date">
@@ -222,7 +219,7 @@
         </div>
     </div>
 
-    <!-- 🆕 MODAL DU SÉLECTEUR DE DATE (ROUE) -->
+    <!-- SÉLECTEUR DE DATE PERSONNALISÉ (ROUE) -->
     <div class="date-picker-overlay" id="date-picker-overlay">
         <div class="date-picker-modal">
             <div class="date-picker-header" id="date-picker-title">Définir la date</div>
@@ -242,8 +239,7 @@
     <script>
         // --- GESTION DES INDICATIFS ET DRAPEAUX ---
         const COUNTRY_DIAL_CODES = {
-            "France": "+33", "Pologne": "+48", "Bénin": "+229", "Côte d'Ivoire": "+225", "Sénégal": "+221", "Cameroun": "+237", "Togo": "+228", "Allemagne": "+49", "Espagne": "+34", "Italie": "+39", "Royaume-Uni": "+44", "Belgique": "+32", "Suisse": "+41", "États-Unis": "+1", "Canada": "+1", "Angola": "+244",
-            // ... (j'inclus les principaux pour ne pas surcharger, le JS de register.js gérera le reste si besoin)
+            "France": "+33", "Pologne": "+48", "Bénin": "+229", "Côte d'Ivoire": "+225", "Sénégal": "+221", "Cameroun": "+237", "Togo": "+228", "Allemagne": "+49", "Espagne": "+34", "Italie": "+39", "Royaume-Uni": "+44", "Belgique": "+32", "Suisse": "+41", "États-Unis": "+1", "Canada": "+1", "Angola": "+244"
         };
         const COUNTRY_FLAGS = {
             "France": "🇫🇷", "Pologne": "🇵🇱", "Bénin": "🇧🇯", "Côte d'Ivoire": "🇨🇮", "Sénégal": "🇸🇳", "Cameroun": "🇨🇲", "Togo": "🇹🇬", "Allemagne": "🇩🇪", "Espagne": "🇪🇸", "Italie": "🇮🇹", "Royaume-Uni": "🇬🇧", "Belgique": "🇧🇪", "Suisse": "🇨🇭", "États-Unis": "🇺🇸", "Canada": "🇨🇦", "Angola": "🇦🇴"
@@ -266,9 +262,9 @@
             }, 300);
         }
 
-        // --- 🆕 LOGIQUE DU SÉLECTEUR DE DATE (ROUE) ---
+        // --- LOGIQUE DU SÉLECTEUR DE DATE (ROUE) ---
         let selectedDay = 1, selectedMonth = 1, selectedYear = 2000;
-        let currentLang = 'fr'; // Sera mis à jour par register.js
+        let currentLang = 'fr';
 
         const MONTHS_TRANSLATIONS = {
             fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
@@ -277,7 +273,6 @@
             de: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
             it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
             pl: ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"]
-            // Fallback sur l'anglais pour les autres
         };
 
         function initDatePicker() {
@@ -288,14 +283,11 @@
             const colYear = document.getElementById('picker-year');
             const btnCancel = document.getElementById('picker-cancel');
             const btnConfirm = document.getElementById('picker-confirm');
-            const title = document.getElementById('date-picker-title');
 
-            // Ouvrir
             input.addEventListener('click', () => {
                 overlay.classList.add('active');
-                document.body.style.overflow = 'hidden'; // Empêcher le scroll de la page
+                document.body.style.overflow = 'hidden';
                 
-                // Récupérer la date actuelle si elle existe
                 if (input.value && input.value.includes('/')) {
                     const parts = input.value.split('/');
                     selectedDay = parseInt(parts[0]);
@@ -306,14 +298,12 @@
                 populateColumns();
             });
 
-            // Fermer
             const closePicker = () => {
                 overlay.classList.remove('active');
                 document.body.style.overflow = '';
             };
             btnCancel.addEventListener('click', closePicker);
 
-            // Confirmer
             btnConfirm.addEventListener('click', () => {
                 const dayStr = selectedDay.toString().padStart(2, '0');
                 const monthStr = selectedMonth.toString().padStart(2, '0');
@@ -321,9 +311,8 @@
                 closePicker();
             });
 
-            // Remplir les colonnes
             function populateColumns() {
-                // Jours (1-31)
+                // Jours
                 colDay.innerHTML = '';
                 for (let i = 1; i <= 31; i++) {
                     const div = document.createElement('div');
@@ -335,7 +324,7 @@
                 }
                 scrollToSelected(colDay, selectedDay);
 
-                // Mois (1-12)
+                // Mois
                 colMonth.innerHTML = '';
                 const months = MONTHS_TRANSLATIONS[currentLang] || MONTHS_TRANSLATIONS['en'];
                 for (let i = 1; i <= 12; i++) {
@@ -348,10 +337,11 @@
                 }
                 scrollToSelected(colMonth, selectedMonth);
 
-                // Années (actuelle - 100 à actuelle)
+                // Années (1875 à l'année actuelle)
                 colYear.innerHTML = '';
                 const currentYear = new Date().getFullYear();
-                for (let i = currentYear; i >= currentYear - 100; i--) {
+                const minYear = 1875;
+                for (let i = currentYear; i >= minYear; i--) {
                     const div = document.createElement('div');
                     div.className = 'picker-item' + (i === selectedYear ? ' active' : '');
                     div.textContent = i;
@@ -366,7 +356,6 @@
                 column.querySelectorAll('.picker-item').forEach(el => {
                     el.classList.toggle('active', parseInt(el.dataset.value) === value);
                 });
-                // Auto-scroll vers l'élément sélectionné
                 const el = column.querySelector(`.picker-item[data-value="${value}"]`);
                 if (el) {
                     column.scrollTo({ top: el.offsetTop - column.clientHeight / 2 + el.clientHeight / 2, behavior: 'smooth' });
@@ -382,7 +371,6 @@
                 }, 10);
             }
 
-            // Détecter le scroll manuel pour mettre à jour la sélection
             const setupScrollListener = (col, setter) => {
                 let scrollTimeout;
                 col.addEventListener('scroll', () => {
@@ -410,15 +398,9 @@
             setupScrollListener(colYear, (val) => selectedYear = val);
         }
 
-        // Fonction globale pour mettre à jour la langue du sélecteur depuis register.js
         window.updateDatePickerLanguage = function(lang, titleText) {
             currentLang = lang;
             document.getElementById('date-picker-title').textContent = titleText || "Définir la date";
-            // Si le modal est ouvert, on le met à jour immédiatement
-            if (document.getElementById('date-picker-overlay').classList.contains('active')) {
-                // On ne recharge pas tout pour éviter de perdre la sélection, 
-                // mais on pourrait re-populer les mois si besoin.
-            }
         };
 
         document.addEventListener('DOMContentLoaded', () => {
