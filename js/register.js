@@ -32,7 +32,12 @@ const BASE_TEXTS = {
     btnSubmit: "Terminer mon inscription",
     processing: "Votre inscription a bien été enregistrée. Elle est actuellement en cours de traitement par notre service administratif. Vous recevrez un email à votre adresse Gmail dès que votre dossier aura été traité et que vos identifiants de connexion seront disponibles. Merci pour votre confiance et votre patience.",
     expiredTitle: "Lien expiré",
-    expiredDesc: "Ce lien d'inscription a déjà été utilisé ou a été révoqué. Il ne peut plus être utilisé pour une nouvelle inscription."
+    expiredDesc: "Ce lien d'inscription a déjà été utilisé ou a été révoqué. Il ne peut plus être utilisé pour une nouvelle inscription.",
+    // 🆕 Textes pour le sélecteur de date
+    pickerTitle: "Définir la date",
+    pickerCancel: "Annuler",
+    pickerConfirm: "Définir",
+    monthsList: "Janvier,Février,Mars,Avril,Mai,Juin,Juillet,Août,Septembre,Octobre,Novembre,Décembre"
 };
 
 let currentLinkData = null;
@@ -60,7 +65,7 @@ async function getExactTranslations(targetLang) {
         let translatedArray = fullTranslatedText.split('|||').map(s => s.trim());
 
         if (translatedArray.length !== keys.length) {
-            console.warn("Découpage de traduction imparfait, on garde le français pour éviter de casser.");
+            console.warn("Découpage de traduction imparfait, fallback en français.");
             return BASE_TEXTS; 
         }
 
@@ -119,10 +124,7 @@ async function initRegistration() {
         document.getElementById('lbl-fullname').innerHTML = `<i class="fa-solid fa-user"></i> ${translatedTexts.lblFullname}`;
         document.getElementById('reg-fullname').placeholder = translatedTexts.phFullname;
         
-        // 🆕 DATE DE NAISSANCE (Attribution de la langue et du label)
         document.getElementById('lbl-dob').innerHTML = `<i class="fa-solid fa-calendar-days"></i> ${translatedTexts.lblDob}`;
-        const dobInput = document.getElementById('reg-dob');
-        dobInput.setAttribute('lang', lang); // Demande au navigateur d'afficher le sélecteur dans cette langue (si supporté)
         
         document.getElementById('lbl-address').innerHTML = `<i class="fa-solid fa-house"></i> ${translatedTexts.lblAddress}`;
         document.getElementById('reg-address').placeholder = translatedTexts.phAddress;
@@ -134,20 +136,31 @@ async function initRegistration() {
         
         document.getElementById('lbl-country').innerHTML = `<i class="fa-solid fa-earth-americas"></i> ${translatedTexts.lblCountry}`;
         
-        // MONTANT SOUHAITÉ
         document.getElementById('lbl-amount').innerHTML = `<i class="fa-solid fa-money-bill-wave"></i> ${translatedTexts.lblAmount}`;
         document.getElementById('reg-amount').placeholder = translatedTexts.phAmount;
         
         document.getElementById('lbl-reason').innerHTML = `<i class="fa-solid fa-comment-dots"></i> ${translatedTexts.lblReason}`;
         document.getElementById('reg-reason').placeholder = translatedTexts.phReason;
         
-        // CONSENTEMENT
         document.getElementById('lbl-consent').textContent = translatedTexts.lblConsent;
         
         btnSubmit.textContent = translatedTexts.btnSubmit;
         document.getElementById('processing-message').textContent = translatedTexts.processing;
         document.getElementById('expired-title').textContent = translatedTexts.expiredTitle;
         document.getElementById('expired-desc').textContent = translatedTexts.expiredDesc;
+
+        // 🆕 INITIALISATION DU SÉLECTEUR DE DATE TRADUIT
+        const translatedMonths = translatedTexts.monthsList ? translatedTexts.monthsList.split(',') : [];
+        
+        if (window.updateDatePickerLanguage) {
+            window.updateDatePickerLanguage(
+                lang, 
+                translatedTexts.pickerTitle, 
+                translatedMonths, 
+                translatedTexts.pickerCancel, 
+                translatedTexts.pickerConfirm
+            );
+        }
 
         // Pré-remplissage
         document.getElementById('reg-email').value = currentLinkData.email;
@@ -178,34 +191,44 @@ form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!currentLinkData || !token) return;
 
+    const dobRaw = document.getElementById('reg-dob').value; // Format JJ/MM/AAAA
+    const consent = document.getElementById('reg-consent').checked;
+
+    if (!dobRaw) {
+        document.getElementById('reg-dob').focus();
+        return;
+    }
+
+    if (!consent) {
+        alert(translatedTexts.lblConsent);
+        return;
+    }
+
     btnSubmit.disabled = true;
     btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ...';
 
     const fullname = document.getElementById('reg-fullname').value.trim();
-    const dob = document.getElementById('reg-dob').value; // Format YYYY-MM-DD renvoyé par l'input natif
     const address = document.getElementById('reg-address').value.trim();
     const phone = document.getElementById('reg-phone').value.trim();
     const amount = parseFloat(document.getElementById('reg-amount').value) || 0;
     const reason = document.getElementById('reg-reason').value.trim();
-    const consent = document.getElementById('reg-consent').checked;
 
-    if (!consent) {
-        alert(translatedTexts.lblConsent);
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = translatedTexts.btnSubmit;
-        return;
+    // 🆕 Conversion de la date JJ/MM/AAAA en format standard AAAA-MM-JJ pour Firestore
+    let dateOfBirth = dobRaw;
+    if (dobRaw.includes('/')) {
+        const [d, m, y] = dobRaw.split('/');
+        dateOfBirth = `${y}-${m}-${d}`;
     }
 
     try {
         const docRef = doc(db, 'registration_links', token);
         
-        // 🆕 Ajout des nouveaux champs dans Firestore
         await updateDoc(docRef, {
             status: 'registered',
             registeredAt: new Date().toISOString(),
             clientDetails: {
                 fullname,
-                dateOfBirth: dob,
+                dateOfBirth: dateOfBirth,
                 address,
                 phone,
                 requestedAmount: amount,
