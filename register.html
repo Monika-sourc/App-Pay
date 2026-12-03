@@ -31,7 +31,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
+            padding: 15px;
         }
 
         .reg-container {
@@ -57,60 +57,61 @@
         .reg-header {
             background: linear-gradient(135deg, #0a1128 0%, #1c3b70 100%);
             color: white;
-            padding: 15px 10px;
+            padding: 20px 15px;
             text-align: center;
         }
 
         .reg-header i {
-            font-size: 26px;
-            margin-bottom: 5px;
+            font-size: 28px;
+            margin-bottom: 8px;
             color: #ff7a00;
         }
 
         .reg-header h1 {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .reg-header p {
-            font-size: 11px;
+            font-size: 12px;
             opacity: 0.9;
-            line-height: 1.3;
+            line-height: 1.4;
         }
 
         .reg-body {
-            padding: 15px 12px;
+            padding: 20px 15px;
         }
 
+        /* 🆕 ESPACEMENT AUGMENTÉ ENTRE LES CHAMPS */
         .form-group {
-            margin-bottom: 10px;
+            margin-bottom: 18px; 
         }
 
         .form-group label {
             display: flex;
             align-items: center;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             color: #444;
-            margin-bottom: 3px;
+            margin-bottom: 6px;
         }
 
         .form-group label i {
             color: #ff7a00;
-            margin-right: 5px;
-            font-size: 13px;
-            width: 14px;
+            margin-right: 6px;
+            font-size: 14px;
+            width: 16px;
             text-align: center;
         }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 8px 10px;
+            padding: 10px 12px;
             border: 1px solid #e8eaee;
             border-radius: 4px;
-            font-size: 13px;
+            font-size: 14px;
             color: #333;
             outline: none;
             transition: border-color 0.2s;
@@ -131,9 +132,24 @@
             font-weight: 600;
         }
 
+        /* 🆕 STYLE POUR LE CHAMP DATE NATIF */
+        .form-group input[type="date"] {
+            cursor: pointer;
+        }
+        
+        .form-group input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+        }
+        
+        .form-group input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+
         .form-group textarea {
             resize: vertical;
-            min-height: 50px;
+            min-height: 60px;
         }
 
         .btn-submit {
@@ -142,12 +158,12 @@
             color: white;
             border: none;
             border-radius: 4px;
-            padding: 10px;
-            font-size: 14px;
+            padding: 12px;
+            font-size: 15px;
             font-weight: 700;
             cursor: pointer;
             transition: background 0.2s, transform 0.1s;
-            margin-top: 5px;
+            margin-top: 10px;
             box-shadow: 0 4px 10px rgba(255, 122, 0, 0.3);
         }
 
@@ -163,16 +179,16 @@
         /* --- ÉCRAN DE TRAITEMENT (LOADER) --- */
         .processing-screen {
             text-align: center;
-            padding: 20px 15px;
+            padding: 25px 20px;
         }
 
         .circular-progress {
             position: relative;
-            width: 100px;
-            height: 100px;
+            width: 110px;
+            height: 110px;
             border-radius: 50%;
             background: conic-gradient(#ff7a00 0%, #e8eaee 0%);
-            margin: 0 auto 15px auto;
+            margin: 0 auto 20px auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -182,26 +198,26 @@
         .circular-progress::before {
             content: '';
             position: absolute;
-            width: 85px;
-            height: 85px;
+            width: 95px;
+            height: 95px;
             background: #ffffff;
             border-radius: 50%;
         }
 
         .circular-progress .percentage {
             position: relative;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 900;
             color: #ff7a00;
             z-index: 1;
         }
 
         .processing-text {
-            font-size: 12px;
+            font-size: 13px;
             color: #555;
-            line-height: 1.4;
+            line-height: 1.5;
             background: #f8f9fa;
-            padding: 12px;
+            padding: 15px;
             border-radius: 4px;
             border-left: 3px solid #ff7a00;
             text-align: left;
@@ -211,46 +227,46 @@
         /* --- ÉCRAN LIEN EXPIRÉ --- */
         .expired-screen {
             text-align: center;
-            padding: 30px 15px;
+            padding: 40px 20px;
         }
 
         .expired-icon {
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             background: #fde8e8;
             color: #e02424;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
-            margin: 0 auto 10px auto;
+            font-size: 28px;
+            margin: 0 auto 15px auto;
         }
 
         .expired-screen h2 {
-            font-size: 18px;
+            font-size: 19px;
             color: #111;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .expired-screen p {
-            font-size: 12px;
+            font-size: 13px;
             color: #666;
-            line-height: 1.3;
+            line-height: 1.4;
         }
 
         /* 🆕 Style pour la case à cocher */
         .checkbox-group {
             display: flex;
             align-items: flex-start;
-            gap: 8px;
-            margin-bottom: 12px;
-            margin-top: 5px;
+            gap: 10px;
+            margin-bottom: 20px;
+            margin-top: 10px;
         }
         
         .checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             margin-top: 2px;
             accent-color: #ff7a00;
             cursor: pointer;
@@ -258,7 +274,7 @@
         }
 
         .checkbox-group label {
-            font-size: 11px;
+            font-size: 12px;
             color: #555;
             line-height: 1.4;
             cursor: pointer;
@@ -283,10 +299,10 @@
                     <input type="text" id="reg-fullname" required placeholder="Votre nom complet">
                 </div>
 
-                <!-- 🆕 DATE DE NAISSANCE : Saisie manuelle JJ/MM/AAAA -->
+                <!-- 🆕 DATE DE NAISSANCE : Type="date" pour le sélecteur natif -->
                 <div class="form-group">
                     <label id="lbl-dob"><i class="fa-solid fa-calendar-days"></i> Date de naissance</label>
-                    <input type="text" id="reg-dob" required placeholder="JJ/MM/AAAA" pattern="\d{2}/\d{2}/\d{4}" title="Veuillez entrer la date au format JJ/MM/AAAA">
+                    <input type="date" id="reg-dob" required>
                 </div>
                 
                 <div class="form-group">
@@ -308,7 +324,7 @@
                     <label id="lbl-country"><i class="fa-solid fa-earth-americas"></i> Pays</label>
                     <div style="position: relative;">
                         <span id="country-flag" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 14px;">🌍</span>
-                        <input type="text" id="reg-country" disabled style="padding-left: 30px;">
+                        <input type="text" id="reg-country" disabled style="padding-left: 35px;">
                     </div>
                 </div>
 
