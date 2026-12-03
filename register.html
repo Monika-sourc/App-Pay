@@ -103,12 +103,6 @@
         .date-picker-body::before { top: 0; background: linear-gradient(to bottom, #fff, rgba(255,255,255,0)); }
         .date-picker-body::after { bottom: 0; background: linear-gradient(to top, #fff, rgba(255,255,255,0)); }
 
-        .date-picker-highlight {
-            position: absolute; top: 50%; left: 0; right: 0; height: 40px;
-            transform: translateY(-50%); border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;
-            pointer-events: none; z-index: 1;
-        }
-
         .picker-column {
             flex: 1; overflow-y: scroll; scroll-snap-type: y mandatory;
             scrollbar-width: none; -ms-overflow-style: none; position: relative;
@@ -118,10 +112,19 @@
         
         .picker-item {
             height: 40px; display: flex; align-items: center; justify-content: center;
-            font-size: 16px; color: #333; scroll-snap-align: center; cursor: pointer;
-            transition: color 0.2s, font-weight 0.2s;
+            font-size: 16px; color: #888; scroll-snap-align: center; cursor: pointer;
+            border-top: 2px solid transparent;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
         }
-        .picker-item.active { font-weight: 700; color: #000; }
+        
+        /* 🆕 Lignes séparées et plus épaisses sur l'élément actif */
+        .picker-item.active { 
+            font-weight: 700; 
+            color: #111; 
+            border-top: 2px solid #555;
+            border-bottom: 2px solid #555;
+        }
         
         .date-picker-footer {
             display: flex; border-top: 1px solid #e0e0e0; background: #fff;
@@ -224,7 +227,6 @@
         <div class="date-picker-modal">
             <div class="date-picker-header" id="date-picker-title">Définir la date</div>
             <div class="date-picker-body">
-                <div class="date-picker-highlight"></div>
                 <div class="picker-column" id="picker-day"></div>
                 <div class="picker-column" id="picker-month"></div>
                 <div class="picker-column" id="picker-year"></div>
@@ -237,7 +239,6 @@
     </div>
 
     <script>
-        // --- GESTION DES INDICATIFS ET DRAPEAUX ---
         const COUNTRY_DIAL_CODES = {
             "France": "+33", "Pologne": "+48", "Bénin": "+229", "Côte d'Ivoire": "+225", "Sénégal": "+221", "Cameroun": "+237", "Togo": "+228", "Allemagne": "+49", "Espagne": "+34", "Italie": "+39", "Royaume-Uni": "+44", "Belgique": "+32", "Suisse": "+41", "États-Unis": "+1", "Canada": "+1", "Angola": "+244"
         };
@@ -262,7 +263,6 @@
             }, 300);
         }
 
-        // --- LOGIQUE DU SÉLECTEUR DE DATE (ROUE) ---
         let selectedDay = 1, selectedMonth = 1, selectedYear = 2000;
         let currentLang = 'fr';
 
@@ -363,12 +363,11 @@
             }
 
             function scrollToSelected(column, value) {
-                setTimeout(() => {
-                    const el = column.querySelector(`.picker-item[data-value="${value}"]`);
-                    if (el) {
-                        column.scrollTop = el.offsetTop - column.clientHeight / 2 + el.clientHeight / 2;
-                    }
-                }, 10);
+                // 🆕 Correction de l'espace vide : application immédiate sans setTimeout
+                const el = column.querySelector(`.picker-item[data-value="${value}"]`);
+                if (el) {
+                    column.scrollTop = el.offsetTop - column.clientHeight / 2 + el.clientHeight / 2;
+                }
             }
 
             const setupScrollListener = (col, setter) => {
