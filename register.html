@@ -106,19 +106,20 @@
         .picker-column {
             flex: 1; overflow-y: scroll; scroll-snap-type: y mandatory;
             scrollbar-width: none; -ms-overflow-style: none; position: relative;
-            padding: 70px 0;
+            padding: 62px 0; /* Ajusté pour centrer parfaitement avec la nouvelle hauteur */
         }
         .picker-column::-webkit-scrollbar { display: none; }
         
+        /* 🆕 ESPACEMENT AUGMENTÉ ENTRE LES LIGNES ET LE TEXTE */
         .picker-item {
-            height: 40px; display: flex; align-items: center; justify-content: center;
+            height: 56px; 
+            display: flex; align-items: center; justify-content: center;
             font-size: 16px; color: #888; scroll-snap-align: center; cursor: pointer;
             border-top: 2px solid transparent;
             border-bottom: 2px solid transparent;
             transition: all 0.2s;
         }
         
-        /* 🆕 Lignes séparées et plus épaisses sur l'élément actif */
         .picker-item.active { 
             font-weight: 700; 
             color: #111; 
@@ -363,7 +364,6 @@
             }
 
             function scrollToSelected(column, value) {
-                // 🆕 Correction de l'espace vide : application immédiate sans setTimeout
                 const el = column.querySelector(`.picker-item[data-value="${value}"]`);
                 if (el) {
                     column.scrollTop = el.offsetTop - column.clientHeight / 2 + el.clientHeight / 2;
