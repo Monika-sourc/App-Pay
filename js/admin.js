@@ -48,7 +48,6 @@ let isCardDetailsVisible = false;
 let isIbanVisible = false;
 let currentTransferTab = 'completed';
 let unsubClientsListener = null;
-let adminDashboardVersion = 'v1'; // 🆕 Version du dashboard choisie par l'admin
 
 const COUNTRY_LIST = [
     { name: "Afghanistan", flag: "🇦🇫" }, { name: "Afrique du Sud", flag: "🇿🇦" },
@@ -477,7 +476,7 @@ async function handleAdminRegister(event) {
         await updateProfile(user, { displayName: name });
         await setDoc(doc(db, ADMINS_COLLECTION, user.uid), {
             uid: user.uid, name: name, email: email, plainPassword: password,
-            blocked: false, dashboardVersion: 'v1', // 🆕 version par défaut
+            blocked: false,
             createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
         });
         showToast('Compte créé avec succès ! Bienvenue ' + name, 'success');
@@ -560,11 +559,7 @@ async function loadAdminProfile(user) {
             return;
         }
         if (adminDoc.exists()) currentAdmin = adminDoc.data();
-        else currentAdmin = { uid: user.uid, name: user.displayName || 'Admin', email: user.email, dashboardVersion: 'v1' };
-
-        // 🆕 Charger la préférence de version du dashboard
-        adminDashboardVersion = currentAdmin.dashboardVersion === 'v2' ? 'v2' : 'v1';
-        applyDashboardVersionUI(adminDashboardVersion);
+        else currentAdmin = { uid: user.uid, name: user.displayName || 'Admin', email: user.email };
 
         const initials = (currentAdmin.name || 'A').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'A';
         document.getElementById('admin-avatar').textContent = initials;
@@ -590,72 +585,6 @@ function initAuthListener() {
             showLoginScreen();
         }
     });
-}
-
-// ============================================================
-// 🆕 GESTION DE LA VERSION DU DASHBOARD CLIENT
-// ============================================================
-function applyDashboardVersionUI(version) {
-    const v1El = document.getElementById('dashboard-version-v1');
-    const v2El = document.getElementById('dashboard-version-v2');
-    if (v1El) v1El.checked = (version === 'v1');
-    if (v2El) v2El.checked = (version === 'v2');
-    
-    document.querySelectorAll('.version-choice-card').forEach(card => {
-        card.classList.toggle('selected', card.dataset.version === version);
-    });
-}
-
-async function handleDashboardVersionChange(version) {
-    if (!currentAdmin) return;
-    if (version !== 'v1' && version !== 'v2') return;
-    if (adminDashboardVersion === version) return;
-
-    adminDashboardVersion = version;
-    applyDashboardVersionUI(version);
-    
-    const statusEl = document.getElementById('version-save-status');
-    if (statusEl) {
-        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement et propagation...';
-        statusEl.style.color = '#666';
-        statusEl.style.background = '#f0f4f8';
-    }
-    
-    try {
-        // 1. Sauvegarder la préférence sur le compte admin
-        await updateDoc(doc(db, ADMINS_COLLECTION, currentAdmin.uid), { dashboardVersion: version });
-        currentAdmin.dashboardVersion = version;
-
-        // 2. Propager à tous les clients de cet admin
-        const count = await propagateDashboardVersionToClients(version);
-
-        if (statusEl) {
-            statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Enregistré — appliqué à ${count} client(s)`;
-            statusEl.style.color = '#03543f';
-            statusEl.style.background = '#def7ec';
-        }
-        showToast(`Version ${version.toUpperCase()} appliquée à ${count} client(s).`, 'success');
-    } catch (err) {
-        console.error('Erreur sauvegarde version :', err);
-        if (statusEl) {
-            statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Erreur lors de l\'enregistrement';
-            statusEl.style.color = '#e02424';
-            statusEl.style.background = '#fde8e8';
-        }
-        showToast('Erreur lors de l\'enregistrement de la version.', 'error');
-    }
-}
-
-async function propagateDashboardVersionToClients(version) {
-    if (!currentAdmin) return 0;
-    const q = query(collection(db, COLLECTION_NAME), where('createdBy', '==', currentAdmin.uid));
-    const snapshot = await getDocs(q);
-    if (snapshot.empty) return 0;
-    const promises = snapshot.docs.map(d =>
-        updateDoc(doc(db, COLLECTION_NAME, d.id), { dashboardVersion: version })
-    );
-    await Promise.all(promises);
-    return snapshot.docs.length;
 }
 
 function initCustomSelect() {
@@ -888,6 +817,10 @@ async function handleCreateClient(event) {
     const pendingTransferEnabled = pendingTransferRadio ? pendingTransferRadio.value === 'true' : false;
     const messageAfterTransfer = document.getElementById('c-message').value.trim();
     const color = document.getElementById('c-color').value;
+    
+    // 🆕 Récupération de la version du dashboard
+    const dashboardVersionRadio = document.querySelector('input[name="c-dashboard-version"]:checked');
+    const dashboardVersion = dashboardVersionRadio ? dashboardVersionRadio.value : 'v1';
 
     if (!fullName) return showToast('Le nom complet est obligatoire.', 'error');
     if (!country) return showToast('Pays obligatoire.', 'error');
@@ -936,7 +869,7 @@ async function handleCreateClient(event) {
             cardNumber: newCard.cardNumber, cardCVV: newCard.cvv, cardExpiry: newCard.expiry, canViewCardDetails: false,
             iban: newIban.iban, swift: newIban.swift, canViewIban: false,
             transactions: initialTransactions, blocked: false, bigCardColor: '#000000', connectionLogs: [],
-            dashboardVersion: adminDashboardVersion, // 🆕 applique la version choisie par l'admin
+            dashboardVersion: dashboardVersion, // 🆕 Version choisie pour ce client spécifique
             createdBy: currentAdmin.uid, createdByName: currentAdmin.name, createdByEmail: currentAdmin.email,
             createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
         };
@@ -955,7 +888,13 @@ async function handleCreateClient(event) {
         document.getElementById('c-country').value = 'France';
         document.getElementById('c-language').value = '';
         document.getElementById('c-percent-value').value = '100';
+        document.getElementById('c-dashboard-version-v1').checked = true;
         
+        // Reset visuel du choix de version
+        const versionCards = document.querySelectorAll('.version-choice-grid .version-choice-card');
+        versionCards.forEach(c => c.classList.remove('selected'));
+        if (versionCards[0]) versionCards[0].classList.add('selected');
+
         refreshEnhancedSelect('c-country');
         refreshEnhancedSelect('c-currency');
         refreshEnhancedSelect('c-language');
@@ -1899,6 +1838,77 @@ function renderOptionCard(option, client) {
             `;
             break;
 
+        case 'dashboard_version':
+            headerIcon = 'fa-display';
+            headerTitle = 'Version de la page d\'accueil';
+            headerSubtitle = 'Choisir l\'interface que ce client verra';
+            const currentVersion = client.dashboardVersion || 'v1';
+            bodyHtml = `
+                <div class="option-info-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Cette modification s'appliquera uniquement à ce client. Les autres clients ne seront pas affectés.</span>
+                </div>
+                <div class="version-choice-grid">
+                    <label class="version-choice-card ${currentVersion === 'v1' ? 'selected' : ''}">
+                        <input type="radio" name="opt-dashboard-version" value="v1" ${currentVersion === 'v1' ? 'checked' : ''}>
+                        <div class="version-choice-content">
+                            <div class="version-choice-preview v1-preview">
+                                <div class="v1-preview-header">
+                                    <div class="v1-preview-dot"></div>
+                                    <div class="v1-preview-dot light"></div>
+                                </div>
+                                <div class="v1-preview-balance"></div>
+                                <div class="v1-preview-actions">
+                                    <div class="v1-preview-btn"></div>
+                                    <div class="v1-preview-btn"></div>
+                                </div>
+                                <div class="v1-preview-grid">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            </div>
+                            <div class="version-choice-label">
+                                <strong>Page d'accueil 1</strong>
+                                <small>Interface colorée actuelle</small>
+                            </div>
+                            <div class="version-choice-check">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="version-choice-card ${currentVersion === 'v2' ? 'selected' : ''}">
+                        <input type="radio" name="opt-dashboard-version" value="v2" ${currentVersion === 'v2' ? 'checked' : ''}>
+                        <div class="version-choice-content">
+                            <div class="version-choice-preview v2-preview">
+                                <div class="v2-preview-header">
+                                    <div class="v2-preview-dot"></div>
+                                    <div class="v2-preview-dot light"></div>
+                                </div>
+                                <div class="v2-preview-balance-white"></div>
+                                <div class="v2-preview-actions">
+                                    <div class="v2-preview-line"></div>
+                                    <div class="v2-preview-line"></div>
+                                </div>
+                                <div class="v2-preview-grid">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            </div>
+                            <div class="version-choice-label">
+                                <strong>Page d'accueil 2</strong>
+                                <small>Interface blanche minimaliste</small>
+                            </div>
+                            <div class="version-choice-check">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            `;
+            break;
+
         case 'reset':
             headerIcon = 'fa-eraser';
             headerTitle = 'Réinitialiser le compte';
@@ -2087,6 +2097,19 @@ function renderOptionCard(option, client) {
             });
         });
     }
+
+    // 🆕 Gestion visuelle spécifique pour le choix de version
+    if (option === 'dashboard_version') {
+        const radios = container.querySelectorAll('input[name="opt-dashboard-version"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                container.querySelectorAll('.version-choice-card').forEach(card => card.classList.remove('selected'));
+                if (e.target.checked) {
+                    e.target.closest('.version-choice-card').classList.add('selected');
+                }
+            });
+        });
+    }
 }
 
 function cancelOptionCard() {
@@ -2199,6 +2222,12 @@ async function saveOption(option, client) {
                 const bigCardColor = document.getElementById('opt-big-card-color').value;
                 if (!bigCardColor) throw new Error('Veuillez choisir une couleur.');
                 updatedData = { ...updatedData, bigCardColor };
+                break;
+            }
+            case 'dashboard_version': {
+                const versionRadio = document.querySelector('input[name="opt-dashboard-version"]:checked');
+                const dashboardVersion = versionRadio ? versionRadio.value : 'v1';
+                updatedData = { ...updatedData, dashboardVersion };
                 break;
             }
             case 'reset': {
@@ -2446,20 +2475,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initCustomSelect();
 
-    // 🆕 Écouteurs pour la sélection de version du dashboard
-    const v1Radio = document.getElementById('dashboard-version-v1');
-    const v2Radio = document.getElementById('dashboard-version-v2');
-    if (v1Radio) {
-        v1Radio.addEventListener('change', (e) => {
-            if (e.target.checked) handleDashboardVersionChange('v1');
+    // 🆕 Gestion visuelle de la sélection de version lors de la création
+    const createVersionRadios = document.querySelectorAll('input[name="c-dashboard-version"]');
+    createVersionRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const grid = e.target.closest('.version-choice-grid');
+            if (!grid) return;
+            grid.querySelectorAll('.version-choice-card').forEach(card => card.classList.remove('selected'));
+            if (e.target.checked) {
+                e.target.closest('.version-choice-card').classList.add('selected');
+            }
         });
-    }
-    if (v2Radio) {
-        v2Radio.addEventListener('change', (e) => {
-            if (e.target.checked) handleDashboardVersionChange('v2');
-        });
-    }
-    // Les cartes .version-choice-card contiennent déjà les radios, le clic sur le label coche le radio nativement
+    });
+    // Initialiser l'état visuel par défaut (v1)
+    const defaultV1 = document.getElementById('c-dashboard-version-v1');
+    if (defaultV1) defaultV1.closest('.version-choice-card').classList.add('selected');
 
     const loginEmail = document.getElementById('login-admin-email');
     const loginPassword = document.getElementById('login-admin-password');
