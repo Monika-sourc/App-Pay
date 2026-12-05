@@ -37,6 +37,7 @@ const appState = {
     transactions: [],
     pendingTransfer: null,
     lang: 'fr',
+    dashboardVersion: 'v1', // 🆕 'v1' ou 'v2'
     unsubSnapshot: null
 };
 
@@ -67,6 +68,19 @@ function applyLanguage() {
         const key = el.dataset.i18nPlaceholder;
         el.placeholder = t(key);
     });
+}
+
+// ============================================================
+// 🆕 APPLICATION DE LA VERSION DU DASHBOARD (V1 ou V2)
+// ============================================================
+function applyDashboardVersion() {
+    const appScreen = document.getElementById('app-screen');
+    if (!appScreen) return;
+    if (appState.dashboardVersion === 'v2') {
+        appScreen.classList.add('v2-active');
+    } else {
+        appScreen.classList.remove('v2-active');
+    }
 }
 
 // ============================================================
@@ -120,9 +134,8 @@ function applyClientColor(color) {
         let bgColor = appState.client.bigCardColor;
         
         if (bgColor.startsWith('#') && bgColor.length === 7) {
-            // 🆕 Modification pour augmenter la visibilité de la couleur choisie : dégradé plus subtil
-            const light = lightenColor(bgColor, 8);   // Réduit de 15% à 8%
-            const dark = darkenColor(bgColor, 15);    // Réduit de 25% à 15%
+            const light = lightenColor(bgColor, 8);
+            const dark = darkenColor(bgColor, 15);
             bgColor = `linear-gradient(135deg, ${light} 0%, ${bgColor} 50%, ${dark} 100%)`;
         }
         
@@ -233,7 +246,6 @@ function generateCardDetails() {
     return { cardNumber, cvv, expiry: `${month}/${year}` };
 }
 
-// 🆕 Mise à jour du générateur d'IBAN en fonction du pays
 function generateIbanDetails(countryName) {
     const rand = (len) => Math.floor(Math.random() * Math.pow(10, len)).toString().padStart(len, '0');
     
@@ -251,7 +263,6 @@ function generateIbanDetails(countryName) {
         "Autriche": "AT", "Grèce": "GR"
     };
     
-    // Utilise le préfixe du pays ou "FR" par défaut si non trouvé
     const prefix = countryPrefixMap[countryName] || "FR"; 
     
     const iban = `${prefix}${rand(2)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)}`;
@@ -322,7 +333,6 @@ async function getLocationInfo() {
     }
 }
 
-// 🆕 Ajout de isFreshLogin pour n'envoyer l'email QUE lors d'une vraie connexion
 async function trackConnection(isFreshLogin = false) {
     if (!appState.client || !appState.clientId) return;
     
@@ -339,7 +349,6 @@ async function trackConnection(isFreshLogin = false) {
         console.warn("Erreur lors de la mise à jour des logs Firestore:", err);
     }
 
-    // 🆕 SI C'EST UNE ACTUALISATION (PAS UNE NOUVELLE CONNEXION), ON S'ARRÊTE LÀ POUR L'EMAIL
     if (!isFreshLogin) {
         console.log("ℹ️ Auto-login (actualisation) : pas d'email admin envoyé.");
         return;
@@ -368,7 +377,6 @@ async function trackConnection(isFreshLogin = false) {
     }
 }
 
-// 🆕 BATTEMENT DE CŒUR (HEARTBEAT) POUR LE STATUT "EN LIGNE"
 function startHeartbeat() {
     if (heartbeatInterval) clearInterval(heartbeatInterval);
     
@@ -394,15 +402,14 @@ function startHeartbeat() {
             }
             
             await updateDoc(docRef, { connectionLogs: logs });
-            // Mettre à jour le state local pour éviter de relire Firestore
             appState.client.connectionLogs = logs;
         } catch (e) {
             // Ignorer les erreurs de connexion réseau silencieusement
         }
     };
 
-    updateHeartbeat(); // Exécution immédiate
-    heartbeatInterval = setInterval(updateHeartbeat, 45000); // Puis toutes les 45 secondes
+    updateHeartbeat();
+    heartbeatInterval = setInterval(updateHeartbeat, 45000);
 }
 
 function stopHeartbeat() {
@@ -416,7 +423,6 @@ function stopHeartbeat() {
 // ÉCRAN DE BLOCAGE
 // ============================================================
 async function showBlockedScreen(client) {
-    // 🆕 Arrêt du heartbeat et mise à jour immédiate du statut hors ligne
     stopHeartbeat();
     if (appState.clientId) {
         try {
@@ -427,7 +433,7 @@ async function showBlockedScreen(client) {
                 const logs = docSnap.data().connectionLogs || [];
                 const idx = logs.findIndex(l => l.deviceId === deviceId);
                 if (idx !== -1) {
-                    logs[idx].lastSeen = new Date(0).toISOString(); // Date passée pour forcer hors ligne
+                    logs[idx].lastSeen = new Date(0).toISOString();
                     await updateDoc(docRef, { connectionLogs: logs });
                 }
             }
@@ -486,12 +492,25 @@ function startRealtimeListener() {
             const oldTxCount = (appState.transactions || []).length;
             const oldColor = appState.client?.color;
             const oldLang = appState.lang;
+            const oldDashVersion = appState.dashboardVersion; // 🆕
             
             appState.client = newData;
             appState.balance = Number(newData.balance) || 0;
             appState.currency = newData.currency || 'zł';
             appState.transactions = newData.transactions || [];
             appState.lang = newData.language || 'fr';
+            
+            // 🆕 Mise à jour de la version du dashboard si l'admin l'a changée
+            const newDashVersion = newData.dashboardVersion === 'v2' ? 'v2' : 'v1';
+            if (oldDashVersion !== newDashVersion) {
+                appState.dashboardVersion = newDashVersion;
+                applyDashboardVersion();
+                // Re-render de la vue dashboard si elle est active
+                const activeView = document.querySelector('#nav-links li.active');
+                if (activeView && activeView.dataset.view === 'dashboard') {
+                    renderDashboard();
+                }
+            }
             
             if (oldColor !== newData.color) applyClientColor(newData.color);
             if (oldLang !== appState.lang) applyLanguage();
@@ -563,6 +582,8 @@ async function loadClientFromFirestore() {
         appState.currency = client.currency || 'zł';
         appState.transactions = client.transactions || [];
         appState.lang = client.language || 'fr';
+        // 🆕 Version du dashboard choisie par l'admin
+        appState.dashboardVersion = client.dashboardVersion === 'v2' ? 'v2' : 'v1';
         
         if (client.blocked === true) { 
             clearSession(); 
@@ -583,7 +604,6 @@ async function loadClientFromFirestore() {
         }
         
         if (!client.iban || !client.swift) {
-            // 🆕 Appel avec le pays du client pour générer le bon préfixe
             const newIban = generateIbanDetails(client.country);
             try {
                 await updateDoc(docRef, { iban: newIban.iban, swift: newIban.swift, canViewIban: false });
@@ -596,6 +616,9 @@ async function loadClientFromFirestore() {
         }
 
         applyClientColor(client.color);
+        // 🆕 Appliquer la version du dashboard
+        applyDashboardVersion();
+        
         const badgeText = document.getElementById('badge-text');
         if (badgeText) badgeText.textContent = `${client.firstName} ${client.lastName}`;
         const emailInput = document.getElementById('login-email');
@@ -605,7 +628,7 @@ async function loadClientFromFirestore() {
         const shouldAutoLogin = session && session.loggedIn && session.clientId === clientId;
         
         if (shouldAutoLogin) {
-            loginSuccess(false); // 🆕 False = Pas d'email admin lors de l'actualisation
+            loginSuccess(false);
         } else {
             applyLanguage(); 
             showScreen('login-screen');
@@ -634,12 +657,14 @@ function handleLogin(event) {
     
     sessionStorage.removeItem(ADMIN_ALERT_SENT_KEY);
     
-    loginSuccess(true); // 🆕 True = Envoi de l'email admin car c'est une vraie connexion manuelle
+    loginSuccess(true);
 }
 
 function loginSuccess(isFreshLogin = false) {
     const client = appState.client;
     showScreen('app-screen');
+    // 🆕 Appliquer la version du dashboard à l'écran d'application
+    applyDashboardVersion();
     const initials = ((client.firstName || 'X')[0] + (client.lastName || 'X')[0]).toUpperCase();
     document.getElementById('header-avatar').textContent = initials;
     applyLanguage();
@@ -649,7 +674,6 @@ function loginSuccess(isFreshLogin = false) {
     
     setTimeout(() => { navigateTo('dashboard', {}, true); }, 200);
     
-    // 🆕 Transmet isFreshLogin
     trackConnection(isFreshLogin); 
     startHeartbeat();  
 }
@@ -659,7 +683,6 @@ async function handleLogout() {
     if (!isConfirmed) return;
     if (appState.unsubSnapshot) { appState.unsubSnapshot(); appState.unsubSnapshot = null; }
     
-    // 🆕 Arrêter le heartbeat et marquer IMMÉDIATEMENT comme hors ligne
     stopHeartbeat();
     if (appState.clientId && appState.client) {
         try {
@@ -668,7 +691,7 @@ async function handleLogout() {
             const logs = appState.client.connectionLogs || [];
             const idx = logs.findIndex(l => l.deviceId === deviceId);
             if (idx !== -1) {
-                logs[idx].lastSeen = new Date(0).toISOString(); // Date passée (1970) pour forcer hors ligne
+                logs[idx].lastSeen = new Date(0).toISOString();
                 await updateDoc(docRef, { connectionLogs: logs });
             }
         } catch(e) { console.warn("Erreur marquage hors ligne:", e); }
@@ -705,8 +728,16 @@ function hideLoader() {
 // NAVIGATION
 // ============================================================
 const viewTemplates = {
-    dashboard: 'tpl-dashboard', transfer: 'tpl-transfer', verification: 'tpl-verification', progress: 'tpl-progress',
-    success: 'tpl-success', failed: 'tpl-failed', pending: 'tpl-success', card: 'tpl-card', iban: 'tpl-iban', account: 'tpl-account'
+    dashboard: 'tpl-dashboard',
+    transfer: 'tpl-transfer',
+    verification: 'tpl-verification',
+    progress: 'tpl-progress',
+    success: 'tpl-success',
+    failed: 'tpl-failed',
+    pending: 'tpl-success',
+    card: 'tpl-card',
+    iban: 'tpl-iban',
+    account: 'tpl-account'
 };
 
 function navigateTo(viewName, data = {}, addToHistory = true) {
@@ -714,7 +745,15 @@ function navigateTo(viewName, data = {}, addToHistory = true) {
     if (addToHistory) history.pushState({ view: viewName, data: data }, '', `#${viewName}`);
     setTimeout(() => {
         const container = document.getElementById('views-container');
-        const templateId = viewTemplates[viewName];
+        
+        // 🆕 Sélection dynamique du template dashboard selon la version
+        let templateId;
+        if (viewName === 'dashboard') {
+            templateId = (appState.dashboardVersion === 'v2') ? 'tpl-dashboard-v2' : 'tpl-dashboard';
+        } else {
+            templateId = viewTemplates[viewName];
+        }
+        
         if (!templateId) { hideLoader(); return; }
         const template = document.getElementById(templateId);
         if (!template) { hideLoader(); return; }
@@ -775,7 +814,7 @@ window.handleBankLogoError = function (img) {
 };
 
 // ============================================================
-// VUE : DASHBOARD
+// VUE : DASHBOARD (fonctionne pour V1 et V2 — mêmes IDs)
 // ============================================================
 function renderDashboard() {
     const balanceEl = document.getElementById('balance-display');
@@ -795,7 +834,6 @@ function renderDashboard() {
     const btnGoCard = document.getElementById('btn-go-card');
     if (btnGoCard) btnGoCard.onclick = () => navigateTo('card');
     
-    // 🆕 Remplissage de l'IBAN sur le Dashboard
     const dashIbanDisplay = document.getElementById('dash-iban-display');
     if (dashIbanDisplay && appState.client) {
         const rawIban = appState.client.iban || 'FR00 0000 0000 0000 0000 0000 0000';
@@ -898,7 +936,6 @@ async function handleVerifySubmit(event) {
     if (!appState.client) return showToast(t('err_client_not_found'), 'error');
     if (code !== appState.client.activationCode) return showToast(t('err_activation'), 'error');
     
-    // 🆕 Enregistrer que le code a été utilisé
     try {
         await authPromise;
         await updateDoc(doc(db, 'clients', appState.clientId), { activationCodeUsed: true });
@@ -1356,7 +1393,6 @@ function performSearch(query) {
     const normalizedQuery = normalizeString(query);
     searchResults = [];
 
-    // 1. Recherche dans les pages
     const matchedViews = searchableViews.filter(v => normalizeString(t(v.labelKey)).includes(normalizedQuery));
     matchedViews.forEach(v => {
         searchResults.push({
@@ -1368,7 +1404,6 @@ function performSearch(query) {
         });
     });
 
-    // 2. Recherche dans les transactions
     if (appState.transactions) {
         appState.transactions.forEach(tx => {
             const searchStr = normalizeString(`${tx.title || ''} ${tx.bankName || ''} ${tx.date || ''} ${tx.reason || ''} ${tx.iban || ''} ${tx.amount}`);
@@ -1457,7 +1492,6 @@ function initGlobalSearch() {
     const clearBtn = document.getElementById('search-clear-btn');
     if (!input || !clearBtn) return;
 
-    // Traduction du placeholder
     const placeholderKey = t('search_placeholder');
     input.placeholder = placeholderKey === 'search_placeholder' ? 'Rechercher...' : placeholderKey;
 
@@ -1477,7 +1511,6 @@ function initGlobalSearch() {
         input.focus();
     });
 
-    // Cacher le dropdown au clic ailleurs
     document.addEventListener('click', (e) => {
         const container = document.querySelector('.header-search-container');
         if (container && !container.contains(e.target)) {
@@ -1485,7 +1518,6 @@ function initGlobalSearch() {
         }
     });
 
-    // Navigation au clavier
     input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -1503,7 +1535,6 @@ function initGlobalSearch() {
 // INITIALISATION
 // ============================================================
 document.addEventListener('DOMContentLoaded', async () => {
-    // 🆕 Initialiser les balises avec les fonctions de traduction et de formatage
     initBanners(t, formatMoney);
 
     const clientId = getClientIdFromURL();
@@ -1521,7 +1552,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         else if (e.target.id === 'verify-form') handleVerifySubmit(e);
     });
 
-    // Initialisation de la recherche globale
     initGlobalSearch();
 
     await loadClientFromFirestore();
@@ -1529,5 +1559,5 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 window.addEventListener('beforeunload', () => {
     if (appState.unsubSnapshot) appState.unsubSnapshot();
-    stopHeartbeat(); // Arrêter proprement le heartbeat
+    stopHeartbeat();
 });
