@@ -1688,6 +1688,9 @@ body {
     .admin-transfer-tabs {
         flex-direction: column;
     }
+    .version-choice-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ============================================================
@@ -1979,29 +1982,22 @@ body {
    MODAL DÉTAILS CLIENT (CORRECTION FINALE EXACTE)
    ============================================================ */
 
-/* 🆕 ESPACE EN HAUT CONSERVÉ À 50PX ET HAUTEUR QUI DESCEND JUSQU'EN BAS */
 #client-detail-modal {
     padding: 50px 0px 0px 0px !important; 
     align-items: flex-start !important; 
-    
-    /* 🆕 REMPLACEMENT DE HEIGHT POUR CORRIGER LE BUG DU ZOOM ET COUVRIR LE FOND */
     top: 0 !important;
     bottom: 0 !important;
     left: 0 !important;
     right: 0 !important;
     height: auto !important;
-
-    /* 🆕 FOND SOMBRE ET FLOU POUR CACHER L'ARRIÈRE-PLAN */
     background: rgba(0, 0, 0, 0.85) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
 }
 
 #client-detail-modal .modal-client-card {
-    /* 🆕 Largeur à 98% INCHANGÉE */
     width: 98% !important; 
     max-width: 98% !important;
-    /* 🆕 Utilise 100% de la hauteur disponible */
     height: 100% !important; 
     max-height: 100% !important;
     border-radius: 16px 16px 0 0 !important; 
@@ -2219,12 +2215,10 @@ body {
     word-break: break-word;
 }
 
-/* 🆕 CORRECTION POUR CACHER LE COÛT DE CRÉATION */
 .cd-info-list .cd-info-row:nth-child(9) {
     display: none !important;
 }
 
-/* 🆕 CORRECTION POUR LE BADGE VIOLET ET LE FOND NOIR */
 .cd-info-row #new-cd-unlock,
 .cd-info-row .cd-badge {
     flex: none !important; 
@@ -2338,7 +2332,7 @@ body {
 }
 
 /* ============================================================
-   🆕 CORRECTION DES SOUS-MODALES (CONNEXION & VIREMENTS)
+   CORRECTION DES SOUS-MODALES (CONNEXION & VIREMENTS)
    ============================================================ */
    
 #connection-details-modal .modal-client-card,
@@ -2542,4 +2536,276 @@ body {
     background: #e8f0fe !important;
     border-color: #bfdbfe !important;
     color: #1a73e8 !important;
+}
+
+/* ============================================================
+   🆕 SECTION : VERSION DE LA PAGE D'ACCUEIL DES CLIENTS
+   ============================================================ */
+
+.version-section {
+    border-top: 3px solid #8b5cf6;
+    background: linear-gradient(180deg, #faf5ff 0%, #ffffff 30%);
+}
+
+.version-section .section-badge {
+    background-color: #f3e8ff;
+    border-color: #d8b4fe;
+    color: #6d28d9;
+}
+
+.version-section .section-badge i {
+    color: #8b5cf6;
+}
+
+.version-section-desc {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    padding: 0 4px;
+}
+
+/* Grille de sélection V1 / V2 */
+.version-choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* Carte cliquable (label) */
+.version-choice-card {
+    position: relative;
+    cursor: pointer;
+    border: 2px solid #e8eaee;
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    display: block;
+}
+
+.version-choice-card:hover {
+    border-color: #8b5cf6;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(139, 92, 246, 0.15);
+}
+
+.version-choice-card.selected {
+    border-color: #8b5cf6;
+    background: #faf5ff;
+    box-shadow: 0 10px 28px rgba(139, 92, 246, 0.25);
+}
+
+/* Radio masqué */
+.version-choice-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}
+
+.version-choice-content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+}
+
+/* Aperçu miniature */
+.version-choice-preview {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e8eaee;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* --- Aperçu V1 (coloré, glassmorphism) --- */
+.v1-preview {
+    background: linear-gradient(135deg, #ff7a00 0%, #ff9533 100%);
+}
+
+.v1-preview-header {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+}
+
+.v1-preview-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.v1-preview-dot.light {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.v1-preview-balance {
+    height: 26px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 5px;
+    margin-bottom: 4px;
+}
+
+.v1-preview-actions {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 6px;
+}
+
+.v1-preview-btn {
+    flex: 1;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 7px;
+}
+
+.v1-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: auto;
+}
+
+.v1-preview-grid > div {
+    height: 16px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 4px;
+}
+
+/* --- Aperçu V2 (blanc minimaliste) --- */
+.v2-preview {
+    background: #ffffff;
+}
+
+.v2-preview-header {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+}
+
+.v2-preview-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.v2-preview-dot.light {
+    background: #e2e8f0;
+}
+
+.v2-preview-balance-white {
+    height: 26px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    margin-bottom: 4px;
+}
+
+.v2-preview-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 6px;
+}
+
+.v2-preview-line {
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 5px;
+}
+
+.v2-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: auto;
+}
+
+.v2-preview-grid > div {
+    height: 16px;
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+/* Label texte */
+.version-choice-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.version-choice-label strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 0.2px;
+}
+
+.version-choice-label small {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.45;
+}
+
+/* Coche de sélection */
+.version-choice-check {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #e8eaee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    color: transparent;
+    font-size: 15px;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.version-choice-card.selected .version-choice-check {
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+/* Statut d'enregistrement */
+.version-save-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    color: #666;
+    min-height: 20px;
+    transition: all 0.3s ease;
+}
+
+.version-save-status:empty {
+    display: none;
 }
