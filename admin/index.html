@@ -106,6 +106,82 @@
             </div>
         </header>
 
+        <!-- 🆕 SECTION : CHOIX DE LA VERSION DE LA PAGE D'ACCUEIL CLIENT -->
+        <section class="form-section version-section">
+            <div class="section-badge">
+                <i class="fa-solid fa-display"></i>
+                Version de la page d'accueil des clients
+            </div>
+
+            <p class="version-section-desc">
+                Choisissez l'interface que vos clients verront sur leur tableau de bord. Le changement s'applique automatiquement à tous vos clients (existants et futurs). Cette préférence n'affecte que vos clients.
+            </p>
+
+            <div class="version-choice-grid" id="dashboard-version-choice">
+                <!-- Option V1 -->
+                <label class="version-choice-card" data-version="v1">
+                    <input type="radio" name="dashboard-version" value="v1" id="dashboard-version-v1" checked>
+                    <div class="version-choice-content">
+                        <div class="version-choice-preview v1-preview">
+                            <div class="v1-preview-header">
+                                <div class="v1-preview-dot"></div>
+                                <div class="v1-preview-dot light"></div>
+                            </div>
+                            <div class="v1-preview-balance"></div>
+                            <div class="v1-preview-actions">
+                                <div class="v1-preview-btn"></div>
+                                <div class="v1-preview-btn"></div>
+                            </div>
+                            <div class="v1-preview-grid">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <div class="version-choice-label">
+                            <strong>Page d'accueil 1</strong>
+                            <small>Interface actuelle avec carte de solde colorée et éléments glassmorphism.</small>
+                        </div>
+                        <div class="version-choice-check">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                </label>
+
+                <!-- Option V2 -->
+                <label class="version-choice-card" data-version="v2">
+                    <input type="radio" name="dashboard-version" value="v2" id="dashboard-version-v2">
+                    <div class="version-choice-content">
+                        <div class="version-choice-preview v2-preview">
+                            <div class="v2-preview-header">
+                                <div class="v2-preview-dot"></div>
+                                <div class="v2-preview-dot light"></div>
+                            </div>
+                            <div class="v2-preview-balance-white"></div>
+                            <div class="v2-preview-actions">
+                                <div class="v2-preview-line"></div>
+                                <div class="v2-preview-line"></div>
+                            </div>
+                            <div class="v2-preview-grid">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <div class="version-choice-label">
+                            <strong>Page d'accueil 2</strong>
+                            <small>Interface blanche minimaliste et élégante, style banque moderne.</small>
+                        </div>
+                        <div class="version-choice-check">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="version-save-status" id="version-save-status"></div>
+        </section>
+
         <section class="form-section">
             <div class="section-badge">
                 <i class="fa-solid fa-user-plus"></i>
