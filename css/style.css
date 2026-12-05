@@ -882,7 +882,7 @@ body {
 }
 
 /* ============================================================
-   NOUVEAU DASHBOARD
+   NOUVEAU DASHBOARD (V1)
    ============================================================ */
 .dashboard-body {
     padding: 15px 15px 25px 15px;
@@ -900,7 +900,6 @@ body {
     padding-bottom: 0px; 
 }
 
-/* NOUVEAU HEADER DASHBOARD */
 .dashboard-new-header {
     display: flex;
     align-items: center;
@@ -908,7 +907,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* 🆕 OMBRE AVATAR DASHBOARD PLUS FORTE */
 .dnh-avatar {
     width: 50px;
     height: 50px;
@@ -931,7 +929,6 @@ body {
     flex: 1;
 }
 
-/* 🆕 INDICATEUR COMPTE ACTIF BEAUCOUP PLUS VISIBLE */
 .dnh-status {
     background-color: rgba(230, 244, 234, 0.95); 
     backdrop-filter: blur(5px);
@@ -944,7 +941,7 @@ body {
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
-    box-shadow: 0 8px 25px rgba(19, 115, 51, 0.35); /* 🆕 Ombre verte beaucoup plus forte */
+    box-shadow: 0 8px 25px rgba(19, 115, 51, 0.35); 
     border: 1px solid rgba(19, 115, 51, 0.2);
 }
 
@@ -955,9 +952,7 @@ body {
     border-radius: 50%;
 }
 
-/* NOUVELLE CARTE DE SOLDE - DESIGN VAGUES SILK */
 .balance-card-new {
-    /* 🆕 Nettoyage de l'arrière-plan : suppression des vagues noires pour un rendu parfait sur toutes les couleurs */
     background: 
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='gl' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.15'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='gl2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.10'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,400 C400,500 600,100 1000,200 L1000,500 L0,500 Z' fill='url(%23gl)'/%3E%3Cpath d='M0,500 C200,200 500,350 1000,150 L1000,500 L0,500 Z' fill='url(%23gl2)'/%3E%3Cpath d='M-100,350 C200,450 600,150 1100,250' fill='none' stroke='%23ffffff' stroke-opacity='0.15' stroke-width='12'/%3E%3Cpath d='M-100,380 C200,480 600,180 1100,280' fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='8'/%3E%3C/svg%3E") no-repeat center center / cover,
         var(--big-card-color);
@@ -966,12 +961,11 @@ body {
     color: var(--big-card-text-color);
     position: relative;
     overflow: hidden;
-    margin-bottom: 25px; /* 🆕 Espacement augmenté */
-    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.35), inset 0 0 40px rgba(255, 255, 255, 0.05); /* 🆕 Ombre de la carte très prononcée */
+    margin-bottom: 25px; 
+    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.35), inset 0 0 40px rgba(255, 255, 255, 0.05); 
     z-index: 1;
 }
 
-/* 🆕 EFFET DE BRILLANCE (GLASS REFLECTION) SUR LA CARTE */
 .balance-card-new::after {
     content: '';
     position: absolute;
@@ -1014,7 +1008,6 @@ body {
     z-index: 2;
 }
 
-/* 🆕 SUPPRESSION DE L'OMBRE FLOUE SUR LE TEXTE POUR TOUTES LES COULEURS */
 .bcn-title, .bcn-amount, .bcn-subtitle, .bcn-action-btn span {
     text-shadow: none; 
 }
@@ -1081,7 +1074,6 @@ body {
     border-top: none; 
 }
 
-/* 🆕 LIGNE HORIZONTALE PLUS VISIBLE */
 .bcn-actions::before {
     content: '';
     position: absolute;
@@ -1093,7 +1085,6 @@ body {
     opacity: 0.85;
 }
 
-/* 🆕 BOUTONS BORDEAUX AVEC RELIEF 3D */
 .bcn-action-btn {
     display: flex;
     flex-direction: row;
@@ -1103,13 +1094,11 @@ body {
     cursor: pointer;
     width: auto; 
     flex: 0 1 auto; 
-    /* Dégradé subtil pour l'effet de volume */
     background: linear-gradient(180deg, #753c56 0%, #63334d 100%);
     border: 1px solid #4d2639; 
     border-radius: 100px; 
     padding: 4px 20px 4px 4px; 
     transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    /* Ombre portée forte + reflet interne pour l'effet 3D */
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.15);
 }
 
@@ -1123,7 +1112,6 @@ body {
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* 🆕 CERCLE VERT AVEC OMBRE */
 .bcn-icon-circle {
     width: 54px; 
     height: 54px; 
@@ -1136,19 +1124,17 @@ body {
     font-size: 24px; 
     flex-shrink: 0;
     border: none;
-    /* Ombre portée + ombre interne pour le faire ressortir sur le bordeaux */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 -2px 5px rgba(0, 0, 0, 0.2); 
 }
 
 .bcn-action-btn span {
     font-size: 16px; 
-    font-weight: 700; /* Texte en gras */
-    color: #ffffff; /* Texte blanc */
+    font-weight: 700; 
+    color: #ffffff; 
     white-space: nowrap;
     text-align: left;
 }
 
-/* 🆕 LIGNE VERTICALE SEPARATRICE PLUS VISIBLE */
 .bcn-divider {
     width: 2px; 
     height: 30px; 
@@ -1158,7 +1144,6 @@ body {
     flex-shrink: 0;
 }
 
-/* 🆕 CARTE IBAN DASHBOARD OMBRE FORTE */
 .dash-iban-card {
     background: rgba(255, 255, 255, 0.98);
     border-radius: 10px;
@@ -1167,16 +1152,15 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    margin-bottom: 25px; /* 🆕 Espacement augmenté */
-    box-shadow: 0 15px 35px rgba(2, 6, 23, 0.2); /* 🆕 Ombre très prononcée */
+    margin-bottom: 25px; 
+    box-shadow: 0 15px 35px rgba(2, 6, 23, 0.2); 
     border: 1px solid rgba(255, 255, 255, 0.8);
     animation: fadeIn 0.3s ease;
     backdrop-filter: blur(10px);
 }
 
-/* 🆕 ICÔNE IBAN AGRANDIE */
 .dash-iban-icon {
-    width: 64px; /* Augmenté pour être plus visible */
+    width: 64px; 
     height: 64px;
     background-color: #eff6ff;
     color: #1d4ed8;
@@ -1184,7 +1168,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 32px; /* Symbole beaucoup plus grand */
+    font-size: 32px; 
     flex-shrink: 0;
     box-shadow: 0 6px 15px rgba(29, 78, 216, 0.2);
 }
@@ -1247,12 +1231,11 @@ body {
     100% { transform: scale(1.1); opacity: 1; }
 }
 
-/* 🆕 CARTES STATISTIQUES OMBRES FORTES */
 .stats-grid-new {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px; /* 🆕 Espacement réduit entre les 3 mini-cartes */
-    margin-bottom: 25px; /* 🆕 Espacement augmenté avec les autres cartes */
+    gap: 10px; 
+    margin-bottom: 25px; 
 }
 
 .stat-card-new {
@@ -1263,7 +1246,7 @@ body {
     background: rgba(255, 255, 255, 0.98);
     padding: 12px 8px;
     border-radius: 6px; 
-    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.18); /* 🆕 Ombre très prononcée */
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.18); 
     cursor: pointer;
     position: relative;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -1272,7 +1255,7 @@ body {
 }
 
 .stat-card-new:hover {
-    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.25); /* 🆕 Ombre au survol encore plus forte */
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.25); 
 }
 
 .stat-card-new:active {
@@ -1291,12 +1274,12 @@ body {
     width: 30px;
     height: 30px;
     border-radius: 8px;
-    background-color: transparent; /* 🆕 Fond coloré supprimé */
-    color: var(--primary-color); /* 🆕 Utilise la couleur de l'admin */
+    background-color: transparent; 
+    color: var(--primary-color); 
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px; /* 🆕 Icône agrandie */
+    font-size: 24px; 
 }
 
 .scn-info {
@@ -1329,13 +1312,12 @@ body {
     text-align: center;
 }
 
-/* 🆕 HISTORIQUE DES TRANSACTIONS OMBRE FORTE */
 .history-card {
     background: rgba(255, 255, 255, 0.98);
     border-radius: 6px; 
-    box-shadow: 0 18px 45px rgba(2, 6, 23, 0.2); /* 🆕 Ombre très prononcée */
+    box-shadow: 0 18px 45px rgba(2, 6, 23, 0.2); 
     overflow: hidden;
-    margin-bottom: 25px; /* 🆕 Espacement augmenté */
+    margin-bottom: 25px; 
     border: 1px solid rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(10px);
 }
@@ -1344,7 +1326,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 20px; /* 🆕 Padding augmenté */
+    padding: 18px 20px; 
     border-bottom: 1px solid #f0f0f0;
     gap: 10px;
 }
@@ -1352,12 +1334,12 @@ body {
 .history-card-header-left {
     display: flex;
     align-items: center;
-    gap: 12px; /* 🆕 Espacement augmenté */
+    gap: 12px; 
     min-width: 0;
 }
 
 .history-card-icon {
-    width: 42px; /* 🆕 Icône agrandie */
+    width: 42px; 
     height: 42px;
     border-radius: 10px;
     background: linear-gradient(135deg, var(--primary-color-soft) 0%, rgba(255, 122, 0, 0.18) 100%);
@@ -1365,12 +1347,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px; /* 🆕 Taille augmentée */
+    font-size: 18px; 
     flex-shrink: 0;
 }
 
 .history-card-header-left span {
-    font-size: 18px; /* 🆕 Texte agrandi */
+    font-size: 18px; 
     font-weight: 700; 
     color: #000;
     white-space: nowrap;
@@ -1388,9 +1370,9 @@ body {
 .history-count-badge {
     background-color: #f0f0f3;
     color: #000;
-    font-size: 15px; /* 🆕 Taille augmentée */
+    font-size: 15px; 
     font-weight: 600;
-    padding: 5px 12px; /* 🆕 Padding augmenté */
+    padding: 5px 12px; 
     border-radius: 10px;
     min-width: 24px;
     text-align: center;
@@ -1403,8 +1385,8 @@ body {
 }
 
 .history-date-separator {
-    padding: 15px 20px 10px 20px; /* 🆕 Padding augmenté */
-    font-size: 16px; /* 🆕 Taille augmentée */
+    padding: 15px 20px 10px 20px; 
+    font-size: 16px; 
     color: #000; 
     font-weight: 600;
     background-color: transparent;
@@ -1414,8 +1396,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 22px 20px; /* 🆕 Padding augmenté pour agrandir l'historique */
-    gap: 16px; /* 🆕 Gap augmenté */
+    padding: 22px 20px; 
+    gap: 16px; 
     transition: background 0.15s, transform 0.1s;
     border-bottom: 1px solid #f5f5f5;
     cursor: pointer;
@@ -1439,20 +1421,19 @@ body {
 .transaction-left {
     display: flex;
     align-items: center;
-    gap: 16px; /* 🆕 Gap augmenté */
+    gap: 16px; 
     min-width: 0;
     flex: 1;
 }
 
-/* 🆕 LOGOS DE TRANSACTIONS AGRANDIS */
 .tx-icon {
-    width: 52px; /* Taille augmentée (était 42px) */
+    width: 52px; 
     height: 52px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px; /* Taille augmentée */
+    font-size: 22px; 
     flex-shrink: 0;
 }
 
@@ -1461,9 +1442,8 @@ body {
 .tx-icon.orange { background-color: #fff5eb; color: #ff7a00; }
 .tx-icon.blue { background-color: #e0f2fe; color: #0284c7; }
 
-/* 🆕 LOGOS DE BANQUES AGRANDIS */
 .tx-icon-bank {
-    width: 52px; /* Taille augmentée (était 42px) */
+    width: 52px; 
     height: 52px;
     border-radius: 12px;
     background-color: #ffffff;
@@ -1473,7 +1453,7 @@ body {
     justify-content: center;
     overflow: hidden;
     flex-shrink: 0;
-    padding: 6px; /* Padding ajusté */
+    padding: 6px; 
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
@@ -1503,7 +1483,7 @@ body {
 }
 
 .tx-details h4 {
-    font-size: 18px; /* 🆕 Taille augmentée */
+    font-size: 18px; 
     font-weight: 700; 
     color: #000;
     margin: 0;
@@ -1514,7 +1494,7 @@ body {
 }
 
 .tx-details p {
-    font-size: 15px; /* 🆕 Taille augmentée */
+    font-size: 15px; 
     color: #000; 
     margin: 0;
     line-height: 1.3;
@@ -1525,7 +1505,7 @@ body {
 }
 
 .tx-details .tx-time {
-    font-size: 14px; /* 🆕 Taille augmentée */
+    font-size: 14px; 
     color: #000; 
     font-weight: 500; 
     line-height: 1.2;
@@ -1541,7 +1521,7 @@ body {
 }
 
 .tx-amount {
-    font-size: 19px; /* 🆕 Taille augmentée */
+    font-size: 19px; 
     font-weight: 700; 
     white-space: nowrap;
 }
@@ -1550,7 +1530,7 @@ body {
 .tx-amount.green { color: #00a04a; }
 
 .tx-status {
-    font-size: 15px; /* 🆕 Taille augmentée */
+    font-size: 15px; 
     font-weight: 600; 
     white-space: nowrap;
 }
@@ -1566,12 +1546,11 @@ body {
     font-weight: 500;
 }
 
-/* 🆕 CARTE DE TRANSFERT OMBRE FORTE */
 .transfer-card {
     background: rgba(255, 255, 255, 0.98);
     border-radius: 6px; 
     padding: 25px;
-    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.2); /* 🆕 Ombre très prononcée */
+    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.2); 
     position: relative;
     border: 1px solid rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(10px);
@@ -1737,12 +1716,11 @@ body {
 .btn-continue:active { transform: scale(0.98); }
 .btn-continue:disabled { opacity: 0.6; cursor: not-allowed; }
 
-/* 🆕 CARTE DE VÉRIFICATION OMBRE FORTE */
 .verification-card {
     background: rgba(255, 255, 255, 0.98);
     border-radius: 6px; 
     padding: 25px;
-    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.2); /* 🆕 Ombre très prononcée */
+    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.2); 
     margin-bottom: 20px;
     position: relative;
     border: 1px solid rgba(255, 255, 255, 0.8);
@@ -1848,12 +1826,11 @@ body {
     font-size: 18px;
 }
 
-/* 🆕 CARTE DE PROGRESSION OMBRE FORTE */
 .progress-card {
     background: rgba(255, 255, 255, 0.98);
     border-radius: 6px; 
     padding: 60px 25px 20px; 
-    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.2); /* 🆕 Ombre très prononcée */
+    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.2); 
     position: relative;
     width: 100%;
     max-width: 500px;
@@ -2005,7 +1982,7 @@ body {
     justify-content: center;
     font-size: 24px;
     margin: 0 auto 15px auto;
-    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4); /* 🆕 Ombre plus forte */
+    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4); 
 }
 
 .success-main-title {
@@ -2023,7 +2000,6 @@ body {
     margin: 0 auto;
 }
 
-/* 🆕 CARTES DE SUCCÈS OMBRES FORTES */
 .success-amount-card {
     background-color: rgba(240, 253, 244, 0.98);
     border-radius: 10px;
@@ -2034,7 +2010,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    box-shadow: 0 15px 35px rgba(22, 163, 74, 0.15); /* 🆕 Ombre plus forte */
+    box-shadow: 0 15px 35px rgba(22, 163, 74, 0.15); 
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.8);
 }
@@ -2080,7 +2056,7 @@ body {
     padding: 0 15px;
     width: 100%;
     margin-bottom: 15px;
-    box-shadow: 0 15px 35px rgba(2, 6, 23, 0.15); /* 🆕 Ombre plus forte */
+    box-shadow: 0 15px 35px rgba(2, 6, 23, 0.15); 
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.8);
 }
@@ -2139,7 +2115,7 @@ body {
     width: 100%;
     margin-bottom: 20px;
     gap: 10px;
-    box-shadow: 0 12px 30px rgba(22, 163, 74, 0.15); /* 🆕 Ombre plus forte */
+    box-shadow: 0 12px 30px rgba(22, 163, 74, 0.15); 
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.8);
 }
@@ -2251,7 +2227,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 25px 50px rgba(10, 17, 40, 0.5); /* 🆕 Ombre très forte */
+    box-shadow: 0 25px 50px rgba(10, 17, 40, 0.5); 
     border: 1px solid rgba(255, 255, 255, 0.1);
     overflow: hidden;
 }
@@ -2474,7 +2450,7 @@ body {
     font-size: 17px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.15); /* 🆕 Ombre plus forte */
+    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.15); 
     transition: all 0.2s;
     margin-bottom: 20px;
     width: 100%; 
@@ -2507,7 +2483,7 @@ body {
     line-height: 1.4;
     justify-content: flex-start;
     font-weight: 500;
-    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.12); /* 🆕 Ombre plus forte */
+    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.12); 
     backdrop-filter: blur(10px);
 }
 .card-security-note i {
@@ -2533,7 +2509,7 @@ body {
     cursor: pointer;
     transition: all 0.2s;
     text-align: left;
-    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.12); /* 🆕 Ombre plus forte */
+    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.12); 
     width: 100%;
     backdrop-filter: blur(10px);
 }
@@ -2591,7 +2567,7 @@ body {
     background: rgba(255, 255, 255, 0.98);
     padding: 15px;
     border-radius: 8px; 
-    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.12); /* 🆕 Ombre plus forte */
+    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.12); 
     border: 1px solid rgba(255, 255, 255, 0.8);
     display: flex;
     align-items: center;
@@ -2640,7 +2616,7 @@ body {
     font-size: 17px; 
     font-weight: 600;
     z-index: 99999;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); /* 🆕 Ombre plus forte */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); 
     display: flex;
     align-items: center;
     gap: 15px;
@@ -2695,7 +2671,6 @@ body {
     to { transform: rotate(360deg); }
 }
 
-/* 🆕 CARTE PROFIL OMBRE FORTE */
 .profile-header-card {
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%);
     backdrop-filter: blur(10px);
@@ -2704,7 +2679,7 @@ body {
     display: flex;
     align-items: center;
     gap: 20px;
-    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35); /* 🆕 Ombre très prononcée */
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35); 
     margin-bottom: 25px;
     position: relative;
     overflow: hidden;
@@ -2735,7 +2710,7 @@ body {
     font-size: 26px; 
     flex-shrink: 0;
     border: 3px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); /* 🆕 Ombre plus forte */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); 
     z-index: 1;
     letter-spacing: 1px;
 }
@@ -2778,7 +2753,7 @@ body {
 .profile-section-card {
     background: rgba(255, 255, 255, 0.98);
     border-radius: 8px; 
-    box-shadow: 0 15px 35px rgba(2, 6, 23, 0.15); /* 🆕 Ombre plus forte */
+    box-shadow: 0 15px 35px rgba(2, 6, 23, 0.15); 
     margin-bottom: 20px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.8);
@@ -2931,7 +2906,7 @@ body {
     gap: 8px;
     transition: all 0.2s;
     margin-top: 10px;
-    box-shadow: 0 10px 25px rgba(224, 36, 36, 0.15); /* 🆕 Ombre plus forte */
+    box-shadow: 0 10px 25px rgba(224, 36, 36, 0.15); 
 }
 .btn-logout-profile:hover {
     background-color: #fde8e8;
@@ -2967,7 +2942,7 @@ body {
     max-width: 360px;
     border-radius: 8px; 
     padding: 30px 25px; 
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4); /* 🆕 Ombre très prononcée */
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4); 
     position: relative;
     font-family: 'Courier New', Courier, monospace;
     animation: slideUpPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -3104,7 +3079,7 @@ body {
     max-width: 400px;
     border-radius: 8px; 
     padding: 35px 25px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4); /* 🆕 Ombre très prononcée */
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4); 
     text-align: center;
     position: relative;
     animation: slideUpPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -3347,12 +3322,11 @@ body {
 }
 
 /* ============================================================
-   🆕 PAGE D'ACCUEIL VERSION 2 — MINIMALISTE / BLANCHE
+   🆕 PAGE D'ACCUEIL VERSION 2 — DARK MODE (NOIR)
    ============================================================ */
 
-/* Conteneur principal V2 — fond blanc propre */
 .dashboard-body.dashboard-v2 {
-    background-color: #ffffff;
+    background-color: #000000;
     padding: 20px 18px 120px 18px;
     min-height: calc(100vh - 100px);
 }
@@ -3365,7 +3339,7 @@ body {
     gap: 15px;
     margin-bottom: 28px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #eef0f3;
+    border-bottom: 1px solid #27272a;
 }
 
 .dashboard-v2 .v2-header-left {
@@ -3378,7 +3352,7 @@ body {
 
 .dashboard-v2 .v2-greeting {
     font-size: 13px;
-    color: #64748b;
+    color: #a1a1aa;
     font-weight: 500;
     letter-spacing: 0.3px;
 }
@@ -3386,7 +3360,7 @@ body {
 .dashboard-v2 .v2-name {
     font-size: 22px;
     font-weight: 700;
-    color: #0f172a;
+    color: #ffffff;
     margin: 0;
     line-height: 1.2;
     white-space: nowrap;
@@ -3398,14 +3372,15 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background-color: #f1f5f9;
-    color: #059669;
+    background-color: #18181b;
+    color: #10b981;
     font-size: 12px;
     font-weight: 600;
     padding: 7px 12px;
     border-radius: 20px;
     flex-shrink: 0;
     white-space: nowrap;
+    border: 1px solid #27272a;
 }
 
 .dashboard-v2 .v2-status-dot {
@@ -3416,7 +3391,7 @@ body {
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
-/* --- Section Solde — texte direct sur fond blanc --- */
+/* --- Section Solde V2 --- */
 .dashboard-v2 .v2-balance-section {
     text-align: center;
     margin-bottom: 26px;
@@ -3429,21 +3404,21 @@ body {
     gap: 8px;
     font-size: 12px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #a1a1aa;
     margin-bottom: 10px;
     letter-spacing: 0.8px;
     text-transform: uppercase;
 }
 
 .dashboard-v2 .v2-balance-label i {
-    color: #cbd5e1;
+    color: var(--primary-color);
     font-size: 13px;
 }
 
 .dashboard-v2 .v2-balance-amount {
     font-size: 42px;
     font-weight: 700;
-    color: #0f172a;
+    color: #ffffff;
     line-height: 1.1;
     letter-spacing: -0.5px;
     margin-bottom: 8px;
@@ -3452,60 +3427,58 @@ body {
 .dashboard-v2 .v2-balance-amount .balance-dec {
     font-size: 24px;
     font-weight: 600;
-    color: #475569;
+    color: #a1a1aa;
 }
 
 .dashboard-v2 .v2-balance-amount .balance-curr {
     font-size: 22px;
     font-weight: 600;
-    color: #94a3b8;
+    color: #71717a;
     margin-left: 4px;
 }
 
 .dashboard-v2 .v2-balance-subtitle {
     font-size: 13px;
-    color: #94a3b8;
+    color: #71717a;
     font-weight: 500;
 }
 
-/* --- Actions V2 — lignes sans carte --- */
+/* --- Actions V2 (CORRIGÉ : Boutons côte à côte) --- */
 .dashboard-v2 .v2-actions-row {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid #eef0f3;
-    border-bottom: 1px solid #eef0f3;
-    margin-bottom: 4px;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px;
+    margin-bottom: 24px;
+    border: none !important;
 }
 
 .dashboard-v2 .v2-action-btn {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 4px;
-    background-color: transparent;
-    border: none;
-    border-bottom: 1px solid #f4f6f9;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    background-color: #18181b !important;
+    border: 1px solid #27272a !important;
+    border-radius: 16px !important;
+    padding: 16px !important;
+    gap: 12px !important;
     cursor: pointer;
     text-align: left;
     transition: background-color 0.15s ease;
     font-family: inherit;
-    width: 100%;
-}
-
-.dashboard-v2 .v2-action-btn:last-child {
-    border-bottom: none;
+    width: 100% !important;
+    border-bottom: 1px solid #27272a !important;
 }
 
 .dashboard-v2 .v2-action-btn:active {
-    background-color: #f8fafc;
+    background-color: #27272a !important;
 }
 
 .dashboard-v2 .v2-action-icon {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 12px;
-    background-color: #f1f5f9;
-    color: #0f172a;
+    background-color: var(--primary-color-soft) !important;
+    color: var(--primary-color) !important;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3522,33 +3495,33 @@ body {
 }
 
 .dashboard-v2 .v2-action-title {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    color: #0f172a;
+    color: #ffffff !important;
     line-height: 1.2;
 }
 
 .dashboard-v2 .v2-action-sub {
-    font-size: 12px;
-    color: #94a3b8;
+    font-size: 11px;
+    color: #a1a1aa !important;
     font-weight: 500;
 }
 
 .dashboard-v2 .v2-action-arrow {
-    color: #cbd5e1;
-    font-size: 14px;
-    flex-shrink: 0;
+    display: none !important;
 }
 
-/* --- IBAN V2 — texte direct sur fond blanc --- */
+/* --- IBAN V2 --- */
 .dashboard-v2 .v2-iban-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 18px 4px;
-    border-bottom: 1px solid #eef0f3;
-    margin-bottom: 26px;
+    padding: 16px;
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 16px;
+    margin-bottom: 24px;
 }
 
 .dashboard-v2 .v2-iban-left {
@@ -3562,7 +3535,7 @@ body {
 .dashboard-v2 .v2-iban-label {
     font-size: 11px;
     font-weight: 700;
-    color: #94a3b8;
+    color: #a1a1aa;
     letter-spacing: 0.8px;
     text-transform: uppercase;
 }
@@ -3570,7 +3543,7 @@ body {
 .dashboard-v2 .v2-iban-value {
     font-size: 14px;
     font-weight: 600;
-    color: #0f172a;
+    color: #ffffff;
     font-family: 'Courier New', monospace;
     white-space: nowrap;
     overflow: hidden;
@@ -3582,9 +3555,9 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background-color: #f1f5f9;
+    background-color: #27272a;
     border: none;
-    color: #475569;
+    color: #ffffff;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -3595,15 +3568,15 @@ body {
 }
 
 .dashboard-v2 .v2-iban-copy:hover {
-    background-color: #e2e8f0;
-    color: #0f172a;
+    background-color: var(--primary-color);
+    color: #ffffff;
 }
 
 .dashboard-v2 .v2-iban-copy:active {
     transform: scale(0.95);
 }
 
-/* --- 3 mini-cartes grises (SEULES cartes gardées) --- */
+/* --- 3 mini-cartes V2 (Dark Mode) --- */
 .dashboard-v2 .v2-stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -3612,7 +3585,8 @@ body {
 }
 
 .dashboard-v2 .v2-stat-card {
-    background-color: #f1f5f9;
+    background-color: #18181b !important;
+    border: 1px solid #27272a !important;
     border-radius: 14px;
     padding: 16px 10px;
     display: flex;
@@ -3624,11 +3598,11 @@ body {
 }
 
 .dashboard-v2 .v2-stat-card:hover {
-    background-color: #e8eef5;
+    background-color: #27272a !important;
 }
 
 .dashboard-v2 .v2-stat-icon {
-    color: #475569;
+    color: var(--primary-color) !important;
     font-size: 18px;
     display: flex;
     align-items: center;
@@ -3638,7 +3612,7 @@ body {
 .dashboard-v2 .v2-stat-value {
     font-size: 14px;
     font-weight: 700;
-    color: #0f172a;
+    color: #ffffff !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3648,14 +3622,14 @@ body {
 .dashboard-v2 .v2-stat-label {
     font-size: 11px;
     font-weight: 500;
-    color: #64748b;
+    color: #a1a1aa !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
 }
 
-/* --- Historique V2 — sans carte --- */
+/* --- Historique V2 --- */
 .dashboard-v2 .v2-history {
     margin-bottom: 20px;
 }
@@ -3666,7 +3640,7 @@ body {
     justify-content: space-between;
     gap: 10px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #eef0f3;
+    border-bottom: 1px solid #27272a;
     margin-bottom: 4px;
 }
 
@@ -3676,17 +3650,17 @@ body {
     gap: 10px;
     font-size: 14px;
     font-weight: 700;
-    color: #0f172a;
+    color: #ffffff;
 }
 
 .dashboard-v2 .v2-history-title i {
-    color: #94a3b8;
+    color: var(--primary-color);
     font-size: 14px;
 }
 
 .dashboard-v2 .v2-history-count {
-    background-color: #f1f5f9;
-    color: #475569;
+    background-color: #27272a;
+    color: #ffffff;
     font-size: 12px;
     font-weight: 700;
     padding: 4px 10px;
@@ -3703,38 +3677,52 @@ body {
 /* Transaction items adaptés à V2 */
 .dashboard-v2 .transaction-item {
     background: transparent !important;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #27272a !important;
     padding: 16px 0;
     border-radius: 0;
 }
 
 .dashboard-v2 .transaction-item:last-child {
-    border-bottom: none;
+    border-bottom: none !important;
 }
 
 .dashboard-v2 .history-date-separator {
     padding: 14px 0 8px 0;
     font-size: 12px;
     font-weight: 700;
-    color: #94a3b8;
+    color: #a1a1aa !important;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
+.dashboard-v2 .tx-details h4 {
+    color: #ffffff !important;
+}
+
+.dashboard-v2 .tx-details p,
+.dashboard-v2 .tx-details .tx-time {
+    color: #a1a1aa !important;
+}
+
+.dashboard-v2 .tx-amount.red { color: #ef4444 !important; }
+.dashboard-v2 .tx-amount.green { color: #22c55e !important; }
+.dashboard-v2 .tx-status.red { color: #ef4444 !important; }
+.dashboard-v2 .tx-status.green { color: #22c55e !important; }
+
 /* ============================================================
-   BOUTONS DE NAVIGATION EN BAS — cartes grises en mode V2
+   BOUTONS DE NAVIGATION EN BAS — Dark Mode V2
    ============================================================ */
 #app-screen.v2-active .bottom-nav {
-    background-color: #ffffff;
-    border: 1px solid #eef0f3;
-    box-shadow: 0 -8px 30px rgba(2, 6, 23, 0.08);
+    background-color: #18181b !important;
+    border: 1px solid #27272a !important;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5) !important;
     padding: 8px;
     height: 82px;
 }
 
 #app-screen.v2-active .nav-links li {
-    background-color: #f1f5f9;
-    color: #475569;
+    background-color: transparent !important;
+    color: #a1a1aa !important;
     border-radius: 12px;
     margin: 0 3px;
     padding: 8px 4px;
@@ -3748,7 +3736,7 @@ body {
 }
 
 #app-screen.v2-active .nav-links li i {
-    color: #64748b;
+    color: #a1a1aa !important;
     font-size: 18px;
     filter: none !important;
 }
@@ -3756,7 +3744,7 @@ body {
 #app-screen.v2-active .nav-links li span {
     font-size: 10px;
     font-weight: 600;
-    color: #64748b;
+    color: #a1a1aa !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3764,32 +3752,59 @@ body {
 }
 
 #app-screen.v2-active .nav-links li.active {
-    background-color: #0f172a;
-    color: #ffffff;
+    background-color: var(--primary-color-soft) !important;
 }
 
-#app-screen.v2-active .nav-links li.active i {
-    color: #ffffff !important;
+#app-screen.v2-active .nav-links li.active i,
+#app-screen.v2-active .nav-links li.active span {
+    color: var(--primary-color) !important;
     filter: none !important;
 }
 
-#app-screen.v2-active .nav-links li.active span {
-    color: #ffffff;
-}
-
-/* Header adouci en mode V2 */
 #app-screen.v2-active .header {
-    background-color: #ffffff;
-    border-bottom: 1px solid #eef0f3;
-    box-shadow: 0 2px 15px rgba(2, 6, 23, 0.05);
+    background-color: #000000 !important;
+    border-bottom: 1px solid #27272a !important;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5) !important;
 }
 
-/* Conteneur des bannières en mode V2 */
+#app-screen.v2-active .header-search-box {
+    background-color: #18181b !important;
+    border-color: #27272a !important;
+}
+
+#app-screen.v2-active .header-search-box:focus-within {
+    background-color: #18181b !important;
+    border-color: var(--primary-color) !important;
+}
+
+#app-screen.v2-active #global-search-input {
+    color: #ffffff !important;
+}
+
+#app-screen.v2-active #global-search-input::placeholder {
+    color: #a1a1aa !important;
+}
+
+#app-screen.v2-active .search-icon {
+    color: #a1a1aa !important;
+}
+
+#app-screen.v2-active .icon-btn {
+    background-color: #18181b !important;
+    color: #ffffff !important;
+    border: 1px solid #27272a !important;
+}
+
+#app-screen.v2-active .user-avatar {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px var(--primary-color-soft) !important;
+}
+
 .dashboard-v2 #banner-container {
     margin-bottom: 20px;
 }
 
-/* Responsive V2 */
 @media (max-width: 480px) {
     .dashboard-v2 .v2-balance-amount {
         font-size: 36px;
