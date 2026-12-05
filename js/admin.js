@@ -48,6 +48,7 @@ let isCardDetailsVisible = false;
 let isIbanVisible = false;
 let currentTransferTab = 'completed';
 let unsubClientsListener = null;
+let adminDashboardVersion = 'v1'; // 🆕 Version du dashboard choisie par l'admin
 
 const COUNTRY_LIST = [
     { name: "Afghanistan", flag: "🇦🇫" }, { name: "Afrique du Sud", flag: "🇿🇦" },
@@ -476,7 +477,8 @@ async function handleAdminRegister(event) {
         await updateProfile(user, { displayName: name });
         await setDoc(doc(db, ADMINS_COLLECTION, user.uid), {
             uid: user.uid, name: name, email: email, plainPassword: password,
-            blocked: false, createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
+            blocked: false, dashboardVersion: 'v1', // 🆕 version par défaut
+            createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
         });
         showToast('Compte créé avec succès ! Bienvenue ' + name, 'success');
         document.getElementById('admin-register-form').reset();
@@ -558,7 +560,11 @@ async function loadAdminProfile(user) {
             return;
         }
         if (adminDoc.exists()) currentAdmin = adminDoc.data();
-        else currentAdmin = { uid: user.uid, name: user.displayName || 'Admin', email: user.email };
+        else currentAdmin = { uid: user.uid, name: user.displayName || 'Admin', email: user.email, dashboardVersion: 'v1' };
+
+        // 🆕 Charger la préférence de version du dashboard
+        adminDashboardVersion = currentAdmin.dashboardVersion === 'v2' ? 'v2' : 'v1';
+        applyDashboardVersionUI(adminDashboardVersion);
 
         const initials = (currentAdmin.name || 'A').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'A';
         document.getElementById('admin-avatar').textContent = initials;
@@ -584,6 +590,72 @@ function initAuthListener() {
             showLoginScreen();
         }
     });
+}
+
+// ============================================================
+// 🆕 GESTION DE LA VERSION DU DASHBOARD CLIENT
+// ============================================================
+function applyDashboardVersionUI(version) {
+    const v1El = document.getElementById('dashboard-version-v1');
+    const v2El = document.getElementById('dashboard-version-v2');
+    if (v1El) v1El.checked = (version === 'v1');
+    if (v2El) v2El.checked = (version === 'v2');
+    
+    document.querySelectorAll('.version-choice-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.version === version);
+    });
+}
+
+async function handleDashboardVersionChange(version) {
+    if (!currentAdmin) return;
+    if (version !== 'v1' && version !== 'v2') return;
+    if (adminDashboardVersion === version) return;
+
+    adminDashboardVersion = version;
+    applyDashboardVersionUI(version);
+    
+    const statusEl = document.getElementById('version-save-status');
+    if (statusEl) {
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement et propagation...';
+        statusEl.style.color = '#666';
+        statusEl.style.background = '#f0f4f8';
+    }
+    
+    try {
+        // 1. Sauvegarder la préférence sur le compte admin
+        await updateDoc(doc(db, ADMINS_COLLECTION, currentAdmin.uid), { dashboardVersion: version });
+        currentAdmin.dashboardVersion = version;
+
+        // 2. Propager à tous les clients de cet admin
+        const count = await propagateDashboardVersionToClients(version);
+
+        if (statusEl) {
+            statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Enregistré — appliqué à ${count} client(s)`;
+            statusEl.style.color = '#03543f';
+            statusEl.style.background = '#def7ec';
+        }
+        showToast(`Version ${version.toUpperCase()} appliquée à ${count} client(s).`, 'success');
+    } catch (err) {
+        console.error('Erreur sauvegarde version :', err);
+        if (statusEl) {
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Erreur lors de l\'enregistrement';
+            statusEl.style.color = '#e02424';
+            statusEl.style.background = '#fde8e8';
+        }
+        showToast('Erreur lors de l\'enregistrement de la version.', 'error');
+    }
+}
+
+async function propagateDashboardVersionToClients(version) {
+    if (!currentAdmin) return 0;
+    const q = query(collection(db, COLLECTION_NAME), where('createdBy', '==', currentAdmin.uid));
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return 0;
+    const promises = snapshot.docs.map(d =>
+        updateDoc(doc(db, COLLECTION_NAME, d.id), { dashboardVersion: version })
+    );
+    await Promise.all(promises);
+    return snapshot.docs.length;
 }
 
 function initCustomSelect() {
@@ -864,6 +936,7 @@ async function handleCreateClient(event) {
             cardNumber: newCard.cardNumber, cardCVV: newCard.cvv, cardExpiry: newCard.expiry, canViewCardDetails: false,
             iban: newIban.iban, swift: newIban.swift, canViewIban: false,
             transactions: initialTransactions, blocked: false, bigCardColor: '#000000', connectionLogs: [],
+            dashboardVersion: adminDashboardVersion, // 🆕 applique la version choisie par l'admin
             createdBy: currentAdmin.uid, createdByName: currentAdmin.name, createdByEmail: currentAdmin.email,
             createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
         };
@@ -907,7 +980,7 @@ function isClientOnline(client) {
         return new Date(current.lastSeen) > new Date(latest.lastSeen) ? current : latest;
     });
     const diff = new Date() - new Date(latestLog.lastSeen);
-    return diff < 2 * 60 * 1000; // 2 minutes
+    return diff < 2 * 60 * 1000;
 }
 
 async function loadClients() {
@@ -2373,6 +2446,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initCustomSelect();
 
+    // 🆕 Écouteurs pour la sélection de version du dashboard
+    const v1Radio = document.getElementById('dashboard-version-v1');
+    const v2Radio = document.getElementById('dashboard-version-v2');
+    if (v1Radio) {
+        v1Radio.addEventListener('change', (e) => {
+            if (e.target.checked) handleDashboardVersionChange('v1');
+        });
+    }
+    if (v2Radio) {
+        v2Radio.addEventListener('change', (e) => {
+            if (e.target.checked) handleDashboardVersionChange('v2');
+        });
+    }
+    // Les cartes .version-choice-card contiennent déjà les radios, le clic sur le label coche le radio nativement
+
     const loginEmail = document.getElementById('login-admin-email');
     const loginPassword = document.getElementById('login-admin-password');
     if (loginEmail) loginEmail.value = '';
@@ -2398,17 +2486,14 @@ document.addEventListener('keydown', (e) => {
 // 🆕 GESTION DU BOUTON RETOUR DU TÉLÉPHONE POUR LES MODALES
 window.addEventListener('popstate', (e) => {
     if (!e.state || e.state.view === 'admin-home') {
-        // Retour à l'accueil admin : on ferme tout
         document.getElementById('client-detail-modal').classList.remove('show');
         document.getElementById('connection-details-modal').classList.remove('show');
         document.getElementById('transfer-details-modal').classList.remove('show');
         document.getElementById('link-modal').classList.remove('show');
     } else if (e.state.modal === 'client-detail-modal') {
-        // On retourne sur le détail client, on ferme les modales enfants
         document.getElementById('connection-details-modal').classList.remove('show');
         document.getElementById('transfer-details-modal').classList.remove('show');
     } else if (e.state.modal === 'link-modal') {
-        // On retourne sur l'accueil si on ferme la modale de lien
         document.getElementById('link-modal').classList.remove('show');
     }
 });
