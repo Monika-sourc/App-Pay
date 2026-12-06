@@ -873,19 +873,75 @@ function renderDashboard() {
             const displaySubtitle = tx.bankName || tx.title || '';
             const item = document.createElement('div');
             item.className = 'transaction-item';
-            item.style.background = `linear-gradient(90deg, ${bgColor} 0%, transparent 100%)`;
-            item.innerHTML = `
-                <div class="transaction-left">${buildTransactionIcon(tx)}
-                    <div class="tx-details"><h4>${txLabel}</h4><p>${displaySubtitle}</p><span class="tx-time">${timePart}</span></div>
-                </div>
-                <div class="tx-right">
-                    <div class="tx-amount" style="color: ${amountColor};">${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount), tx.currency)}</div>
-                    <div class="tx-status" style="color: ${statusColor};">${statusLabel}</div>
-                </div>`;
+
+            // 🆕 RENDU SPÉCIFIQUE POUR L'INTERFACE 2 (V2)
+            if (appState.dashboardVersion === 'v2') {
+                let iconHtml = buildTransactionIcon(tx);
+                if (tx.title && tx.title.toLowerCase().includes('carte')) {
+                    iconHtml = `<div class="tx-icon"><i class="fa-solid fa-credit-card"></i></div>`;
+                }
+                item.innerHTML = `
+                    <div class="transaction-left">
+                        ${iconHtml}
+                        <div class="tx-details">
+                            <h4>${tx.title || txLabel}</h4>
+                            <span class="tx-time">${getDateGroupLabel(datePart, appState.lang)}, ${timePart}</span>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount ${isDebit ? 'debit' : 'credit'}">
+                            ${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount), tx.currency)}
+                        </div>
+                    </div>
+                `;
+            } 
+            // RENDU ORIGINAL POUR L'INTERFACE 1 (V1)
+            else {
+                item.style.background = `linear-gradient(90deg, ${bgColor} 0%, transparent 100%)`;
+                item.innerHTML = `
+                    <div class="transaction-left">${buildTransactionIcon(tx)}
+                        <div class="tx-details"><h4>${txLabel}</h4><p>${displaySubtitle}</p><span class="tx-time">${timePart}</span></div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount" style="color: ${amountColor};">${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount), tx.currency)}</div>
+                        <div class="tx-status" style="color: ${statusColor};">${statusLabel}</div>
+                    </div>`;
+            }
+            
             item.addEventListener('click', () => openReceipt(tx));
             txList.appendChild(item);
         });
     });
+
+    // 🆕 Initialisation des boutons spécifiques à la V2
+    if (appState.dashboardVersion === 'v2') {
+        const btnMore = document.getElementById('btn-go-more');
+        if (btnMore) {
+            btnMore.onclick = () => showToast('Menu "Plus" - Bientôt disponible', 'info');
+        }
+        const btnSeeAll = document.querySelector('.v2-history-see-all');
+        if (btnSeeAll) {
+            btnSeeAll.onclick = () => showToast('Toutes les transactions', 'info');
+        }
+        // Bouton œil pour masquer le solde
+        const eyeIcon = document.querySelector('.v2-balance-label i');
+        if (eyeIcon) {
+            eyeIcon.onclick = () => {
+                const balEl = document.getElementById('balance-display');
+                if (balEl) {
+                    if (balEl.dataset.hidden === 'true') {
+                        balEl.innerHTML = formatBalanceHTML(appState.balance);
+                        balEl.dataset.hidden = 'false';
+                        eyeIcon.className = 'fa-regular fa-eye';
+                    } else {
+                        balEl.innerHTML = '••• •••,•• zł';
+                        balEl.dataset.hidden = 'true';
+                        eyeIcon.className = 'fa-regular fa-eye-slash';
+                    }
+                }
+            };
+        }
+    }
 
     processTransactionChanges(appState.transactions, appState.client);
     processQueue();
@@ -1490,6 +1546,17 @@ function hideSearchResults() {
 function initGlobalSearch() {
     const input = document.getElementById('global-search-input');
     const clearBtn = document.getElementById('search-clear-btn');
+    
+    // 🆕 Gestion du clic sur le bouton de recherche en mode V2
+    const searchContainer = document.querySelector('.header-search-container');
+    if (searchContainer) {
+        searchContainer.addEventListener('click', (e) => {
+            if (appState.dashboardVersion === 'v2' && appState.client) {
+                showToast('Recherche globale', 'info');
+            }
+        });
+    }
+
     if (!input || !clearBtn) return;
 
     const placeholderKey = t('search_placeholder');
