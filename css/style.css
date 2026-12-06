@@ -3325,6 +3325,23 @@ body {
    🆕 INTERFACE 2 (V2) - REFONTE FIDÈLE À L'IMAGE (ISOLÉE)
    ============================================================ */
 
+/* 🆕 CORRECTION : FOND BLANC PUR POUR LA V2 */
+#app-screen.v2-active {
+    background-color: #FFFFFF !important;
+}
+#app-screen.v2-active .main-content {
+    background-color: #FFFFFF !important;
+    padding-bottom: 100px;
+}
+.dashboard-body.dashboard-v2 {
+    background-color: #FFFFFF !important;
+    padding: 15px 20px 120px 20px;
+    min-height: calc(100vh - 80px); /* Ajustement pour le header */
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    z-index: 1;
+}
+
 /* --- HEADER V2 --- */
 #app-screen.v2-active .header {
     background-color: #FFFFFF !important;
