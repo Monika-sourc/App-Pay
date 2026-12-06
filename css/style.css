@@ -3322,105 +3322,93 @@ body {
 }
 
 /* ============================================================
-   🆕 PAGE D'ACCUEIL VERSION 2 — DESIGN PREMIUM (STYLE REVOLUT / IMAGE)
+   🆕 INTERFACE 2 (V2) - REFONTE FIDÈLE À L'IMAGE (ISOLÉE)
    ============================================================ */
 
-/* Conteneur principal V2 — Fond blanc pur */
-.dashboard-body.dashboard-v2 {
-    background-color: #FFFFFF;
-    padding: 15px 20px 120px 20px;
-    min-height: calc(100vh - 100px);
-    font-family: 'Inter', sans-serif;
-}
-
-/* --- HEADER V2 : Avatar à gauche, Younited, Recherche, Notif --- */
+/* --- HEADER V2 --- */
 #app-screen.v2-active .header {
     background-color: #FFFFFF !important;
     border-bottom: none !important;
     box-shadow: none !important;
     padding: 20px 20px 10px 20px !important;
     min-height: auto !important;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
 }
 
-/* On cache l'ancien logo pour le remplacer par le nouveau design */
-#app-screen.v2-active .header-logo {
-    display: none !important;
-}
-
-/* On utilise flex pour réorganiser les éléments du header */
-#app-screen.v2-active .header {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
-
-/* L'avatar passe à gauche */
-#app-screen.v2-active .header-icons {
-    display: contents !important;
-}
+/* Avatar à gauche */
 #app-screen.v2-active .user-avatar {
     order: 1;
     width: 48px !important;
     height: 48px !important;
-    background-color: #6500F5 !important;
+    background-color: #6500F5 !important; /* Violet de l'image */
     color: #FFFFFF !important;
-    font-weight: 700;
     font-size: 18px !important;
+    font-weight: 700 !important;
     border-radius: 50%;
     box-shadow: none !important;
     flex-shrink: 0;
+    letter-spacing: 1px;
 }
 
-/* Le texte Younited au milieu */
+/* Texte "Younited" au milieu */
 #app-screen.v2-active .header-logo {
-    display: flex !important;
     order: 2;
     flex: 1;
-    font-size: 24px !important;
-    color: #10143B !important;
-    font-weight: 800;
-    letter-spacing: -0.5px;
+    display: flex !important;
     align-items: center;
-    gap: 6px;
+    justify-content: flex-start;
+    margin-left: 5px;
 }
-#app-screen.v2-active .header-logo::before {
-    display: none !important;
+#app-screen.v2-active .header-logo span {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #10143B !important;
+    font-style: normal !important;
+    letter-spacing: -0.5px;
 }
-/* Flèche violette vers le bas */
+/* Flèche vers le bas */
 #app-screen.v2-active .header-logo::after {
     content: '\f078';
     font-family: 'Font Awesome 6 Free';
     font-weight: 900;
     color: #6500F5;
     font-size: 14px;
-    margin-top: 2px;
+    margin-left: 6px;
+    margin-top: 4px;
+}
+#app-screen.v2-active .header-logo-svg,
+#app-screen.v2-active .header-logo::before {
+    display: none !important;
 }
 
-/* Recherche */
+/* Cache les icônes d'origine pour les recomposer */
+#app-screen.v2-active .header-icons {
+    display: contents !important;
+}
+
+/* Bouton Recherche (Cercle gris/violet clair) */
 #app-screen.v2-active .header-search-container {
     order: 3;
     width: 48px !important;
     height: 48px !important;
     border-radius: 50% !important;
-    background-color: #F1ECFC !important;
+    background-color: #F4F0FC !important;
     margin: 0 !important;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
 }
 #app-screen.v2-active .header-search-box {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    width: 100%; height: 100%;
+    display: flex; justify-content: center;
     padding: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 #app-screen.v2-active .search-icon {
     color: #10143B !important;
@@ -3432,12 +3420,12 @@ body {
     display: none !important;
 }
 
-/* Notification */
+/* Bouton Notification (Cercle gris/violet clair) */
 #app-screen.v2-active .icon-btn {
     order: 4;
     width: 48px !important;
     height: 48px !important;
-    background-color: #F1ECFC !important;
+    background-color: #F4F0FC !important;
     color: #10143B !important;
     border: none !important;
     box-shadow: none !important;
@@ -3445,18 +3433,18 @@ body {
 }
 #app-screen.v2-active .icon-btn .notif-dot {
     background-color: #F01858 !important;
-    border: 2px solid #F1ECFC !important;
+    border: 2px solid #F4F0FC !important;
     top: 12px;
     right: 12px;
 }
 
-/* --- BIENVENUE + NOM --- */
+/* --- TEXTE BIENVENUE --- */
 .dashboard-v2 .v2-header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: flex-start;
     gap: 6px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     padding: 0 4px;
 }
 .dashboard-v2 .v2-greeting {
@@ -3466,66 +3454,35 @@ body {
 }
 .dashboard-v2 .v2-name {
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
     color: #10143B;
     margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.dashboard-v2 .v2-status-badge {
-    display: none;
 }
 
-/* --- CARTE SOLDE + IBAN INTÉGRÉ (Image) --- */
+/* --- CARTE SOLDE VIOLETTE --- */
 .dashboard-v2 .v2-balance-section {
     background: linear-gradient(135deg, #F3E9FF 0%, #DCC8FF 40%, #9145F5 100%);
-    border-radius: 36px 36px 0 0;
-    border: 1px solid #DCC8FF;
-    border-bottom: none;
+    border-radius: 24px;
     padding: 35px 20px 20px 20px;
-    box-shadow: 0 10px 40px rgba(101, 0, 245, 0.08);
+    box-shadow: 0 10px 30px rgba(101, 0, 245, 0.08);
     position: relative;
-    margin-bottom: 0;
+    margin-bottom: 25px;
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-/* Formes abstraites douces en arrière-plan */
-.dashboard-v2 .v2-balance-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 50%);
-    border-radius: inherit;
-    pointer-events: none;
 }
 
 .dashboard-v2 .v2-balance-label {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     font-size: 16px;
     font-weight: 500;
     color: #10143B;
     margin-bottom: 10px;
-    position: relative;
-    z-index: 1;
 }
 .dashboard-v2 .v2-balance-label i {
-    display: none;
-}
-/* Œil pour afficher/masquer */
-.dashboard-v2 .v2-balance-label::after {
-    content: '\f06e';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 400;
-    color: #10143B;
     font-size: 18px;
     cursor: pointer;
 }
@@ -3535,87 +3492,56 @@ body {
     font-weight: 800;
     color: #10143B;
     line-height: 1.1;
-    letter-spacing: -1.5px;
+    letter-spacing: -1px;
     text-align: center;
-    position: relative;
-    z-index: 1;
+    margin-bottom: 25px;
 }
 .dashboard-v2 .v2-balance-amount .balance-dec,
 .dashboard-v2 .v2-balance-amount .balance-curr {
-    font-size: 30px;
-    font-weight: 700;
-    color: #10143B;
-}
-.dashboard-v2 .v2-balance-subtitle {
-    display: none;
-}
-
-/* --- IBAN DANS LA CARTE --- */
-.dashboard-v2 .v2-iban-row {
-    background: linear-gradient(135deg, #F3E9FF 0%, #E7D4FF 100%);
-    border-radius: 0 0 36px 36px;
-    border: 1px solid #DCC8FF;
-    border-top: 1px solid rgba(16, 20, 59, 0.1);
-    padding: 20px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 30px;
-    box-shadow: 0 10px 40px rgba(101, 0, 245, 0.08);
-}
-
-.dashboard-v2 .v2-iban-left {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-    flex: 1;
-}
-
-/* Icône Banque à gauche */
-.dashboard-v2 .v2-iban-left::before {
-    content: '\f19c';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    color: #10143B;
     font-size: 28px;
-    flex-shrink: 0;
+    font-weight: 700;
 }
 
-/* Conteneur textuel IBAN */
-.dashboard-v2 .v2-iban-left > div {
+/* IBAN à l'intérieur de la carte */
+.dashboard-v2 .v2-iban-integrated {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    padding: 15px;
+    width: 100%;
+    gap: 15px;
+}
+.dashboard-v2 .v2-iban-icon {
+    font-size: 32px;
+    color: #10143B;
+}
+.dashboard-v2 .v2-iban-info {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
-
 .dashboard-v2 .v2-iban-label {
     font-size: 13px;
     font-weight: 500;
     color: #10143B;
-    letter-spacing: 0.5px;
+    opacity: 0.8;
 }
-
 .dashboard-v2 .v2-iban-value {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     color: #10143B;
-    font-family: 'Inter', monospace;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     letter-spacing: 0.5px;
+    font-family: 'Inter', monospace;
 }
-
 .dashboard-v2 .v2-iban-copy {
     background: transparent;
     border: none;
     color: #6500F5;
     font-size: 22px;
-    padding: 8px;
     cursor: pointer;
+    padding: 5px;
 }
 
 /* --- BOUTONS D'ACTION --- */
@@ -3634,10 +3560,10 @@ body {
     align-items: center;
     background-color: transparent;
     border: none;
-    padding: 0;
+    gap: 10px;
+    flex: 1;
     cursor: pointer;
-    gap: 8px;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s;
 }
 .dashboard-v2 .v2-action-btn:active {
     transform: scale(0.95);
@@ -3653,7 +3579,6 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 24px;
-    flex-shrink: 0;
 }
 
 .dashboard-v2 .v2-action-title {
@@ -3661,28 +3586,15 @@ body {
     font-weight: 500;
     color: #10143B;
     text-align: center;
-    line-height: 1.2;
-}
-.dashboard-v2 .v2-action-sub,
-.dashboard-v2 .v2-action-arrow {
-    display: none;
-}
-.dashboard-v2 .v2-stats-grid {
-    display: none !important;
 }
 
-/* --- HISTORIQUE DES TRANSACTIONS --- */
-.dashboard-v2 .v2-history {
-    margin-bottom: 20px;
-}
-
+/* --- HISTORIQUE --- */
 .dashboard-v2 .v2-history-header {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 0 4px;
 }
 
 .dashboard-v2 .v2-history-title {
@@ -3695,78 +3607,86 @@ body {
 }
 .dashboard-v2 .v2-history-title i {
     color: #6500F5;
-    font-size: 20px;
-}
-/* "Voir tout" */
-.dashboard-v2 .v2-history-header::after {
-    content: 'Voir tout \f054';
-    font-family: 'Inter', 'Font Awesome 6 Free', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    color: #6500F5;
-    cursor: pointer;
-}
-.dashboard-v2 .v2-history-count {
-    display: none;
+    font-size: 22px;
 }
 
-/* Lignes de transactions */
+.dashboard-v2 .v2-history-see-all {
+    background: transparent;
+    border: none;
+    color: #6500F5;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- LIGNES DE TRANSACTIONS V2 --- */
 .dashboard-v2 .transaction-item {
-    background: transparent !important;
-    border-bottom: 1px solid #EDE8F6;
-    padding: 16px 0;
-    border-radius: 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #EDE8F6;
+    background: transparent !important;
+    cursor: pointer;
 }
 .dashboard-v2 .transaction-item:last-child {
     border-bottom: none;
 }
-.dashboard-v2 .history-date-separator {
-    display: none;
+
+.dashboard-v2 .transaction-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
-.dashboard-v2 .tx-icon {
-    background-color: #F4F0FC !important;
-    color: #6500F5 !important;
-    border-radius: 50% !important;
+
+/* Icônes rondes et violettes */
+.dashboard-v2 .tx-icon,
+.dashboard-v2 .tx-icon-bank {
     width: 52px !important;
     height: 52px !important;
-    font-size: 20px !important;
+    border-radius: 50% !important;
+    background-color: #F4F0FC !important;
+    color: #6500F5 !important;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 20px !important;
+    flex-shrink: 0;
 }
 .dashboard-v2 .tx-icon-bank {
     background-color: #FFFFFF !important;
     border: 1px solid #EDE8F6 !important;
-    border-radius: 50% !important;
-    width: 52px !important;
-    height: 52px !important;
-    box-shadow: 0 2px 8px rgba(16, 20, 59, 0.05) !important;
+    padding: 12px !important;
 }
-.dashboard-v2 .tx-details {
-    gap: 4px;
-}
+
 .dashboard-v2 .tx-details h4 {
-    color: #10143B !important;
     font-size: 16px;
     font-weight: 600;
+    color: #10143B;
+    margin: 0 0 4px 0;
 }
 .dashboard-v2 .tx-details p {
     display: none;
 }
 .dashboard-v2 .tx-details .tx-time {
-    color: #77749B !important;
     font-size: 13px;
-    font-weight: 500;
+    color: #77749B;
+    font-weight: 400;
 }
+
+.dashboard-v2 .tx-right {
+    text-align: right;
+}
+
 .dashboard-v2 .tx-amount {
     font-size: 17px;
     font-weight: 700;
 }
-.dashboard-v2 .tx-amount.green { color: #159B36 !important; }
-.dashboard-v2 .tx-amount.red { color: #10143B !important; }
+.dashboard-v2 .tx-amount.debit { color: #10143B !important; }
+.dashboard-v2 .tx-amount.credit { color: #159B36 !important; }
 .dashboard-v2 .tx-status {
     display: none;
 }
@@ -3774,47 +3694,33 @@ body {
 /* --- BARRE DE NAVIGATION V2 --- */
 #app-screen.v2-active .bottom-nav {
     background-color: #F4F0FC !important;
-    border-radius: 30px !important;
+    border-radius: 24px !important;
     border: none !important;
-    box-shadow: none !important;
-    padding: 10px 15px !important;
-    height: 80px !important;
-    bottom: 20px !important;
-}
-
-#app-screen.v2-active .nav-links {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    width: 100%;
+    box-shadow: 0 10px 30px rgba(101, 0, 245, 0.1) !important;
+    padding: 12px 15px !important;
+    height: 75px !important;
+    bottom: 15px !important;
 }
 
 #app-screen.v2-active .nav-links li {
     background-color: transparent !important;
-    color: #292858 !important;
-    border-radius: 14px !important;
-    padding: 8px 4px !important;
-    height: auto !important;
+    color: #77749B !important;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 6px !important;
+    gap: 4px !important;
     position: relative;
-    flex: 1;
 }
 
 #app-screen.v2-active .nav-links li i {
-    color: #292858 !important;
-    font-size: 22px !important;
-    filter: none !important;
+    color: #77749B !important;
+    font-size: 24px !important;
 }
 
 #app-screen.v2-active .nav-links li span {
-    font-family: 'Inter', sans-serif;
-    font-size: 11px !important;
-    font-weight: 600 !important;
-    color: #292858 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #77749B !important;
 }
 
 #app-screen.v2-active .nav-links li.active i,
@@ -3822,33 +3728,29 @@ body {
     color: #6500F5 !important;
 }
 
-/* Indicateur actif (soulignement violet) */
 #app-screen.v2-active .nav-links li.active::after {
     content: '';
     position: absolute;
     bottom: -8px;
     left: 50%;
     transform: translateX(-50%);
-    width: 24px;
+    width: 30px;
     height: 3px;
     background-color: #6500F5;
-    border-radius: 10px;
+    border-radius: 4px;
 }
 
-/* On cache le 4ème onglet (IBAN Personnel) pour avoir exactement 4 onglets comme sur l'image */
+/* Cache le 4ème onglet (IBAN) pour la V2 */
 #app-screen.v2-active .nav-links li:nth-child(4) {
     display: none !important;
 }
 
-.dashboard-v2 #banner-container {
-    margin-bottom: 20px;
-}
-
+/* Ajustements mobiles */
 @media (max-width: 480px) {
     .dashboard-v2 .v2-balance-amount { font-size: 44px; }
     .dashboard-v2 .v2-balance-amount .balance-dec,
     .dashboard-v2 .v2-balance-amount .balance-curr { font-size: 24px; }
     .dashboard-v2 .v2-action-icon { width: 56px; height: 56px; font-size: 20px; }
     .dashboard-v2 .v2-action-title { font-size: 13px; }
-    .dashboard-v2 .v2-iban-value { font-size: 12px; }
+    .dashboard-v2 .v2-iban-value { font-size: 13px; }
 }
