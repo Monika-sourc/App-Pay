@@ -311,93 +311,65 @@
 </template>
 
 <!-- 🆕 ============================================================ -->
-<!-- 🆕 PAGE D'ACCUEIL VERSION 2 — MINIMALISTE / BLANCHE             -->
+<!-- 🆕 PAGE D'ACCUEIL VERSION 2 — FIDÈLE À L'IMAGE                  -->
 <!-- 🆕 ============================================================ -->
 <template id="tpl-dashboard-v2">
     <div class="dashboard-body dashboard-v2">
 
-        <!-- En-tête épuré -->
-        <div class="v2-header">
-            <div class="v2-header-left">
-                <span class="v2-greeting" data-i18n="welcome">Bienvenue</span>
-                <h1 class="v2-name" id="welcome-name">--</h1>
-            </div>
-            <div class="v2-status-badge">
-                <span class="v2-status-dot"></span>
-                <span data-i18n="account_active">Compte actif</span>
-            </div>
-        </div>
-
         <div id="banner-container"></div>
 
-        <!-- Solde — texte sur fond blanc -->
+        <!-- En-tête épuré -->
+        <div class="v2-header">
+            <span class="v2-greeting" data-i18n="welcome">Bienvenue</span>
+            <h1 class="v2-name" id="welcome-name">--</h1>
+        </div>
+
+        <!-- Carte Solde + IBAN intégré -->
         <div class="v2-balance-section">
             <div class="v2-balance-label">
-                <i class="fa-solid fa-wallet"></i>
                 <span data-i18n="available_balance">Solde disponible</span>
+                <i class="fa-regular fa-eye"></i>
             </div>
             <div class="v2-balance-amount" id="balance-display">--</div>
-            <div class="v2-balance-subtitle" data-i18n="account_subtitle">Compte pour tous vos besoins</div>
+            
+            <div class="v2-iban-integrated">
+                <i class="fa-solid fa-building-columns v2-iban-icon"></i>
+                <div class="v2-iban-info">
+                    <div class="v2-iban-label">IBAN</div>
+                    <div class="v2-iban-value" id="dash-iban-display">--</div>
+                </div>
+                <button class="v2-iban-copy" onclick="copyIbanInfo('iban')" title="Copier l'IBAN">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
         </div>
 
-        <!-- Actions — sans carte ni fond -->
+        <!-- Actions (3 boutons) -->
         <div class="v2-actions-row">
             <button class="v2-action-btn" id="btn-go-transfer">
-                <div class="v2-action-icon"><i class="fa-solid fa-paper-plane"></i></div>
-                <div class="v2-action-content">
-                    <span class="v2-action-title" data-i18n="transfer_btn">Effectuer un virement</span>
-                    <span class="v2-action-sub">Envoi sécurisé</span>
-                </div>
-                <i class="fa-solid fa-chevron-right v2-action-arrow"></i>
+                <div class="v2-action-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                <span class="v2-action-title" data-i18n="transfer_btn">Virement</span>
             </button>
+            
             <button class="v2-action-btn" id="btn-go-card">
                 <div class="v2-action-icon"><i class="fa-regular fa-credit-card"></i></div>
-                <div class="v2-action-content">
-                    <span class="v2-action-title" data-i18n="virtual_card_btn">Carte virtuelle</span>
-                    <span class="v2-action-sub">Gérer ma carte</span>
-                </div>
-                <i class="fa-solid fa-chevron-right v2-action-arrow"></i>
+                <span class="v2-action-title" data-i18n="virtual_card_btn">Carte virtuelle</span>
+            </button>
+            
+            <button class="v2-action-btn" id="btn-go-more">
+                <div class="v2-action-icon"><i class="fa-solid fa-ellipsis"></i></div>
+                <span class="v2-action-title">Plus</span>
             </button>
         </div>
 
-        <!-- IBAN — texte sur fond blanc -->
-        <div class="v2-iban-row">
-            <div class="v2-iban-left">
-                <div class="v2-iban-label">IBAN</div>
-                <div class="v2-iban-value" id="dash-iban-display">--</div>
-            </div>
-            <button class="v2-iban-copy" onclick="copyIbanInfo('iban')" title="Copier l'IBAN">
-                <i class="fa-regular fa-copy"></i>
-            </button>
-        </div>
-
-        <!-- 3 mini-cartes grises -->
-        <div class="v2-stats-grid">
-            <div class="v2-stat-card">
-                <div class="v2-stat-icon"><i class="fa-solid fa-credit-card"></i></div>
-                <div class="v2-stat-value" id="stat-balance">--</div>
-                <div class="v2-stat-label" data-i18n="total_balance">Solde total</div>
-            </div>
-            <div class="v2-stat-card">
-                <div class="v2-stat-icon"><i class="fa-solid fa-list-check"></i></div>
-                <div class="v2-stat-value" id="stat-transactions">0</div>
-                <div class="v2-stat-label" data-i18n="transactions_label">Transactions</div>
-            </div>
-            <div class="v2-stat-card">
-                <div class="v2-stat-icon"><i class="fa-solid fa-coins"></i></div>
-                <div class="v2-stat-value" id="stat-currency">--</div>
-                <div class="v2-stat-label" data-i18n="currency_label">Devise</div>
-            </div>
-        </div>
-
-        <!-- Historique — épuré, sans carte -->
+        <!-- Historique des transactions -->
         <div class="v2-history">
             <div class="v2-history-header">
                 <div class="v2-history-title">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <i class="fa-regular fa-clock"></i>
                     <span data-i18n="transactions_history">Historique des transactions</span>
                 </div>
-                <span class="v2-history-count" id="history-count">0</span>
+                <button class="v2-history-see-all">Voir tout <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i></button>
             </div>
             <div class="v2-history-list" id="tx-list"></div>
         </div>
