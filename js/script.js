@@ -867,9 +867,11 @@ function renderDashboard() {
             let amountColor = isDebit ? '#e02424' : '#00a04a';
             let statusColor = isDebit ? '#c0392b' : '#00a04a';
             let bgColor = isDebit ? 'rgba(224, 36, 36, 0.06)' : 'rgba(0, 200, 83, 0.06)';
+            
             if (isPending) { txLabel = t('transfer_pending'); statusLabel = t('pending_status'); amountColor = '#d97706'; statusColor = '#d97706'; bgColor = 'rgba(245, 158, 11, 0.06)'; }
             else if (isCancelled) { txLabel = t('transfer_cancelled'); statusLabel = t('cancelled_status'); amountColor = '#3b82f6'; statusColor = '#3b82f6'; bgColor = 'rgba(59, 130, 246, 0.06)'; }
             else if (isFailed) { txLabel = t('transfer_failed'); statusLabel = t('failed_status'); amountColor = '#e02424'; statusColor = '#e02424'; bgColor = 'rgba(239, 68, 68, 0.06)'; }
+            
             const displaySubtitle = tx.bankName || tx.title || '';
             const item = document.createElement('div');
             item.className = 'transaction-item';
@@ -880,18 +882,24 @@ function renderDashboard() {
                 if (tx.title && tx.title.toLowerCase().includes('carte')) {
                     iconHtml = `<div class="tx-icon"><i class="fa-solid fa-credit-card"></i></div>`;
                 }
+                
+                // On applique le fond V1
+                item.style.background = `linear-gradient(90deg, ${bgColor} 0%, transparent 100%)`;
+                
                 item.innerHTML = `
                     <div class="transaction-left">
                         ${iconHtml}
                         <div class="tx-details">
-                            <h4>${tx.title || txLabel}</h4>
-                            <span class="tx-time">${getDateGroupLabel(datePart, appState.lang)}, ${timePart}</span>
+                            <h4>${txLabel}</h4>
+                            <p>${displaySubtitle}</p>
+                            <span class="tx-time">${timePart}</span>
                         </div>
                     </div>
                     <div class="tx-right">
-                        <div class="tx-amount ${isDebit ? 'debit' : 'credit'}">
+                        <div class="tx-amount" style="color: ${amountColor};">
                             ${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount), tx.currency)}
                         </div>
+                        <div class="tx-status" style="color: ${statusColor};">${statusLabel}</div>
                     </div>
                 `;
             } 
