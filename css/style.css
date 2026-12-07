@@ -3459,7 +3459,7 @@ body {
     background: transparent;
     padding: 0;
     margin-top: 10px; 
-    margin-bottom: 50px; /* 🆕 Augmenté pour plus d'espace avec l'IBAN */
+    margin-bottom: 50px; 
     box-shadow: none;
     position: relative;
     display: flex;
@@ -3467,10 +3467,9 @@ body {
     align-items: center;
 }
 
-/* 🆕 NOUVEAU TEXTE "COMPTE PERSONNEL • DEVISE" EN GRAS */
 .dashboard-v2 .v2-account-type-label {
     font-size: 18px;
-    font-weight: 700; /* 🆕 Passé en gras */
+    font-weight: 700; 
     color: #000000;
     margin-bottom: 10px;
     text-align: center;
@@ -3479,7 +3478,7 @@ body {
 
 .dashboard-v2 .v2-balance-amount {
     font-size: 58px; 
-    font-weight: 700; /* 🆕 Épaisseur augmentée de 600 à 700 */
+    font-weight: 700; 
     color: #000000; 
     line-height: 1.1;
     letter-spacing: -1px;
@@ -3489,11 +3488,10 @@ body {
 .dashboard-v2 .v2-balance-amount .balance-dec,
 .dashboard-v2 .v2-balance-amount .balance-curr {
     font-size: 32px; 
-    font-weight: 600; /* 🆕 Épaisseur augmentée de 500 à 600 */
+    font-weight: 600; 
     color: #000000;
 }
 
-/* 🆕 "SOLDE DISPONIBLE" DÉPLACÉ EN BAS */
 .dashboard-v2 .v2-balance-label {
     display: flex;
     align-items: center;
@@ -3806,3 +3804,36 @@ body {
     #app-screen.v2-active .nav-links li span { font-size: 13px !important; }
     #app-screen.v2-active .nav-links li i { font-size: 24px !important; }
 }
+
+/* ============================================================
+   🆕 AUGMENTATION DE LA TAILLE DES TEXTES (V2 + TRANSFERT)
+   ============================================================ */
+
+/* PAGE D'ACCUEIL (V2) */
+.dashboard-v2 .v2-account-type-label { font-size: 20px; white-space: nowrap; }
+.dashboard-v2 .v2-balance-amount { font-size: 60px; white-space: nowrap; }
+.dashboard-v2 .v2-balance-amount .balance-dec, 
+.dashboard-v2 .v2-balance-amount .balance-curr { font-size: 34px; }
+.dashboard-v2 .v2-balance-label { font-size: 22px; white-space: nowrap; }
+.dashboard-v2 .v2-iban-label { font-size: 18px; white-space: nowrap; }
+.dashboard-v2 .v2-iban-value { font-size: 18px; white-space: nowrap; }
+.dashboard-v2 .v2-action-title { font-size: 16px; white-space: nowrap; }
+.dashboard-v2 .v2-history-title { font-size: 24px; white-space: nowrap; }
+.dashboard-v2 .v2-history-see-all { font-size: 18px; white-space: nowrap; }
+.dashboard-v2 .tx-details h4 { font-size: 20px; white-space: nowrap; }
+.dashboard-v2 .tx-details p { font-size: 16px; white-space: nowrap; }
+.dashboard-v2 .tx-details .tx-time { font-size: 15px; white-space: nowrap; }
+.dashboard-v2 .tx-amount { font-size: 21px; white-space: nowrap; }
+.dashboard-v2 .tx-status { font-size: 16px; white-space: nowrap; }
+#app-screen.v2-active .nav-links li span { font-size: 16px !important; white-space: nowrap; }
+
+/* PAGE DE TRANSFERT */
+.transfer-card .welcome-title { font-size: 20px; white-space: nowrap; }
+.transfer-info-top { font-size: 17px; white-space: nowrap; }
+.international-link { font-size: 16px; white-space: nowrap; }
+#transfer-form .form-group label { font-size: 16px; white-space: nowrap; }
+#transfer-form .input-with-addon input, 
+#transfer-form .standard-input { font-size: 18px; }
+#transfer-form .input-addon { font-size: 18px; }
+#transfer-form .transfer-warning { font-size: 16px; white-space: nowrap; }
+#transfer-form .btn-continue { font-size: 19px; white-space: nowrap; }
