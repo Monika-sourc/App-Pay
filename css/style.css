@@ -275,10 +275,10 @@ body {
     max-width: 80%;
 }
 
-/* Champs de saisie (Plus larges) */
+/* 🆕 Champs de saisie (Plus larges, bordure noire et ombre) */
 .login-form {
     width: 100%;
-    max-width: 420px; /* Augmenté pour que les champs soient plus longs */
+    max-width: 420px; 
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -286,22 +286,23 @@ body {
 }
 
 .login-input-group {
-    background-color: #f4f7ff !important;
-    border: 2px solid transparent !important;
+    background-color: #ffffff !important; 
+    border: 2px solid #000000 !important; /* Bordure noire */
     border-radius: 50px !important;
     padding: 0 25px !important;
     height: 65px !important;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important; /* Ombre plus visible */
     margin-bottom: 0 !important;
     display: flex;
     align-items: center;
     transition: all 0.2s;
 }
+
 .login-input-group:focus-within {
-    border-color: #9b51e0 !important;
-    background-color: #ffffff !important;
-    box-shadow: 0 10px 25px rgba(101, 0, 245, 0.15) !important;
+    border-color: #000000 !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important; /* Ombre accentuée au clic */
 }
+
 .login-input-icon {
     color: #001a66 !important;
     font-size: 22px !important;
