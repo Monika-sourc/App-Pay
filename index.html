@@ -34,15 +34,13 @@
         </div>
     </div>
 
-    <!-- ÉCRAN 1 : CONNEXION -->
+    <!-- ÉCRAN 1 : CONNEXION (NOUVEAU DESIGN) -->
     <div class="screen" id="login-screen">
         <div class="login-bg-decoration top-left"></div>
-        <div class="login-bg-decoration top-right"></div>
-        <div class="login-bg-decoration bottom-left"></div>
         <div class="login-bg-decoration bottom-right"></div>
 
         <div class="login-card">
-            <!-- LOGO EXACT -->
+            <!-- LOGO -->
             <div class="login-logo-box">
                 <svg class="login-logo-svg" viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
                     <defs>
@@ -52,15 +50,11 @@
                         </linearGradient>
                     </defs>
                     <path d="M 15 80 C 60 105, 140 100, 175 20" stroke="url(#swooshGrad)" stroke-width="14" fill="none" stroke-linecap="round"/>
-                    <path d="M 20 85 L 50 10 L 68 10 L 88 85 L 68 85 L 54 45 L 40 85 Z" fill="#00246B"/>
-                    <path d="M 70 85 L 80 10 L 125 10 C 160 10 160 60 125 60 L 100 60 L 95 85 Z M 100 28 L 97 42 L 125 42 C 140 42 140 28 125 28 Z" fill="#2D6BCC"/>
-                    <path d="M 195 15 L 195 85" stroke="#1F2D54" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M 20 85 L 50 10 L 68 10 L 88 85 L 68 85 L 54 45 L 40 85 Z" fill="#001a66"/>
+                    <path d="M 70 85 L 80 10 L 125 10 C 160 10 160 60 125 60 L 100 60 L 95 85 Z M 100 28 L 97 42 L 125 42 C 140 42 140 28 125 28 Z" fill="#001a66"/>
+                    <path d="M 180 15 L 180 85" stroke="#001a66" stroke-width="4" stroke-linecap="round"/>
                 </svg>
-            </div>
-            
-            <div class="login-app-title-container">
-                <div class="login-app-title" translate="no">Younited</div>
-                <div class="login-title-line"></div>
+                <span class="login-logo-text" translate="no">Younited</span>
             </div>
 
             <div class="login-avatar-container">
@@ -73,6 +67,13 @@
             </div>
             
             <div class="login-user-name" id="badge-text">Chargement...</div>
+            
+            <!-- Cadenas + Subtitle -->
+            <div class="login-lock-divider">
+                <div class="line"></div>
+                <i class="fa-solid fa-lock"></i>
+                <div class="line"></div>
+            </div>
             <div class="login-subtitle" data-i18n="login_subtitle">Utilisez vos identifiants enregistrés pour vous connecter</div>
 
             <form class="login-form" id="login-form">
@@ -103,10 +104,11 @@
                 </button>
             </form>
 
-            <div class="login-footer">
-                <div class="login-footer-line"></div>
-                <div class="login-footer-shield"><i class="fa-solid fa-check"></i></div>
-                <div class="login-footer-line"></div>
+            <!-- Footer -->
+            <div class="login-lock-divider footer-lock" style="margin-top: 20px; margin-bottom: 10px;">
+                <div class="line"></div>
+                <i class="fa-solid fa-shield-halved"></i>
+                <div class="line"></div>
             </div>
             <div class="login-footer-text" data-i18n="secure_access">Accès sécurisé et fiable</div>
         </div>
