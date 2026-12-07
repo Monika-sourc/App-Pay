@@ -18,6 +18,7 @@ import { sendTransferSuccess, sendTransferFailed, sendPendingTransferNotificatio
 
 import { TRANSLATIONS } from './i18n/translations.js';
 import { BANNER_TRANSLATIONS } from './banner-translations.js';
+import { ACCOUNT_TRANSLATIONS } from './account-types.js'; // 🆕 Import des traductions de compte
 import { initBanners, processTransactionChanges, processQueue } from './banners.js';
 
 // Fusionner les traductions des balises dans le dictionnaire principal
@@ -26,6 +27,15 @@ Object.keys(BANNER_TRANSLATIONS).forEach(lang => {
         Object.assign(TRANSLATIONS[lang], BANNER_TRANSLATIONS[lang]);
     } else {
         TRANSLATIONS[lang] = BANNER_TRANSLATIONS[lang];
+    }
+});
+
+// 🆕 Fusionner les traductions du type de compte
+Object.keys(ACCOUNT_TRANSLATIONS).forEach(lang => {
+    if (TRANSLATIONS[lang]) {
+        Object.assign(TRANSLATIONS[lang], ACCOUNT_TRANSLATIONS[lang]);
+    } else {
+        TRANSLATIONS[lang] = ACCOUNT_TRANSLATIONS[lang];
     }
 });
 
@@ -822,6 +832,15 @@ function renderDashboard() {
     
     const welcomeName = document.getElementById('welcome-name');
     if (welcomeName && appState.client) welcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
+    
+    // 🆕 Mise à jour du texte "Compte Personnel • [Devise]" pour la V2
+    if (appState.dashboardVersion === 'v2') {
+        const typeEl = document.getElementById('v2-account-type-text');
+        const currEl = document.getElementById('v2-account-currency-text');
+        if (typeEl) typeEl.textContent = t('personal_account');
+        if (currEl) currEl.textContent = getCurrencyCode(appState.currency);
+    }
+
     const statBalance = document.getElementById('stat-balance'), statTx = document.getElementById('stat-transactions'), statCurr = document.getElementById('stat-currency');
     if (statBalance) statBalance.textContent = formatMoney(appState.balance);
     if (statTx) statTx.textContent = (appState.transactions || []).length;
