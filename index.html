@@ -311,7 +311,7 @@
 </template>
 
 <!-- 🆕 ============================================================ -->
-<!-- 🆕 PAGE D'ACCUEIL VERSION 2 — FIDÈLE À L'IMAGE                  -->
+<!-- 🆕 PAGE D'ACCUEIL VERSION 2 — SANS GRANDE CARTE                 -->
 <!-- 🆕 ============================================================ -->
 <template id="tpl-dashboard-v2">
     <div class="dashboard-body dashboard-v2">
@@ -324,24 +324,25 @@
             <h1 class="v2-name" id="welcome-name">--</h1>
         </div>
 
-        <!-- Carte Solde + IBAN intégré -->
+        <!-- Solde (sans grande carte) -->
         <div class="v2-balance-section">
             <div class="v2-balance-label">
                 <span data-i18n="available_balance">Solde disponible</span>
                 <i class="fa-regular fa-eye"></i>
             </div>
             <div class="v2-balance-amount" id="balance-display">--</div>
-            
-            <div class="v2-iban-integrated">
-                <i class="fa-solid fa-building-columns v2-iban-icon"></i>
-                <div class="v2-iban-info">
-                    <div class="v2-iban-label">IBAN</div>
-                    <div class="v2-iban-value" id="dash-iban-display">--</div>
-                </div>
-                <button class="v2-iban-copy" onclick="copyIbanInfo('iban')" title="Copier l'IBAN">
-                    <i class="fa-regular fa-copy"></i>
-                </button>
+        </div>
+
+        <!-- IBAN indépendant -->
+        <div class="v2-iban-integrated">
+            <i class="fa-solid fa-building-columns v2-iban-icon"></i>
+            <div class="v2-iban-info">
+                <div class="v2-iban-label">IBAN</div>
+                <div class="v2-iban-value" id="dash-iban-display">--</div>
             </div>
+            <button class="v2-iban-copy" onclick="copyIbanInfo('iban')" title="Copier l'IBAN">
+                <i class="fa-regular fa-copy"></i>
+            </button>
         </div>
 
         <!-- Actions (3 boutons) -->
