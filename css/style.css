@@ -3380,7 +3380,7 @@ body {
 #app-screen.v2-active .header-logo span {
     font-size: 22px !important;
     font-weight: 700 !important;
-    color: #10143B !important;
+    color: #000000 !important; /* Texte noir */
     font-style: normal !important;
     letter-spacing: -0.5px;
 }
@@ -3423,7 +3423,7 @@ body {
     padding: 0;
 }
 #app-screen.v2-active .search-icon {
-    color: #10143B !important;
+    color: #000000 !important;
     font-size: 20px !important;
     margin: 0 !important;
 }
@@ -3437,7 +3437,7 @@ body {
     width: 48px !important;
     height: 48px !important;
     background-color: #F4F0FC !important;
-    color: #10143B !important;
+    color: #000000 !important;
     border: none !important;
     box-shadow: none !important;
     border-radius: 50%;
@@ -3449,7 +3449,7 @@ body {
     right: 12px;
 }
 
-/* --- TEXTES AGRANDIS --- */
+/* --- TEXTES AGRANDIS ET NOIRS --- */
 .dashboard-v2 .v2-header {
     display: flex;
     align-items: center;
@@ -3459,26 +3459,24 @@ body {
     padding: 0 4px;
 }
 .dashboard-v2 .v2-greeting {
-    font-size: 18px; /* Augmenté de 16 à 18 */
-    color: #10143B;
+    font-size: 18px; 
+    color: #000000; /* Noir */
     font-weight: 400;
 }
 .dashboard-v2 .v2-name {
-    font-size: 18px; /* Augmenté de 16 à 18 */
+    font-size: 18px; 
     font-weight: 600;
-    color: #10143B;
+    color: #000000; /* Noir */
     margin: 0;
 }
 
-/* --- CARTE SOLDE (Couleur plus vive et plus rectangulaire) --- */
+/* --- SOLDE SANS GRANDE CARTE --- */
 .dashboard-v2 .v2-balance-section {
-    /* Couleur violette plus soutenue */
-    background: linear-gradient(135deg, #E8D5FF 0%, #B88AFF 40%, #7B1FA2 100%);
-    border-radius: 12px; /* Bords moins arrondis (plus rectangulaire) */
-    padding: 35px 20px 20px 20px;
-    box-shadow: 0 10px 30px rgba(101, 0, 245, 0.15); /* Ombre légèrement plus prononcée */
+    background: transparent;
+    padding: 0;
+    margin-bottom: 20px;
+    box-shadow: none;
     position: relative;
-    margin-bottom: 25px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3489,81 +3487,90 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    font-size: 18px; /* Augmenté de 16 à 18 */
-    font-weight: 500;
-    color: #10143B;
+    font-size: 18px; 
+    font-weight: 600;
+    color: #000000; /* Noir */
     margin-bottom: 10px;
 }
 .dashboard-v2 .v2-balance-label i {
-    font-size: 20px; /* Augmenté */
+    font-size: 20px; 
     cursor: pointer;
+    color: #000000; /* Noir */
 }
 
 .dashboard-v2 .v2-balance-amount {
-    font-size: 56px; /* Augmenté de 52 à 56 */
+    font-size: 56px; 
     font-weight: 800;
-    color: #10143B;
+    color: #000000; /* Noir */
     line-height: 1.1;
     letter-spacing: -1px;
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 10px;
 }
 .dashboard-v2 .v2-balance-amount .balance-dec,
 .dashboard-v2 .v2-balance-amount .balance-curr {
-    font-size: 32px; /* Augmenté de 28 à 32 */
+    font-size: 32px; 
     font-weight: 700;
+    color: #000000; /* Noir */
 }
 
-/* IBAN dans la carte */
+/* --- IBAN INDÉPENDANT --- */
 .dashboard-v2 .v2-iban-integrated {
     display: flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.5); /* Fond légèrement plus opaque pour lisibilité */
-    border-radius: 8px; /* Plus rectangulaire ici aussi */
-    padding: 15px;
+    background: #F8F9FA; /* Fond très clair pour la carte IBAN */
+    border: 1px solid #E8EAEE;
+    border-radius: 16px; 
+    padding: 16px;
     width: 100%;
     gap: 15px;
+    margin-bottom: 25px;
 }
 .dashboard-v2 .v2-iban-icon {
-    font-size: 34px; /* Augmenté */
-    color: #10143B;
+    font-size: 34px; 
+    color: #6500F5;
+    flex-shrink: 0;
 }
 .dashboard-v2 .v2-iban-info {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0; 
 }
 .dashboard-v2 .v2-iban-label {
-    font-size: 15px; /* Augmenté de 13 à 15 */
-    font-weight: 500;
-    color: #10143B;
-    opacity: 0.9;
+    font-size: 15px; 
+    font-weight: 600;
+    color: #000000; /* Noir */
 }
 .dashboard-v2 .v2-iban-value {
-    font-size: 17px; /* Augmenté de 15 à 17 */
+    font-size: 17px; 
     font-weight: 600;
-    color: #10143B;
+    color: #000000; /* Noir */
     letter-spacing: 0.5px;
     font-family: 'Inter', monospace;
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
 }
 .dashboard-v2 .v2-iban-copy {
     background: transparent;
     border: none;
     color: #6500F5;
-    font-size: 24px; /* Augmenté */
+    font-size: 24px; 
     cursor: pointer;
     padding: 5px;
+    flex-shrink: 0;
 }
 
 /* --- BOUTONS D'ACTION --- */
 .dashboard-v2 .v2-actions-row {
     display: flex;
-    justify-content: space-around;
-    align-items: center;
-    gap: 15px;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
     margin-bottom: 35px;
-    padding: 0 10px;
+    padding: 0 5px;
 }
 
 .dashboard-v2 .v2-action-btn {
@@ -3576,6 +3583,7 @@ body {
     flex: 1;
     cursor: pointer;
     transition: transform 0.2s;
+    min-width: 0; 
 }
 .dashboard-v2 .v2-action-btn:active {
     transform: scale(0.95);
@@ -3590,14 +3598,19 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px; /* Augmenté */
+    font-size: 26px; 
+    flex-shrink: 0;
 }
 
 .dashboard-v2 .v2-action-title {
-    font-size: 16px; /* Augmenté de 14 à 16 */
-    font-weight: 500;
-    color: #10143B;
+    font-size: 14px; 
+    font-weight: 600;
+    color: #000000; /* Noir */
     text-align: center;
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    width: 100%;
 }
 
 /* --- HISTORIQUE --- */
@@ -3613,21 +3626,21 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 20px; /* Augmenté de 18 à 20 */
+    font-size: 20px; 
     font-weight: 700;
-    color: #10143B;
+    color: #000000; /* Noir */
 }
 .dashboard-v2 .v2-history-title i {
     color: #6500F5;
-    font-size: 24px; /* Augmenté */
+    font-size: 24px; 
 }
 
 .dashboard-v2 .v2-history-see-all {
     background: transparent;
     border: none;
-    color: #6500F5;
-    font-size: 16px; /* Augmenté de 14 à 16 */
-    font-weight: 600;
+    color: #000000; /* Noir */
+    font-size: 16px; 
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -3664,7 +3677,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px !important; /* Augmenté */
+    font-size: 22px !important; 
     flex-shrink: 0;
 }
 .dashboard-v2 .tx-icon-bank {
@@ -3674,18 +3687,18 @@ body {
 }
 
 .dashboard-v2 .tx-details h4 {
-    font-size: 18px; /* Augmenté de 16 à 18 */
+    font-size: 18px; 
     font-weight: 600;
-    color: #10143B;
+    color: #000000; /* Noir */
     margin: 0 0 4px 0;
 }
 .dashboard-v2 .tx-details p {
     display: none;
 }
 .dashboard-v2 .tx-details .tx-time {
-    font-size: 15px; /* Augmenté de 13 à 15 */
-    color: #77749B;
-    font-weight: 400;
+    font-size: 15px; 
+    color: #000000; /* Noir */
+    font-weight: 500;
 }
 
 .dashboard-v2 .tx-right {
@@ -3693,62 +3706,61 @@ body {
 }
 
 .dashboard-v2 .tx-amount {
-    font-size: 19px; /* Augmenté de 17 à 19 */
+    font-size: 19px; 
     font-weight: 700;
 }
-.dashboard-v2 .tx-amount.debit { color: #10143B !important; }
-.dashboard-v2 .tx-amount.credit { color: #159B36 !important; }
+.dashboard-v2 .tx-amount.debit { color: #000000 !important; } /* Débit en noir */
+.dashboard-v2 .tx-amount.credit { color: #159B36 !important; } /* Crédit en vert */
 .dashboard-v2 .tx-status {
     display: none;
 }
 
 /* --- BARRE DE NAVIGATION V2 (Couleurs plus foncées) --- */
 #app-screen.v2-active .bottom-nav {
-    background-color: #F4F0FC !important;
+    background-color: #E8D5FF !important; /* Couleur de fond plus soutenue */
     border-radius: 24px !important;
     border: none !important;
     box-shadow: 0 10px 30px rgba(101, 0, 245, 0.15) !important;
     padding: 12px 15px !important;
-    height: 80px !important; /* Un peu plus haute pour les textes plus grands */
+    height: 80px !important; 
     bottom: 15px !important;
 }
 
 #app-screen.v2-active .nav-links li {
     background-color: transparent !important;
-    color: #4B367C !important; /* Couleur violet foncé plus visible */
+    color: #000000 !important; /* Texte noir */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px !important;
     position: relative;
+    border-radius: 16px;
+    padding: 8px 0 !important;
 }
 
 #app-screen.v2-active .nav-links li i {
-    color: #4B367C !important; /* Couleur violet foncé plus visible */
-    font-size: 26px !important; /* Icônes plus grandes */
+    color: #000000 !important; /* Icônes noires */
+    font-size: 26px !important; 
 }
 
 #app-screen.v2-active .nav-links li span {
-    font-size: 14px !important; /* Texte plus grand */
-    font-weight: 600 !important;
-    color: #4B367C !important;
+    font-size: 14px !important; 
+    font-weight: 700 !important;
+    color: #000000 !important; /* Texte noir */
 }
 
+/* État Actif (Fond blanc et texte violet) */
+#app-screen.v2-active .nav-links li.active {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
 #app-screen.v2-active .nav-links li.active i,
 #app-screen.v2-active .nav-links li.active span {
-    color: #6500F5 !important; /* Violet vif pour l'actif */
+    color: #6500F5 !important; 
 }
 
 #app-screen.v2-active .nav-links li.active::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 30px;
-    height: 4px; /* Indicateur plus épais */
-    background-color: #6500F5;
-    border-radius: 4px;
+    display: none; /* Supprime l'ancien trait de soulignement */
 }
 
 /* Cache le 4ème onglet (IBAN) pour la V2 */
@@ -3762,7 +3774,7 @@ body {
     .dashboard-v2 .v2-balance-amount .balance-dec,
     .dashboard-v2 .v2-balance-amount .balance-curr { font-size: 26px; }
     .dashboard-v2 .v2-action-icon { width: 58px; height: 58px; font-size: 22px; }
-    .dashboard-v2 .v2-action-title { font-size: 15px; }
+    .dashboard-v2 .v2-action-title { font-size: 13px; }
     .dashboard-v2 .v2-iban-value { font-size: 15px; }
     #app-screen.v2-active .nav-links li span { font-size: 12px !important; }
     #app-screen.v2-active .nav-links li i { font-size: 24px !important; }
