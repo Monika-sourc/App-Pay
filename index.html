@@ -359,9 +359,10 @@
                 <span class="v2-action-title" data-i18n="virtual_card_btn">Carte virtuelle</span>
             </button>
             
+            <!-- 🆕 Ajout de data-i18n="more" -->
             <button class="v2-action-btn" id="btn-go-more">
                 <div class="v2-action-icon"><i class="fa-solid fa-ellipsis"></i></div>
-                <span class="v2-action-title">Plus</span>
+                <span class="v2-action-title" data-i18n="more">Plus</span>
             </button>
         </div>
 
@@ -372,7 +373,8 @@
                     <i class="fa-regular fa-clock"></i>
                     <span data-i18n="transactions_history">Historique des transactions</span>
                 </div>
-                <button class="v2-history-see-all">Voir tout <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i></button>
+                <!-- 🆕 Ajout du span data-i18n="see_all" pour ne pas effacer l'icône -->
+                <button class="v2-history-see-all"><span data-i18n="see_all">Voir tout</span> <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i></button>
             </div>
             <div class="v2-history-list" id="tx-list"></div>
         </div>
