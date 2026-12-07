@@ -1,0 +1,47 @@
+// ============================================================
+// YOUNITED - Traductions pour "Compte Personnel"
+// Ce fichier gère la traduction du type de compte pour la V2
+// ============================================================
+
+export const ACCOUNT_TRANSLATIONS = {
+    fr: { personal_account: 'Compte Personnel' },
+    en: { personal_account: 'Personal Account' },
+    es: { personal_account: 'Cuenta Personal' },
+    de: { personal_account: 'Privatkonto' },
+    it: { personal_account: 'Conto Personale' },
+    pt: { personal_account: 'Conta Pessoal' },
+    pl: { personal_account: 'Konto Osobiste' },
+    nl: { personal_account: 'Persoonlijke Rekening' },
+    ru: { personal_account: 'Личный счет' },
+    ar: { personal_account: 'حساب شخصي' },
+    zh: { personal_account: '个人账户' },
+    ja: { personal_account: '個人アカウント' },
+    tr: { personal_account: 'Kişisel Hesap' },
+    ko: { personal_account: '개인 계좌' },
+    vi: { personal_account: 'Tài khoản cá nhân' },
+    hi: { personal_account: 'व्यक्तिगत खाता' },
+    bn: { personal_account: 'ব্যক্তিগত অ্যাকাউন্ট' },
+    ur: { personal_account: 'ذاتی اکاؤنٹ' },
+    fa: { personal_account: 'حساب شخصی' },
+    id: { personal_account: 'Akun Pribadi' },
+    th: { personal_account: 'บัญชีส่วนตัว' },
+    ms: { personal_account: 'Akaun Peribadi' },
+    sw: { personal_account: 'Akaunti ya Kibinafsi' },
+    el: { personal_account: 'Προσωπικός Λογαριασμός' },
+    he: { personal_account: 'חשבון אישי' },
+    uk: { personal_account: 'Особистий рахунок' },
+    ro: { personal_account: 'Cont Personal' },
+    hu: { personal_account: 'Személyes fiók' },
+    sv: { personal_account: 'Personligt konto' },
+    no: { personal_account: 'Personlig konto' },
+    da: { personal_account: 'Personlig konto' },
+    fi: { personal_account: 'Henkilökohtainen tili' },
+    cs: { personal_account: 'Osobní účet' },
+    sk: { personal_account: 'Osobný účet' },
+    hr: { personal_account: 'Osobni račun' },
+    bg: { personal_account: 'Лична сметка' },
+    sr: { personal_account: 'Лични рачун' },
+    af: { personal_account: 'Persoonlike rekening' },
+    am: { personal_account: 'የግል ሂሳብ' },
+    ha: { personal_account: 'Asusun Kai' }
+};
