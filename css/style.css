@@ -1641,7 +1641,7 @@ body {
     border-radius: 6px;
     font-size: 14px;
     display: flex;
-    align-items: center;
+    align-items: center; /* Aligné au centre par défaut, mais ajusté plus bas pour V2 */
     gap: 10px;
     margin-bottom: 20px;
     margin-top: 25px;
@@ -3791,5 +3791,16 @@ body {
 #transfer-form .input-with-addon input, 
 #transfer-form .standard-input { font-size: 18px; }
 #transfer-form .input-addon { font-size: 18px; }
-#transfer-form .transfer-warning { font-size: 16px; white-space: nowrap; }
+
+/* 🆕 CORRECTION DU TEXTE D'AVERTISSEMENT (Autorisé à passer sur plusieurs lignes) */
+#transfer-form .transfer-warning { 
+    font-size: 16px; 
+    white-space: normal; /* Autorise le retour à la ligne */
+    line-height: 1.5;
+    align-items: flex-start; /* Aligne l'icône en haut si le texte prend plusieurs lignes */
+}
+#transfer-form .transfer-warning i {
+    margin-top: 3px; /* Ajuste l'icône pour qu'elle soit alignée avec la 1ère ligne */
+}
+
 #transfer-form .btn-continue { font-size: 19px; white-space: nowrap; }
