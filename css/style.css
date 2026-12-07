@@ -3451,30 +3451,15 @@ body {
 
 /* --- TEXTES AGRANDIS ET NOIRS --- */
 .dashboard-v2 .v2-header {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 6px;
-    margin-bottom: 20px;
-    padding: 0 4px;
-}
-.dashboard-v2 .v2-greeting {
-    font-size: 20px; 
-    color: #000000; 
-    font-weight: 400;
-}
-.dashboard-v2 .v2-name {
-    font-size: 20px; 
-    font-weight: 600;
-    color: #000000; 
-    margin: 0;
+    display: none; /* 🆕 SUPPRIMÉ (Bienvenue Nom) */
 }
 
 /* --- SOLDE SANS GRANDE CARTE --- */
 .dashboard-v2 .v2-balance-section {
     background: transparent;
     padding: 0;
-    margin-bottom: 32px; 
+    margin-top: 10px; /* 🆕 Ajusté pour remonter le solde */
+    margin-bottom: 45px; /* 🆕 Augmenté pour espacer avec l'IBAN */
     box-shadow: none;
     position: relative;
     display: flex;
@@ -3544,14 +3529,13 @@ body {
     color: #000000;
 }
 .dashboard-v2 .v2-iban-value {
-    font-size: 18px; 
+    font-size: 16px; /* 🆕 Ajusté */
     font-weight: 600;
     color: #000000;
     letter-spacing: 0.5px;
-    font-family: 'Inter', monospace;
+    font-family: 'Titillium Web', sans-serif; /* 🆕 Changé pour la police de l'app */
     white-space: nowrap; 
-    overflow: hidden; 
-    text-overflow: ellipsis; 
+    /* 🆕 Supprimé overflow: hidden et text-overflow: ellipsis pour afficher tout */
 }
 .dashboard-v2 .v2-iban-copy {
     background: transparent;
@@ -3647,7 +3631,7 @@ body {
     gap: 6px;
 }
 
-/* --- LIGNES DE TRANSACTIONS V2 (ALIGNÉ SUR V1) --- */
+/* --- LIGNES DE TRANSACTIONS V2 --- */
 .dashboard-v2 .transaction-item {
     display: flex;
     justify-content: space-between;
@@ -3813,7 +3797,7 @@ body {
     .dashboard-v2 .v2-balance-amount .balance-curr { font-size: 26px; }
     .dashboard-v2 .v2-action-icon { width: 58px; height: 58px; font-size: 22px; }
     .dashboard-v2 .v2-action-title { font-size: 14px; }
-    .dashboard-v2 .v2-iban-value { font-size: 16px; }
+    .dashboard-v2 .v2-iban-value { font-size: 14px; } /* Ajusté pour mobile */
     #app-screen.v2-active .nav-links li span { font-size: 13px !important; }
     #app-screen.v2-active .nav-links li i { font-size: 24px !important; }
 }
