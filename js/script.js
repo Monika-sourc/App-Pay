@@ -916,7 +916,7 @@ function renderDashboard() {
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount" style="color: ${amountColor};">
-                            ${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount), tx.currency)}
+                            ${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount))}
                         </div>
                         <div class="tx-status" style="color: ${statusColor};">${statusLabel}</div>
                     </div>
@@ -930,7 +930,7 @@ function renderDashboard() {
                         <div class="tx-details"><h4>${txLabel}</h4><p>${displaySubtitle}</p><span class="tx-time">${timePart}</span></div>
                     </div>
                     <div class="tx-right">
-                        <div class="tx-amount" style="color: ${amountColor};">${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount), tx.currency)}</div>
+                        <div class="tx-amount" style="color: ${amountColor};">${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount))}</div>
                         <div class="tx-status" style="color: ${statusColor};">${statusLabel}</div>
                     </div>`;
             }
@@ -1409,7 +1409,7 @@ window.openReceipt = function(tx) {
     if (isDebit && iban) { ibanRow.style.display = 'flex'; ibanEl.textContent = iban; }
     else ibanRow.style.display = 'none';
     const amountEl = document.getElementById('rcpt-amount');
-    amountEl.textContent = (isDebit ? '-' : '+') + formatMoney(Math.abs(tx.amount), tx.currency);
+    amountEl.textContent = (isDebit ? '-' : '+') + formatMoney(Math.abs(tx.amount)); // 🆕 Utilise la devise actuelle
     let amountColor = '#e02424', statusColor = '#00a04a', statusKey = 'completed';
     if (isPending) { amountColor = '#d97706'; statusColor = '#d97706'; statusKey = 'pending_status'; }
     else if (isCancelled) { amountColor = '#3b82f6'; statusColor = '#3b82f6'; statusKey = 'cancelled_status'; }
@@ -1495,7 +1495,7 @@ function performSearch(query) {
                     type: 'transaction',
                     tx: tx,
                     title: tx.title || t('transfer_sent'),
-                    subtitle: `${tx.bankName || ''} • ${formatMoney(tx.amount, tx.currency)}`,
+                    subtitle: `${tx.bankName || ''} • ${formatMoney(tx.amount)}`, // 🆕 Utilise la devise actuelle
                     icon: tx.amount < 0 ? 'fa-arrow-up' : 'fa-arrow-down'
                 });
             }
