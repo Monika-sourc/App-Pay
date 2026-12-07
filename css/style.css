@@ -3380,7 +3380,7 @@ body {
 #app-screen.v2-active .header-logo span {
     font-size: 22px !important;
     font-weight: 700 !important;
-    color: #000000 !important; /* Texte noir */
+    color: #000000 !important; 
     font-style: normal !important;
     letter-spacing: -0.5px;
 }
@@ -3459,22 +3459,22 @@ body {
     padding: 0 4px;
 }
 .dashboard-v2 .v2-greeting {
-    font-size: 18px; 
-    color: #000000; /* Noir */
+    font-size: 20px; /* Augmenté de 18 à 20 */
+    color: #000000; 
     font-weight: 400;
 }
 .dashboard-v2 .v2-name {
-    font-size: 18px; 
+    font-size: 20px; /* Augmenté de 18 à 20 */
     font-weight: 600;
-    color: #000000; /* Noir */
+    color: #000000; 
     margin: 0;
 }
 
-/* --- SOLDE SANS GRANDE CARTE (Épaisseur réduite + Espacement) --- */
+/* --- SOLDE SANS GRANDE CARTE --- */
 .dashboard-v2 .v2-balance-section {
     background: transparent;
     padding: 0;
-    margin-bottom: 32px; /* Augmenté pour espacer */
+    margin-bottom: 32px; 
     box-shadow: none;
     position: relative;
     display: flex;
@@ -3487,7 +3487,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    font-size: 18px; 
+    font-size: 20px; /* Augmenté de 18 à 20 */
     font-weight: 600;
     color: #000000;
     margin-bottom: 10px;
@@ -3499,8 +3499,8 @@ body {
 }
 
 .dashboard-v2 .v2-balance-amount {
-    font-size: 56px; 
-    font-weight: 600; /* Réduit de 800 à 600 */
+    font-size: 58px; /* Légèrement augmenté */
+    font-weight: 600; 
     color: #000000; 
     line-height: 1.1;
     letter-spacing: -1px;
@@ -3510,21 +3510,21 @@ body {
 .dashboard-v2 .v2-balance-amount .balance-dec,
 .dashboard-v2 .v2-balance-amount .balance-curr {
     font-size: 32px; 
-    font-weight: 500; /* Réduit de 700 à 500 */
+    font-weight: 500; 
     color: #000000;
 }
 
-/* --- IBAN INDÉPENDANT (Plus rectangulaire + Espacement) --- */
+/* --- IBAN INDÉPENDANT (Fond plus prononcé) --- */
 .dashboard-v2 .v2-iban-integrated {
     display: flex;
     align-items: center;
-    background: #F8F9FA; 
-    border: 1px solid #E8EAEE;
-    border-radius: 8px; /* Réduit de 16px à 8px */
+    background: #EAECEF; /* Fond légèrement plus foncé */
+    border: 1px solid #DCE0E5; /* Bordure assortie */
+    border-radius: 8px; 
     padding: 20px 16px;
     width: 100%;
     gap: 15px;
-    margin-bottom: 35px; /* Augmenté pour espacer */
+    margin-bottom: 35px; 
 }
 .dashboard-v2 .v2-iban-icon {
     font-size: 34px; 
@@ -3539,12 +3539,12 @@ body {
     min-width: 0; 
 }
 .dashboard-v2 .v2-iban-label {
-    font-size: 15px; 
+    font-size: 16px; /* Augmenté de 15 à 16 */
     font-weight: 600;
     color: #000000;
 }
 .dashboard-v2 .v2-iban-value {
-    font-size: 17px; 
+    font-size: 18px; /* Augmenté de 17 à 18 */
     font-weight: 600;
     color: #000000;
     letter-spacing: 0.5px;
@@ -3563,13 +3563,13 @@ body {
     flex-shrink: 0;
 }
 
-/* --- BOUTONS D'ACTION (Espacement) --- */
+/* --- BOUTONS D'ACTION --- */
 .dashboard-v2 .v2-actions-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
-    margin-bottom: 45px; /* Augmenté pour espacer */
+    margin-bottom: 45px; 
     padding: 0 5px;
 }
 
@@ -3603,7 +3603,7 @@ body {
 }
 
 .dashboard-v2 .v2-action-title {
-    font-size: 14px; 
+    font-size: 15px; /* Augmenté de 14 à 15 */
     font-weight: 600;
     color: #000000; 
     text-align: center;
@@ -3613,12 +3613,12 @@ body {
     width: 100%;
 }
 
-/* --- HISTORIQUE (Espacement) --- */
+/* --- HISTORIQUE --- */
 .dashboard-v2 .v2-history-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px; /* Augmenté pour espacer */
+    margin-bottom: 20px; 
     padding: 0 4px;
 }
 
@@ -3626,7 +3626,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 20px; 
+    font-size: 22px; /* Augmenté de 20 à 22 */
     font-weight: 700;
     color: #000000; 
 }
@@ -3639,7 +3639,7 @@ body {
     background: transparent;
     border: none;
     color: #000000; 
-    font-size: 16px; 
+    font-size: 17px; /* Augmenté de 16 à 17 */
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -3687,7 +3687,7 @@ body {
 }
 
 .dashboard-v2 .tx-details h4 {
-    font-size: 18px; 
+    font-size: 19px; /* Augmenté de 18 à 19 */
     font-weight: 600;
     color: #000000; 
     margin: 0 0 4px 0;
@@ -3696,7 +3696,7 @@ body {
     display: none;
 }
 .dashboard-v2 .tx-details .tx-time {
-    font-size: 15px; 
+    font-size: 16px; /* Augmenté de 15 à 16 */
     color: #000000; 
     font-weight: 500;
 }
@@ -3706,7 +3706,7 @@ body {
 }
 
 .dashboard-v2 .tx-amount {
-    font-size: 19px; 
+    font-size: 20px; /* Augmenté de 19 à 20 */
     font-weight: 700;
 }
 .dashboard-v2 .tx-amount.debit { color: #000000 !important; } 
@@ -3744,7 +3744,7 @@ body {
 }
 
 #app-screen.v2-active .nav-links li span {
-    font-size: 14px !important; 
+    font-size: 15px !important; /* Augmenté de 14 à 15 */
     font-weight: 700 !important;
     color: #000000 !important; 
 }
@@ -3774,8 +3774,8 @@ body {
     .dashboard-v2 .v2-balance-amount .balance-dec,
     .dashboard-v2 .v2-balance-amount .balance-curr { font-size: 26px; }
     .dashboard-v2 .v2-action-icon { width: 58px; height: 58px; font-size: 22px; }
-    .dashboard-v2 .v2-action-title { font-size: 13px; }
-    .dashboard-v2 .v2-iban-value { font-size: 15px; }
-    #app-screen.v2-active .nav-links li span { font-size: 12px !important; }
+    .dashboard-v2 .v2-action-title { font-size: 14px; }
+    .dashboard-v2 .v2-iban-value { font-size: 16px; }
+    #app-screen.v2-active .nav-links li span { font-size: 13px !important; }
     #app-screen.v2-active .nav-links li i { font-size: 24px !important; }
 }
