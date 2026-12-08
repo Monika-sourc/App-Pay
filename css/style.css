@@ -3278,7 +3278,7 @@ body {
 }
 
 /* ============================================================
-   🆕 INTERFACE 2 (V2) - 3 COULEURS SOLIDAIRES
+   🆕 INTERFACE 2 (V2) - 3 COULEURS SOLIDAIRES & EN-TÊTE NORMAL
    ============================================================ */
 
 /* 1. Suppression de l'ancien fond fixe */
@@ -3286,11 +3286,11 @@ body {
     background: transparent !important;
 }
 
-/* 2. Le dégradé est maintenant attaché au conteneur qui défile (main-content) */
+/* 2. Le dégradé est attaché au conteneur qui défile (main-content) */
 #app-screen.v2-active .main-content {
-    /* 🆕 La coupure est exactement à 165px du haut, pile au milieu de la carte verte */
+    /* La coupure est exactement à 165px du haut, pile au milieu de la carte verte */
     background: linear-gradient(to bottom, #111321 0px, #111321 165px, #FFF8F0 165px, #FFF8F0 100%) !important;
-    background-attachment: scroll !important; /* 🔑 L'élément clé : le fond défile avec le contenu */
+    background-attachment: scroll !important; /* L'élément clé : le fond défile avec le contenu */
     padding-bottom: 100px;
 }
 
@@ -3303,119 +3303,15 @@ body {
     z-index: 1;
 }
 
-/* --- HEADER V2 (Adapté sur fond bleu nuit) --- */
-#app-screen.v2-active .header {
-    background-color: transparent !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
-    padding: 20px 20px 10px 20px !important;
-    min-height: auto !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-}
-
-#app-screen.v2-active .user-avatar {
-    order: 1;
-    width: 48px !important;
-    height: 48px !important;
-    background-color: #6500F5 !important;
-    color: #FFFFFF !important;
-    font-size: 18px !important;
-    font-weight: 700 !important;
-    border-radius: 50%;
-    box-shadow: none !important;
-    flex-shrink: 0;
-    letter-spacing: 1px;
-}
-
-#app-screen.v2-active .header-logo {
-    order: 2;
-    flex: 1;
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-start;
-    margin-left: 5px;
-}
-#app-screen.v2-active .header-logo span {
-    font-size: 22px !important;
-    font-weight: 700 !important;
-    color: #FFFFFF !important;
-    font-style: normal !important;
-    letter-spacing: -0.5px;
-}
-#app-screen.v2-active .header-logo::after {
-    content: '\f078';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    color: #FFFFFF;
-    font-size: 14px;
-    margin-left: 6px;
-    margin-top: 4px;
-}
-#app-screen.v2-active .header-logo-svg,
-#app-screen.v2-active .header-logo::before {
-    display: none !important;
-}
-
-#app-screen.v2-active .header-icons {
-    display: contents !important;
-}
-
-#app-screen.v2-active .header-search-container {
-    order: 3;
-    width: 48px !important;
-    height: 48px !important;
-    border-radius: 50% !important;
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    margin: 0 !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-}
-#app-screen.v2-active .header-search-box {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    width: 100%; height: 100%;
-    display: flex; justify-content: center;
-    padding: 0;
-}
-#app-screen.v2-active .search-icon {
-    color: #FFFFFF !important;
-    font-size: 20px !important;
-    margin: 0 !important;
-}
-#app-screen.v2-active #global-search-input,
-#app-screen.v2-active .search-clear-btn {
-    display: none !important;
-}
-
-#app-screen.v2-active .icon-btn {
-    order: 4;
-    width: 48px !important;
-    height: 48px !important;
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 50%;
-}
-#app-screen.v2-active .icon-btn .notif-dot {
-    background-color: #F01858 !important;
-    border: 2px solid #111321 !important;
-    top: 12px;
-    right: 12px;
-}
+/* --- HEADER V2 (L'en-tête reprend son style d'origine, plus de modification transparente) --- */
+/* On ne touche plus aux styles du header, il garde son fond blanc et son ombre par défaut. */
 
 /* --- CARTE VERTE (Wraps le solde) --- */
 .dashboard-v2 .v2-balance-section {
     background: #009F73 !important;
     border-radius: 24px;
     padding: 30px 20px;
-    /* 🆕 Marge supérieure de 55px pour centrer la carte sur la ligne de 165px */
+    /* Marge supérieure de 55px pour centrer la carte sur la ligne de 165px */
     margin: 55px 15px 30px 15px; 
     box-shadow: 0 10px 30px rgba(0, 159, 115, 0.3);
     position: relative;
