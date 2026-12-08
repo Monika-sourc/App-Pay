@@ -3278,7 +3278,7 @@ body {
 }
 
 /* ============================================================
-   🆕 INTERFACE 2 (V2) - FOND DÉFILANT & CARTE RECTANGULAIRE
+   🆕 INTERFACE 2 (V2) - FOND DÉFILANT & CARTE OMBRÉE
    ============================================================ */
 
 /* 1. Suppression de l'ancien fond fixe */
@@ -3288,8 +3288,8 @@ body {
 
 /* 2. Le dégradé est attaché au conteneur qui défile (main-content) */
 #app-screen.v2-active .main-content {
-    /* Ligne de séparation passée de 165px à 185px (zone sombre plus grande) */
-    background: linear-gradient(to bottom, #111321 0px, #111321 185px, #FFF8F0 185px, #FFF8F0 100%) !important;
+    /* Ligne de séparation augmentée de 185px à 215px (zone sombre plus grande) */
+    background: linear-gradient(to bottom, #111321 0px, #111321 215px, #FFF8F0 215px, #FFF8F0 100%) !important;
     background-attachment: local !important; /* Le fond défile avec le contenu */
     padding-bottom: 100px;
 }
@@ -3410,14 +3410,15 @@ body {
     right: 12px;
 }
 
-/* --- CARTE VERTE (Plus grande, plus rectangulaire, position ajustée) --- */
+/* --- CARTE VERTE (Plus grande, plus rectangulaire, ombre accentuée) --- */
 .dashboard-v2 .v2-balance-section {
     background: #009F73 !important;
-    border-radius: 16px; /* 🆕 Plus rectangulaire (avant 24px) */
-    padding: 35px 25px; /* 🆕 Plus grande (avant 30px 20px) */
-    /* 🆕 Marge ajustée pour centrer la carte sur la nouvelle ligne de 185px */
-    margin: 65px 15px 30px 15px; 
-    box-shadow: 0 10px 30px rgba(0, 159, 115, 0.3);
+    border-radius: 16px; /* Plus rectangulaire */
+    padding: 35px 25px; /* Plus grande */
+    /* Marge ajustée pour centrer la carte sur la nouvelle ligne de 215px */
+    margin: 95px 15px 30px 15px; 
+    /* 🆕 Ombre plus prononcée pour donner du relief */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 159, 115, 0.35);
     position: relative;
     z-index: 2;
     display: flex;
@@ -3437,7 +3438,7 @@ body {
 }
 
 .dashboard-v2 .v2-balance-amount {
-    font-size: 60px; /* 🆕 Un peu plus grand pour accompagner la taille de la carte */
+    font-size: 60px; 
     font-weight: 700; 
     color: #FFFFFF !important; 
     line-height: 1.1;
