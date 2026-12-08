@@ -3283,7 +3283,8 @@ body {
 
 /* 1. Fond dégradé 2 couleurs : Bleu nuit en haut, Blanc ivoire en bas */
 #app-screen.v2-active {
-    background: linear-gradient(to bottom, #111321 0%, #111321 45%, #FFF8F0 45%, #FFF8F0 100%) !important;
+    /* Transition remontée à 32% pour que le bas remonte et que le haut rétrécisse */
+    background: linear-gradient(to bottom, #111321 0%, #111321 32%, #FFF8F0 32%, #FFF8F0 100%) !important;
     background-attachment: fixed !important;
 }
 #app-screen.v2-active .main-content {
@@ -3337,7 +3338,7 @@ body {
 #app-screen.v2-active .header-logo span {
     font-size: 22px !important;
     font-weight: 700 !important;
-    color: #FFFFFF !important; /* Blanc sur fond bleu nuit */
+    color: #FFFFFF !important;
     font-style: normal !important;
     letter-spacing: -0.5px;
 }
@@ -3408,10 +3409,11 @@ body {
 
 /* --- CARTE VERTE (Wraps le solde) --- */
 .dashboard-v2 .v2-balance-section {
-    background: #009F73 !important; /* Vert émeraude */
+    background: #009F73 !important;
     border-radius: 24px;
     padding: 30px 20px;
-    margin: 10px 15px 40px 15px;
+    /* 🆕 Marge augmentée pour descendre la carte vers le bas */
+    margin: 35px 15px 30px 15px; 
     box-shadow: 0 10px 30px rgba(0, 159, 115, 0.3);
     position: relative;
     z-index: 2;
@@ -3494,8 +3496,8 @@ body {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background-color: #FFFFFF !important; /* Fond blanc pour ressortir sur ivoire */
-    color: #009F73 !important; /* Icône verte */
+    background-color: #FFFFFF !important;
+    color: #009F73 !important;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3507,7 +3509,7 @@ body {
 .dashboard-v2 .v2-action-title {
     font-size: 16px; 
     font-weight: 600;
-    color: #111321 !important; /* Texte bleu nuit */
+    color: #111321 !important;
     text-align: center;
     white-space: nowrap; 
     overflow: hidden;
@@ -3530,7 +3532,7 @@ body {
 }
 .dashboard-v2 .v2-iban-icon {
     font-size: 34px; 
-    color: #009F73 !important; /* Vert pour matcher avec la carte */
+    color: #009F73 !important;
     flex-shrink: 0;
 }
 .dashboard-v2 .v2-iban-info {
@@ -3579,7 +3581,7 @@ body {
     gap: 10px;
     font-size: 24px; 
     font-weight: 700;
-    color: #111321 !important; /* Bleu nuit */
+    color: #111321 !important;
     white-space: nowrap;
 }
 .dashboard-v2 .v2-history-title i {
