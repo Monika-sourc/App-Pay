@@ -140,6 +140,24 @@ function applyClientColor(color) {
     document.documentElement.style.setProperty('--primary-color-dark', darkenColor(color, 15));
     document.documentElement.style.setProperty('--primary-color-soft', hexToRgba(color, 0.1));
 
+    // 🆕 GESTION DE LA COULEUR DE LA CARTE V2 (BALANCE CARD)
+    const v2CardBg = appState.client?.v2CardColor || '#009F73';
+    let v2TextColor = '#FFFFFF'; // Par défaut, texte blanc sur fond vert
+
+    // Calcul de la luminance (YIQ) pour choisir texte noir ou blanc
+    if (v2CardBg.startsWith('#') && v2CardBg.length === 7) {
+        const hex = v2CardBg.replace('#', '');
+        const r = parseInt(hex.substring(0, 2), 16);
+        const g = parseInt(hex.substring(2, 4), 16);
+        const b = parseInt(hex.substring(4, 6), 16);
+        const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        v2TextColor = (yiq >= 128) ? '#111111' : '#FFFFFF'; // Si clair -> noir, si sombre -> blanc
+    }
+
+    document.documentElement.style.setProperty('--v2-card-bg', v2CardBg);
+    document.documentElement.style.setProperty('--v2-card-text-color', v2TextColor);
+
+
     if (appState.client?.bigCardColor) {
         let bgColor = appState.client.bigCardColor;
         
@@ -501,6 +519,7 @@ function startRealtimeListener() {
             
             const oldTxCount = (appState.transactions || []).length;
             const oldColor = appState.client?.color;
+            const oldV2Color = appState.client?.v2CardColor;
             const oldLang = appState.lang;
             const oldDashVersion = appState.dashboardVersion; // 🆕
             
@@ -522,7 +541,11 @@ function startRealtimeListener() {
                 }
             }
             
-            if (oldColor !== newData.color) applyClientColor(newData.color);
+            // Mise à jour des couleurs si elles ont changé (y compris la V2)
+            if (oldColor !== newData.color || oldV2Color !== newData.v2CardColor) {
+                applyClientColor(newData.color);
+            }
+            
             if (oldLang !== appState.lang) applyLanguage();
             
             processTransactionChanges(appState.transactions, appState.client);
@@ -625,6 +648,7 @@ async function loadClientFromFirestore() {
             appState.client.canViewIban = false;
         }
 
+        // Applique les couleurs (y compris la V2)
         applyClientColor(client.color);
         // 🆕 Appliquer la version du dashboard
         applyDashboardVersion();
@@ -885,7 +909,7 @@ function renderDashboard() {
             let statusLabel = t('completed');
             let amountColor = isDebit ? '#e02424' : '#00a04a';
             let statusColor = isDebit ? '#c0392b' : '#00a04a';
-            // 🆕 Opacité augmentée de 0.06 à 0.15 pour que la couleur soit bien visible
+            // Opacité augmentée de 0.06 à 0.15 pour que la couleur soit bien visible
             let bgColor = isDebit ? 'rgba(224, 36, 36, 0.15)' : 'rgba(0, 200, 83, 0.15)';
             
             if (isPending) { txLabel = t('transfer_pending'); statusLabel = t('pending_status'); amountColor = '#d97706'; statusColor = '#d97706'; bgColor = 'rgba(245, 158, 11, 0.15)'; }
