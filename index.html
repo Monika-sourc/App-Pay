@@ -335,18 +335,19 @@
                 <span data-i18n="available_balance">Solde disponible</span>
                 <i class="fa-regular fa-eye"></i>
             </div>
-        </div>
 
-        <!-- IBAN indépendant -->
-        <div class="v2-iban-integrated">
-            <i class="fa-solid fa-building-columns v2-iban-icon"></i>
-            <div class="v2-iban-info">
-                <div class="v2-iban-label">IBAN</div>
-                <div class="v2-iban-value" id="dash-iban-display">--</div>
+            <!-- 🆕 IBAN DÉPLACÉ À L'INTÉRIEUR DE LA CARTE VERTE -->
+            <div class="v2-iban-integrated">
+                <i class="fa-solid fa-building-columns v2-iban-icon"></i>
+                <div class="v2-iban-info">
+                    <div class="v2-iban-label">IBAN</div>
+                    <div class="v2-iban-value" id="dash-iban-display">--</div>
+                </div>
+                <button class="v2-iban-copy" onclick="copyIbanInfo('iban')" title="Copier l'IBAN">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
             </div>
-            <button class="v2-iban-copy" onclick="copyIbanInfo('iban')" title="Copier l'IBAN">
-                <i class="fa-regular fa-copy"></i>
-            </button>
+
         </div>
 
         <!-- Actions (3 boutons) -->
