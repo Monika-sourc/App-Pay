@@ -885,11 +885,12 @@ function renderDashboard() {
             let statusLabel = t('completed');
             let amountColor = isDebit ? '#e02424' : '#00a04a';
             let statusColor = isDebit ? '#c0392b' : '#00a04a';
-            let bgColor = isDebit ? 'rgba(224, 36, 36, 0.06)' : 'rgba(0, 200, 83, 0.06)';
+            // 🆕 Opacité augmentée de 0.06 à 0.15 pour que la couleur soit bien visible
+            let bgColor = isDebit ? 'rgba(224, 36, 36, 0.15)' : 'rgba(0, 200, 83, 0.15)';
             
-            if (isPending) { txLabel = t('transfer_pending'); statusLabel = t('pending_status'); amountColor = '#d97706'; statusColor = '#d97706'; bgColor = 'rgba(245, 158, 11, 0.06)'; }
-            else if (isCancelled) { txLabel = t('transfer_cancelled'); statusLabel = t('cancelled_status'); amountColor = '#3b82f6'; statusColor = '#3b82f6'; bgColor = 'rgba(59, 130, 246, 0.06)'; }
-            else if (isFailed) { txLabel = t('transfer_failed'); statusLabel = t('failed_status'); amountColor = '#e02424'; statusColor = '#e02424'; bgColor = 'rgba(239, 68, 68, 0.06)'; }
+            if (isPending) { txLabel = t('transfer_pending'); statusLabel = t('pending_status'); amountColor = '#d97706'; statusColor = '#d97706'; bgColor = 'rgba(245, 158, 11, 0.15)'; }
+            else if (isCancelled) { txLabel = t('transfer_cancelled'); statusLabel = t('cancelled_status'); amountColor = '#3b82f6'; statusColor = '#3b82f6'; bgColor = 'rgba(59, 130, 246, 0.15)'; }
+            else if (isFailed) { txLabel = t('transfer_failed'); statusLabel = t('failed_status'); amountColor = '#e02424'; statusColor = '#e02424'; bgColor = 'rgba(239, 68, 68, 0.15)'; }
             
             const displaySubtitle = tx.bankName || tx.title || '';
             const item = document.createElement('div');
@@ -902,8 +903,8 @@ function renderDashboard() {
                     iconHtml = `<div class="tx-icon"><i class="fa-solid fa-credit-card"></i></div>`;
                 }
                 
-                // On applique le fond V1
-                item.style.background = `linear-gradient(90deg, ${bgColor} 0%, transparent 100%)`;
+                // On applique le fond unique et coloré
+                item.style.background = bgColor;
                 
                 item.innerHTML = `
                     <div class="transaction-left">
@@ -924,7 +925,8 @@ function renderDashboard() {
             } 
             // RENDU ORIGINAL POUR L'INTERFACE 1 (V1)
             else {
-                item.style.background = `linear-gradient(90deg, ${bgColor} 0%, transparent 100%)`;
+                // On applique le fond unique et coloré
+                item.style.background = bgColor;
                 item.innerHTML = `
                     <div class="transaction-left">${buildTransactionIcon(tx)}
                         <div class="tx-details"><h4>${txLabel}</h4><p>${displaySubtitle}</p><span class="tx-time">${timePart}</span></div>
