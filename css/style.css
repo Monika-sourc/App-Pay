@@ -3278,7 +3278,7 @@ body {
 }
 
 /* ============================================================
-   🆕 INTERFACE 2 (V2) - FOND DÉFILANT & CARTE ÉLARGIE
+   🆕 INTERFACE 2 (V2) - FOND DÉFILANT, ESPACEMENT ET COULEURS
    ============================================================ */
 
 /* 1. Suppression de l'ancien fond fixe */
@@ -3410,13 +3410,13 @@ body {
     right: 12px;
 }
 
-/* --- CARTE VERTE (Plus large, ombre accentuée) --- */
+/* --- CARTE VERTE (Plus large, ombre accentuée, espace en bas) --- */
 .dashboard-v2 .v2-balance-section {
     background: #009F73 !important;
     border-radius: 16px; /* Plus rectangulaire */
     padding: 35px 25px; /* Plus grande */
-    /* 🆕 Marges réduites à 10px pour élargir la carte */
-    margin: 95px 10px 30px 10px; 
+    /* 🆕 Marges : 95px en haut, 10px sur les côtés, et 50px en bas pour espacer de l'IBAN */
+    margin: 95px 10px 50px 10px; 
     /* 🆕 Ombre plus prononcée pour donner du relief */
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 159, 115, 0.35);
     position: relative;
@@ -3607,13 +3607,13 @@ body {
     white-space: nowrap;
 }
 
-/* --- LIGNES DE TRANSACTIONS V2 (Cartes blanches sur fond ivoire) --- */
+/* --- LIGNES DE TRANSACTIONS V2 (Cartes avec fond dynamique) --- */
 .dashboard-v2 .transaction-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px;
-    background: #FFFFFF !important;
+    /* 🆕 Suppression de background: #FFFFFF !important pour laisser le JS appliquer le bon dégradé (vert/rouge) */
     border-radius: 16px;
     margin-bottom: 10px;
     border: none;
@@ -3712,21 +3712,21 @@ body {
     white-space: nowrap;
 }
 
-/* --- BARRE DE NAVIGATION V2 --- */
+/* --- BARRE DE NAVIGATION V2 (Fond Bleu Nuit) --- */
 #app-screen.v2-active .bottom-nav {
-    background-color: #FFFFFF !important; 
+    background-color: #111321 !important; /* Bleu nuit très foncé */
     border-radius: 24px !important;
     border: none !important;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3) !important;
     padding: 12px 15px !important;
     height: 80px !important; 
     bottom: 15px !important;
 }
 
-/* 🆕 COULEUR NOIRE POUR LES BOUTONS INACTIFS */
+/* 🆕 COULEUR BLANCHE POUR LES BOUTONS INACTIFS (pour contraster avec le bleu nuit) */
 #app-screen.v2-active .nav-links li {
     background-color: transparent !important;
-    color: #000000 !important; /* Noir */
+    color: #FFFFFF !important; /* Blanc */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3737,23 +3737,24 @@ body {
 }
 
 #app-screen.v2-active .nav-links li i {
-    color: #000000 !important; /* Noir */
+    color: #FFFFFF !important; /* Blanc */
     font-size: 26px !important; 
 }
 
 #app-screen.v2-active .nav-links li span {
     font-size: 16px !important; 
     font-weight: 700 !important;
-    color: #000000 !important; /* Noir */
+    color: #FFFFFF !important; /* Blanc */
     white-space: nowrap;
 }
 
+/* 🆕 BOUTON ACTIF : Utilise la couleur de la page admin */
 #app-screen.v2-active .nav-links li.active {
-    background-color: #F0FDF8 !important;
+    background-color: rgba(255, 255, 255, 0.1) !important; /* Fond clair pour démarquer */
 }
 #app-screen.v2-active .nav-links li.active i,
 #app-screen.v2-active .nav-links li.active span {
-    color: #009F73 !important; 
+    color: var(--primary-color) !important; /* Couleur du thème admin */
 }
 
 #app-screen.v2-active .nav-links li.active::after {
