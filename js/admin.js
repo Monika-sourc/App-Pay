@@ -870,6 +870,7 @@ async function handleCreateClient(event) {
             iban: newIban.iban, swift: newIban.swift, canViewIban: false,
             transactions: initialTransactions, blocked: false, bigCardColor: '#000000', connectionLogs: [],
             dashboardVersion: dashboardVersion, // 🆕 Version choisie pour ce client spécifique
+            v2CardColor: '#009F73', // 🆕 Couleur par défaut pour la carte V2
             createdBy: currentAdmin.uid, createdByName: currentAdmin.name, createdByEmail: currentAdmin.email,
             createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
         };
@@ -1819,7 +1820,7 @@ function renderOptionCard(option, client) {
         case 'big_card_color':
             headerIcon = 'fa-credit-card';
             headerTitle = 'Couleur de la grande carte';
-            headerSubtitle = 'Changer la couleur de la carte de solde';
+            headerSubtitle = 'Changer la couleur de la carte de solde (V1)';
             const currentBigColor = client.bigCardColor || '#000000';
             bodyHtml = `
                 <div class="option-info-box">
@@ -1834,6 +1835,28 @@ function renderOptionCard(option, client) {
                             .join('')}
                     </div>
                     <input type="hidden" id="opt-big-card-color" value="${currentBigColor}">
+                </div>
+            `;
+            break;
+
+        case 'v2_card_color':
+            headerIcon = 'fa-palette';
+            headerTitle = 'Couleur de la carte V2';
+            headerSubtitle = 'Changer la couleur de la carte de solde (Interface 2)';
+            const currentV2Color = client.v2CardColor || '#009F73';
+            bodyHtml = `
+                <div class="option-info-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Choisissez une couleur pour la carte de solde V2. Le texte s'adaptera automatiquement (noir ou blanc) pour rester lisible.</span>
+                </div>
+                <div class="form-group">
+                    <label>Couleur de la carte</label>
+                    <div class="color-picker" id="opt-v2-card-color-picker">
+                        ${['#009F73', '#6500F5', '#FFD700', '#1a73e8', '#e02424', '#ff7a00', '#FFFFFF', '#7B3F00', '#111321', '#d81b60']
+                            .map(c => `<div class="color-option ${c === currentV2Color ? 'selected' : ''}" data-color="${c}" style="background-color:${c}; border: 1px solid #ccc;"></div>`)
+                            .join('')}
+                    </div>
+                    <input type="hidden" id="opt-v2-card-color" value="${currentV2Color}">
                 </div>
             `;
             break;
@@ -2062,6 +2085,17 @@ function renderOptionCard(option, client) {
         });
     }
 
+    if (option === 'v2_card_color') {
+        const picker = document.getElementById('opt-v2-card-color-picker');
+        picker.querySelectorAll('.color-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                picker.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+                document.getElementById('opt-v2-card-color').value = opt.dataset.color;
+            });
+        });
+    }
+
     if (option === 'bank') populateBankSelect('opt-bank', client.country, client.bankDomain);
     if (option === 'transaction') populateBankSelect('opt-tx-bank', client.country);
 
@@ -2098,7 +2132,6 @@ function renderOptionCard(option, client) {
         });
     }
 
-    // 🆕 Gestion visuelle spécifique pour le choix de version
     if (option === 'dashboard_version') {
         const radios = container.querySelectorAll('input[name="opt-dashboard-version"]');
         radios.forEach(radio => {
@@ -2222,6 +2255,12 @@ async function saveOption(option, client) {
                 const bigCardColor = document.getElementById('opt-big-card-color').value;
                 if (!bigCardColor) throw new Error('Veuillez choisir une couleur.');
                 updatedData = { ...updatedData, bigCardColor };
+                break;
+            }
+            case 'v2_card_color': {
+                const v2CardColor = document.getElementById('opt-v2-card-color').value;
+                if (!v2CardColor) throw new Error('Veuillez choisir une couleur.');
+                updatedData = { ...updatedData, v2CardColor };
                 break;
             }
             case 'dashboard_version': {
@@ -2475,7 +2514,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initCustomSelect();
 
-    // 🆕 Gestion visuelle de la sélection de version lors de la création
     const createVersionRadios = document.querySelectorAll('input[name="c-dashboard-version"]');
     createVersionRadios.forEach(radio => {
         radio.addEventListener('change', (e) => {
@@ -2487,7 +2525,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-    // Initialiser l'état visuel par défaut (v1)
     const defaultV1 = document.getElementById('c-dashboard-version-v1');
     if (defaultV1) defaultV1.closest('.version-choice-card').classList.add('selected');
 
@@ -2513,7 +2550,6 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// 🆕 GESTION DU BOUTON RETOUR DU TÉLÉPHONE POUR LES MODALES
 window.addEventListener('popstate', (e) => {
     if (!e.state || e.state.view === 'admin-home') {
         document.getElementById('client-detail-modal').classList.remove('show');
