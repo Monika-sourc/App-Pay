@@ -3430,12 +3430,13 @@ body {
     right: 12px;
 }
 
-/* --- CARTE V2 (DYNAMIQUE) --- */
+/* --- CARTE V2 (DYNAMIQUE, PLUS LARGE) --- */
 .dashboard-v2 .v2-balance-section {
     background: var(--v2-card-bg) !important; /* 🆕 Utilise la variable injectée par JS */
     border-radius: 16px; 
     padding: 30px 20px 20px 20px; 
-    margin: 95px 10px 50px 10px; 
+    /* 🆕 Marges latérales réduites à 0 pour élargir la carte */
+    margin: 95px 0px 50px 0px; 
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 0, 0, 0.15); /* Ombre neutre pour s'adapter à toutes les couleurs */
     position: relative;
     z-index: 2;
