@@ -3278,7 +3278,7 @@ body {
 }
 
 /* ============================================================
-   🆕 INTERFACE 2 (V2) - FOND DÉFILANT & CARTE OMBRÉE
+   🆕 INTERFACE 2 (V2) - FOND DÉFILANT & CARTE ÉLARGIE
    ============================================================ */
 
 /* 1. Suppression de l'ancien fond fixe */
@@ -3288,7 +3288,7 @@ body {
 
 /* 2. Le dégradé est attaché au conteneur qui défile (main-content) */
 #app-screen.v2-active .main-content {
-    /* Ligne de séparation augmentée de 185px à 215px (zone sombre plus grande) */
+    /* Ligne de séparation à 215px (zone sombre plus grande) */
     background: linear-gradient(to bottom, #111321 0px, #111321 215px, #FFF8F0 215px, #FFF8F0 100%) !important;
     background-attachment: local !important; /* Le fond défile avec le contenu */
     padding-bottom: 100px;
@@ -3410,13 +3410,13 @@ body {
     right: 12px;
 }
 
-/* --- CARTE VERTE (Plus grande, plus rectangulaire, ombre accentuée) --- */
+/* --- CARTE VERTE (Plus large, ombre accentuée) --- */
 .dashboard-v2 .v2-balance-section {
     background: #009F73 !important;
     border-radius: 16px; /* Plus rectangulaire */
     padding: 35px 25px; /* Plus grande */
-    /* Marge ajustée pour centrer la carte sur la nouvelle ligne de 215px */
-    margin: 95px 15px 30px 15px; 
+    /* 🆕 Marges réduites à 10px pour élargir la carte */
+    margin: 95px 10px 30px 10px; 
     /* 🆕 Ombre plus prononcée pour donner du relief */
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 159, 115, 0.35);
     position: relative;
@@ -3496,18 +3496,19 @@ body {
     transform: scale(0.95);
 }
 
+/* 🆕 ICÔNES DU MILIEU : FOND VERT ET SYMBOLES BLANCS */
 .dashboard-v2 .v2-action-icon {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background-color: #FFFFFF !important;
-    color: #009F73 !important;
+    background-color: #009F73 !important; /* Vert */
+    color: #FFFFFF !important; /* Blanc */
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 24px; 
     flex-shrink: 0;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 15px rgba(0,159,115,0.3); /* Ombre assortie au vert */
 }
 
 .dashboard-v2 .v2-action-title {
@@ -3525,14 +3526,14 @@ body {
 .dashboard-v2 .v2-iban-integrated {
     display: flex;
     align-items: center;
-    background: #FFFFFF !important;
-    border: 1px solid #E8EAEE;
+    background: #FFFFFF !important; /* 100% Blanc */
+    border: 1px solid #FFFFFF; /* Bordure invisible */
     border-radius: 16px; 
     padding: 20px 16px;
     width: 92%;
     margin: 0 auto 30px auto;
     gap: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06); /* Ombre douce */
 }
 .dashboard-v2 .v2-iban-icon {
     font-size: 34px; 
@@ -3722,9 +3723,10 @@ body {
     bottom: 15px !important;
 }
 
+/* 🆕 COULEUR NOIRE POUR LES BOUTONS INACTIFS */
 #app-screen.v2-active .nav-links li {
     background-color: transparent !important;
-    color: #77749B !important; 
+    color: #000000 !important; /* Noir */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3735,14 +3737,14 @@ body {
 }
 
 #app-screen.v2-active .nav-links li i {
-    color: #77749B !important; 
+    color: #000000 !important; /* Noir */
     font-size: 26px !important; 
 }
 
 #app-screen.v2-active .nav-links li span {
     font-size: 16px !important; 
     font-weight: 700 !important;
-    color: #77749B !important; 
+    color: #000000 !important; /* Noir */
     white-space: nowrap;
 }
 
