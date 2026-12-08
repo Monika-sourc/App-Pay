@@ -3426,13 +3426,13 @@ body {
     right: 12px;
 }
 
-/* --- CARTE VERTE (Agrandie pour inclure l'IBAN) --- */
+/* --- CARTE VERTE (Agrandie, plus d'espace en bas) --- */
 .dashboard-v2 .v2-balance-section {
     background: #009F73 !important;
     border-radius: 16px; /* Plus rectangulaire */
     padding: 30px 20px 20px 20px; /* Ajustement padding */
-    /* Marges ajustées pour englober la nouvelle hauteur */
-    margin: 95px 10px 30px 10px; 
+    /* 🆕 Marge inférieure augmentée à 50px pour plus d'espace avec les icônes */
+    margin: 95px 10px 50px 10px; 
     /* Ombre prononcée */
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 159, 115, 0.35);
     position: relative;
@@ -3479,7 +3479,7 @@ body {
     font-weight: 600;
     color: #FFFFFF !important;
     white-space: nowrap;
-    margin-bottom: 25px; /* 🆕 ESPACE AVANT LA CARTE IBAN */
+    margin-bottom: 25px; /* Espace avant la carte IBAN */
 }
 .dashboard-v2 .v2-balance-label i {
     font-size: 20px; 
@@ -3487,12 +3487,12 @@ body {
     color: #FFFFFF !important;
 }
 
-/* --- CARTE IBAN INTÉGRÉE (Design exact de l'image) --- */
+/* --- CARTE IBAN INTÉGRÉE (Bien rectangulaire) --- */
 .dashboard-v2 .v2-iban-integrated {
     display: flex;
     align-items: center;
     background: #FFFFFF !important; /* Fond blanc pur */
-    border-radius: 12px; /* Coins arrondis rectangulaires */
+    border-radius: 6px; /* 🆕 Réduit de 12px à 6px pour rendre bien rectangulaire */
     padding: 16px 20px;
     width: 100%; /* Prend toute la largeur de la carte verte */
     margin-top: 10px;
