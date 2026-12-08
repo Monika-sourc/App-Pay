@@ -15,6 +15,10 @@
     
     --big-card-color: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     --big-card-text-color: #000000;
+    
+    /* 🆕 VARIABLES POUR LA CARTE V2 */
+    --v2-card-bg: #009F73;
+    --v2-card-text-color: #FFFFFF;
 }
 
 * {
@@ -3278,7 +3282,7 @@ body {
 }
 
 /* ============================================================
-   🆕 INTERFACE 2 (V2) - CARTE AVEC IBAN INTÉGRÉ
+   🆕 INTERFACE 2 (V2) - DYNAMISATION DES COULEURS
    ============================================================ */
 
 /* 1. Suppression de l'ancien fond fixe */
@@ -3426,15 +3430,13 @@ body {
     right: 12px;
 }
 
-/* --- CARTE VERTE (Agrandie, plus d'espace en bas) --- */
+/* --- CARTE V2 (DYNAMIQUE) --- */
 .dashboard-v2 .v2-balance-section {
-    background: #009F73 !important;
-    border-radius: 16px; /* Plus rectangulaire */
-    padding: 30px 20px 20px 20px; /* Ajustement padding */
-    /* 🆕 Marge inférieure augmentée à 50px pour plus d'espace avec les icônes */
+    background: var(--v2-card-bg) !important; /* 🆕 Utilise la variable injectée par JS */
+    border-radius: 16px; 
+    padding: 30px 20px 20px 20px; 
     margin: 95px 10px 50px 10px; 
-    /* Ombre prononcée */
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 159, 115, 0.35);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 0, 0, 0.15); /* Ombre neutre pour s'adapter à toutes les couleurs */
     position: relative;
     z-index: 2;
     display: flex;
@@ -3442,11 +3444,11 @@ body {
     align-items: center;
 }
 
-/* --- TEXTES DANS LA CARTE VERTE (Blancs) --- */
+/* --- TEXTES DANS LA CARTE V2 (DYNAMIQUES) --- */
 .dashboard-v2 .v2-account-type-label {
     font-size: 18px;
     font-weight: 700; 
-    color: #FFFFFF !important;
+    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
     margin-bottom: 10px;
     text-align: center;
     letter-spacing: 0.5px;
@@ -3456,18 +3458,18 @@ body {
 .dashboard-v2 .v2-balance-amount {
     font-size: 60px; 
     font-weight: 700; 
-    color: #FFFFFF !important; 
+    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
     line-height: 1.1;
     letter-spacing: -1px;
     text-align: center;
-    margin-bottom: 5px; /* Espace réduit avant le label */
+    margin-bottom: 5px; 
     white-space: nowrap;
 }
 .dashboard-v2 .v2-balance-amount .balance-dec,
 .dashboard-v2 .v2-balance-amount .balance-curr {
     font-size: 32px; 
     font-weight: 600; 
-    color: #FFFFFF !important;
+    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
 }
 
 .dashboard-v2 .v2-balance-label {
@@ -3477,32 +3479,32 @@ body {
     gap: 8px;
     font-size: 20px; 
     font-weight: 600;
-    color: #FFFFFF !important;
+    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
     white-space: nowrap;
-    margin-bottom: 25px; /* Espace avant la carte IBAN */
+    margin-bottom: 25px; 
 }
 .dashboard-v2 .v2-balance-label i {
     font-size: 20px; 
     cursor: pointer;
-    color: #FFFFFF !important;
+    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
 }
 
-/* --- CARTE IBAN INTÉGRÉE (Bien rectangulaire) --- */
+/* --- CARTE IBAN INTÉGRÉE --- */
 .dashboard-v2 .v2-iban-integrated {
     display: flex;
     align-items: center;
-    background: #FFFFFF !important; /* Fond blanc pur */
-    border-radius: 6px; /* 🆕 Réduit de 12px à 6px pour rendre bien rectangulaire */
+    background: #FFFFFF !important; /* Reste blanc pour contraster avec la couleur principale */
+    border-radius: 6px; 
     padding: 16px 20px;
-    width: 100%; /* Prend toute la largeur de la carte verte */
+    width: 100%; 
     margin-top: 10px;
     margin-bottom: 5px;
     gap: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06); /* Ombre douce */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06); 
 }
 .dashboard-v2 .v2-iban-icon {
     font-size: 32px; 
-    color: #009F73 !important;
+    color: var(--v2-card-bg) !important; /* 🆕 L'icône prend la couleur de la carte principale */
     flex-shrink: 0;
 }
 .dashboard-v2 .v2-iban-info {
@@ -3515,13 +3517,13 @@ body {
 .dashboard-v2 .v2-iban-label {
     font-size: 16px; 
     font-weight: 600;
-    color: #111321 !important;
+    color: #111321 !important; /* Texte noir sur fond blanc */
     white-space: nowrap;
 }
 .dashboard-v2 .v2-iban-value {
     font-size: 16px; 
     font-weight: 600;
-    color: #111321 !important;
+    color: #111321 !important; /* Texte noir sur fond blanc */
     letter-spacing: 0.5px;
     font-family: 'Titillium Web', sans-serif; 
     white-space: nowrap; 
@@ -3531,7 +3533,7 @@ body {
 .dashboard-v2 .v2-iban-copy {
     background: transparent;
     border: none;
-    color: #009F73 !important;
+    color: var(--v2-card-bg) !important; /* 🆕 L'icône prend la couleur de la carte principale */
     font-size: 22px; 
     cursor: pointer;
     padding: 5px;
@@ -3569,14 +3571,14 @@ body {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background-color: #009F73 !important; /* Vert */
-    color: #FFFFFF !important; /* Blanc */
+    background-color: #009F73 !important; /* Vert fixe */
+    color: #FFFFFF !important; /* Blanc fixe */
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 24px; 
     flex-shrink: 0;
-    box-shadow: 0 4px 15px rgba(0,159,115,0.3); /* Ombre assortie au vert */
+    box-shadow: 0 4px 15px rgba(0,159,115,0.3);
 }
 
 .dashboard-v2 .v2-action-title {
@@ -3608,13 +3610,13 @@ body {
     color: #111321 !important;
     white-space: nowrap;
 }
-/* 🆕 Symbole horloge en bleu fort */
+/* Symbole horloge en bleu fort */
 .dashboard-v2 .v2-history-title i {
     color: #1d4ed8 !important; 
     font-size: 24px; 
 }
 
-/* 🆕 Bouton "Voir tout" avec fond bleu fort et texte blanc */
+/* Bouton "Voir tout" avec fond bleu fort et texte blanc */
 .dashboard-v2 .v2-history-see-all {
     background: #1d4ed8 !important; /* Fond bleu fort */
     color: #FFFFFF !important; /* Texte blanc */
