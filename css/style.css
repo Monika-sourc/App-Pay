@@ -3278,19 +3278,22 @@ body {
 }
 
 /* ============================================================
-   🆕 INTERFACE 2 (V2) - 3 COULEURS & CARTE VERTE
+   🆕 INTERFACE 2 (V2) - 3 COULEURS SOLIDAIRES
    ============================================================ */
 
-/* 1. Fond dégradé 2 couleurs : Bleu nuit en haut, Blanc ivoire en bas */
+/* 1. Suppression de l'ancien fond fixe */
 #app-screen.v2-active {
-    /* Transition à 30% pour que le bas remonte et que le haut rétrécisse */
-    background: linear-gradient(to bottom, #111321 0%, #111321 30%, #FFF8F0 30%, #FFF8F0 100%) !important;
-    background-attachment: fixed !important;
-}
-#app-screen.v2-active .main-content {
     background: transparent !important;
+}
+
+/* 2. Le dégradé est maintenant attaché au conteneur qui défile (main-content) */
+#app-screen.v2-active .main-content {
+    /* 🆕 La coupure est exactement à 165px du haut, pile au milieu de la carte verte */
+    background: linear-gradient(to bottom, #111321 0px, #111321 165px, #FFF8F0 165px, #FFF8F0 100%) !important;
+    background-attachment: scroll !important; /* 🔑 L'élément clé : le fond défile avec le contenu */
     padding-bottom: 100px;
 }
+
 .dashboard-body.dashboard-v2 {
     background: transparent !important;
     padding: 15px 20px 120px 20px;
@@ -3412,7 +3415,7 @@ body {
     background: #009F73 !important;
     border-radius: 24px;
     padding: 30px 20px;
-    /* 🆕 Marge supérieure ajustée pour descendre la carte pile sur la ligne de séparation */
+    /* 🆕 Marge supérieure de 55px pour centrer la carte sur la ligne de 165px */
     margin: 55px 15px 30px 15px; 
     box-shadow: 0 10px 30px rgba(0, 159, 115, 0.3);
     position: relative;
