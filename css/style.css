@@ -3608,22 +3608,26 @@ body {
     color: #111321 !important;
     white-space: nowrap;
 }
+/* 🆕 Symbole horloge en bleu fort */
 .dashboard-v2 .v2-history-title i {
-    color: #111321 !important;
+    color: #1d4ed8 !important; 
     font-size: 24px; 
 }
 
+/* 🆕 Bouton "Voir tout" avec fond bleu fort et texte blanc */
 .dashboard-v2 .v2-history-see-all {
-    background: transparent;
-    border: none;
-    color: #111321 !important; 
-    font-size: 18px; 
+    background: #1d4ed8 !important; /* Fond bleu fort */
+    color: #FFFFFF !important; /* Texte blanc */
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 16px; 
     font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+    border: none;
 }
 
 /* --- LIGNES DE TRANSACTIONS V2 (Cartes avec fond dynamique) --- */
