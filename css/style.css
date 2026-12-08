@@ -3278,7 +3278,7 @@ body {
 }
 
 /* ============================================================
-   🆕 INTERFACE 2 (V2) - CORRECTIONS FINALES
+   🆕 INTERFACE 2 (V2) - CARTE AVEC IBAN INTÉGRÉ
    ============================================================ */
 
 /* 1. Suppression de l'ancien fond fixe */
@@ -3426,14 +3426,14 @@ body {
     right: 12px;
 }
 
-/* --- CARTE VERTE (Plus large, ombre accentuée, espace en bas) --- */
+/* --- CARTE VERTE (Agrandie pour inclure l'IBAN) --- */
 .dashboard-v2 .v2-balance-section {
     background: #009F73 !important;
     border-radius: 16px; /* Plus rectangulaire */
-    padding: 35px 25px; /* Plus grande */
-    /* 🆕 Marges : 95px en haut, 10px sur les côtés, et 50px en bas pour espacer de l'IBAN */
-    margin: 95px 10px 50px 10px; 
-    /* 🆕 Ombre plus prononcée pour donner du relief */
+    padding: 30px 20px 20px 20px; /* Ajustement padding */
+    /* Marges ajustées pour englober la nouvelle hauteur */
+    margin: 95px 10px 30px 10px; 
+    /* Ombre prononcée */
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 159, 115, 0.35);
     position: relative;
     z-index: 2;
@@ -3460,7 +3460,7 @@ body {
     line-height: 1.1;
     letter-spacing: -1px;
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 5px; /* Espace réduit avant le label */
     white-space: nowrap;
 }
 .dashboard-v2 .v2-balance-amount .balance-dec,
@@ -3479,11 +3479,63 @@ body {
     font-weight: 600;
     color: #FFFFFF !important;
     white-space: nowrap;
+    margin-bottom: 25px; /* 🆕 ESPACE AVANT LA CARTE IBAN */
 }
 .dashboard-v2 .v2-balance-label i {
     font-size: 20px; 
     cursor: pointer;
     color: #FFFFFF !important;
+}
+
+/* --- CARTE IBAN INTÉGRÉE (Design exact de l'image) --- */
+.dashboard-v2 .v2-iban-integrated {
+    display: flex;
+    align-items: center;
+    background: #FFFFFF !important; /* Fond blanc pur */
+    border-radius: 12px; /* Coins arrondis rectangulaires */
+    padding: 16px 20px;
+    width: 100%; /* Prend toute la largeur de la carte verte */
+    margin-top: 10px;
+    margin-bottom: 5px;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06); /* Ombre douce */
+}
+.dashboard-v2 .v2-iban-icon {
+    font-size: 32px; 
+    color: #009F73 !important;
+    flex-shrink: 0;
+}
+.dashboard-v2 .v2-iban-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0; 
+}
+.dashboard-v2 .v2-iban-label {
+    font-size: 16px; 
+    font-weight: 600;
+    color: #111321 !important;
+    white-space: nowrap;
+}
+.dashboard-v2 .v2-iban-value {
+    font-size: 16px; 
+    font-weight: 600;
+    color: #111321 !important;
+    letter-spacing: 0.5px;
+    font-family: 'Titillium Web', sans-serif; 
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.dashboard-v2 .v2-iban-copy {
+    background: transparent;
+    border: none;
+    color: #009F73 !important;
+    font-size: 22px; 
+    cursor: pointer;
+    padding: 5px;
+    flex-shrink: 0;
 }
 
 /* --- BOUTONS D'ACTION (Sur fond ivoire) --- */
@@ -3512,7 +3564,7 @@ body {
     transform: scale(0.95);
 }
 
-/* 🆕 ICÔNES DU MILIEU : FOND VERT ET SYMBOLES BLANCS */
+/* ICÔNES DU MILIEU : FOND VERT ET SYMBOLES BLANCS */
 .dashboard-v2 .v2-action-icon {
     width: 64px;
     height: 64px;
@@ -3536,55 +3588,6 @@ body {
     overflow: hidden;
     text-overflow: ellipsis; 
     width: 100%;
-}
-
-/* --- IBAN --- */
-.dashboard-v2 .v2-iban-integrated {
-    display: flex;
-    align-items: center;
-    background: #FFFFFF !important; /* 100% Blanc */
-    border: 1px solid #FFFFFF; /* Bordure invisible */
-    border-radius: 16px; 
-    padding: 20px 16px;
-    width: 92%;
-    margin: 0 auto 30px auto;
-    gap: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06); /* Ombre douce */
-}
-.dashboard-v2 .v2-iban-icon {
-    font-size: 34px; 
-    color: #009F73 !important;
-    flex-shrink: 0;
-}
-.dashboard-v2 .v2-iban-info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0; 
-}
-.dashboard-v2 .v2-iban-label {
-    font-size: 18px; 
-    font-weight: 600;
-    color: #111321 !important;
-    white-space: nowrap;
-}
-.dashboard-v2 .v2-iban-value {
-    font-size: 18px; 
-    font-weight: 600;
-    color: #111321 !important;
-    letter-spacing: 0.5px;
-    font-family: 'Titillium Web', sans-serif; 
-    white-space: nowrap; 
-}
-.dashboard-v2 .v2-iban-copy {
-    background: transparent;
-    border: none;
-    color: #009F73 !important;
-    font-size: 24px; 
-    cursor: pointer;
-    padding: 5px;
-    flex-shrink: 0;
 }
 
 /* --- HISTORIQUE --- */
@@ -3629,7 +3632,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 16px;
-    /* 🆕 Suppression de background: #FFFFFF !important pour laisser le JS appliquer le bon dégradé (vert/rouge) */
+    /* Le fond est appliqué par le JS */
     border-radius: 16px;
     margin-bottom: 10px;
     border: none;
@@ -3739,7 +3742,7 @@ body {
     bottom: 15px !important;
 }
 
-/* 🆕 COULEUR BLANCHE POUR LES BOUTONS INACTIFS (pour contraster avec le bleu nuit) */
+/* COULEUR BLANCHE POUR LES BOUTONS INACTIFS */
 #app-screen.v2-active .nav-links li {
     background-color: transparent !important;
     color: #FFFFFF !important; /* Blanc */
@@ -3764,7 +3767,7 @@ body {
     white-space: nowrap;
 }
 
-/* 🆕 BOUTON ACTIF : Utilise la couleur de la page admin */
+/* BOUTON ACTIF : Utilise la couleur de la page admin */
 #app-screen.v2-active .nav-links li.active {
     background-color: rgba(255, 255, 255, 0.1) !important; /* Fond clair pour démarquer */
 }
