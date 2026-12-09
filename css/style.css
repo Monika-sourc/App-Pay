@@ -3310,11 +3310,11 @@ body {
 /* 🆕 STYLE DU NOM DANS L'INTERFACE V2 */
 .dashboard-v2 .v2-greeting-header {
     position: absolute;
-    top: 20px;
+    top: 25px; /* Ajusté pour la nouvelle taille */
     left: 20px;
     color: #FFFFFF !important; /* Texte blanc bien visible sur fond bleu nuit */
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 28px; /* 🆕 Augmenté de 18px à 28px */
+    font-weight: 800; /* 🆕 Plus gras pour un meilleur impact */
     z-index: 15; /* Sous la bannière (qui est à 20) pour ne pas la bloquer */
     white-space: nowrap;
     overflow: hidden;
@@ -3403,13 +3403,13 @@ body {
     display: contents !important;
 }
 
-/* 🆕 TAILLE DES ICÔNES AUGMENTÉE (52px au lieu de 48px) */
+/* TAILLE DES ICÔNES AUGMENTÉE (52px au lieu de 48px) */
 #app-screen.v2-active .header-search-container {
     order: 3;
     width: 52px !important; 
     height: 52px !important;
     border-radius: 50% !important;
-    background-color: #F4F0FC !important; /* 🆕 Fond violet clair rétabli */
+    background-color: #F4F0FC !important; /* Fond violet clair rétabli */
     margin: 0 !important;
     display: flex;
     align-items: center;
@@ -3425,8 +3425,8 @@ body {
     padding: 0;
 }
 #app-screen.v2-active .search-icon {
-    color: #000000 !important; /* 🆕 Icône noire rétablie */
-    font-size: 22px !important; /* 🆕 Taille augmentée */
+    color: #000000 !important; /* Icône noire rétablie */
+    font-size: 22px !important; /* Taille augmentée */
     margin: 0 !important;
 }
 #app-screen.v2-active #global-search-input,
@@ -3434,17 +3434,17 @@ body {
     display: none !important;
 }
 
-/* 🆕 TAILLE DES ICÔNES AUGMENTÉE (52px au lieu de 48px) */
+/* TAILLE DES ICÔNES AUGMENTÉE (52px au lieu de 48px) */
 #app-screen.v2-active .icon-btn {
     order: 4;
     width: 52px !important; 
     height: 52px !important;
-    background-color: #F4F0FC !important; /* 🆕 Fond violet clair rétabli */
-    color: #000000 !important; /* 🆕 Icône noire rétablie */
+    background-color: #F4F0FC !important; /* Fond violet clair rétabli */
+    color: #000000 !important; /* Icône noire rétablie */
     border: none !important;
     box-shadow: none !important;
     border-radius: 50%;
-    font-size: 22px !important; /* 🆕 Taille augmentée */
+    font-size: 22px !important; /* Taille augmentée */
 }
 #app-screen.v2-active .icon-btn .notif-dot {
     background-color: #F01858 !important;
@@ -3455,10 +3455,10 @@ body {
 
 /* --- CARTE V2 (DYNAMIQUE, PLUS LARGE) --- */
 .dashboard-v2 .v2-balance-section {
-    background: var(--v2-card-bg) !important; /* 🆕 Utilise la variable injectée par JS */
+    background: var(--v2-card-bg) !important; /* Utilise la variable injectée par JS */
     border-radius: 16px; 
     padding: 30px 20px 20px 20px; 
-    /* 🆕 Marges latérales réduites à 0 pour élargir la carte */
+    /* Marges latérales réduites à 0 pour élargir la carte */
     margin: 95px 0px 50px 0px; 
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 0, 0, 0.15); /* Ombre neutre pour s'adapter à toutes les couleurs */
     position: relative;
@@ -3472,7 +3472,7 @@ body {
 .dashboard-v2 .v2-account-type-label {
     font-size: 18px;
     font-weight: 700; 
-    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
+    color: var(--v2-card-text-color) !important; /* Variable */
     margin-bottom: 10px;
     text-align: center;
     letter-spacing: 0.5px;
@@ -3482,7 +3482,7 @@ body {
 .dashboard-v2 .v2-balance-amount {
     font-size: 60px; 
     font-weight: 700; 
-    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
+    color: var(--v2-card-text-color) !important; /* Variable */
     line-height: 1.1;
     letter-spacing: -1px;
     text-align: center;
@@ -3493,7 +3493,7 @@ body {
 .dashboard-v2 .v2-balance-amount .balance-curr {
     font-size: 32px; 
     font-weight: 600; 
-    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
+    color: var(--v2-card-text-color) !important; /* Variable */
 }
 
 .dashboard-v2 .v2-balance-label {
@@ -3503,14 +3503,14 @@ body {
     gap: 8px;
     font-size: 20px; 
     font-weight: 600;
-    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
+    color: var(--v2-card-text-color) !important; /* Variable */
     white-space: nowrap;
     margin-bottom: 25px; 
 }
 .dashboard-v2 .v2-balance-label i {
     font-size: 20px; 
     cursor: pointer;
-    color: var(--v2-card-text-color) !important; /* 🆕 Variable */
+    color: var(--v2-card-text-color) !important; /* Variable */
 }
 
 /* --- CARTE IBAN INTÉGRÉE --- */
@@ -3528,7 +3528,7 @@ body {
 }
 .dashboard-v2 .v2-iban-icon {
     font-size: 32px; 
-    color: var(--v2-card-bg) !important; /* 🆕 L'icône prend la couleur de la carte principale */
+    color: var(--v2-card-bg) !important; /* L'icône prend la couleur de la carte principale */
     flex-shrink: 0;
 }
 .dashboard-v2 .v2-iban-info {
@@ -3557,7 +3557,7 @@ body {
 .dashboard-v2 .v2-iban-copy {
     background: transparent;
     border: none;
-    color: var(--v2-card-bg) !important; /* 🆕 L'icône prend la couleur de la carte principale */
+    color: var(--v2-card-bg) !important; /* L'icône prend la couleur de la carte principale */
     font-size: 22px; 
     cursor: pointer;
     padding: 5px;
