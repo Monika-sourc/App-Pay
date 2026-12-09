@@ -3323,11 +3323,11 @@ body {
     color: #ffffff !important;
 }
 
-/* --- HEADER V2 : RETOUR AU DESIGN ORIGINAL (fond blanc, icônes d'origine) --- */
+/* --- HEADER V2 : RETOUR AU DESIGN NOIR --- */
 #app-screen.v2-active .header {
-    background-color: #FFFFFF !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
-    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.15) !important;
+    background-color: #111321 !important; /* 🆕 Fond noir/bleu nuit */
+    border-bottom: none !important;
+    box-shadow: none !important;
     padding: 20px 20px 10px 20px !important;
     min-height: auto !important;
     display: flex !important;
@@ -3340,7 +3340,7 @@ body {
     order: 1;
     width: 48px !important;
     height: 48px !important;
-    background-color: #6500F5 !important;
+    background-color: #6500F5 !important; /* Violet reste violet */
     color: #FFFFFF !important;
     font-size: 18px !important;
     font-weight: 700 !important;
@@ -3361,7 +3361,7 @@ body {
 #app-screen.v2-active .header-logo span {
     font-size: 22px !important;
     font-weight: 700 !important;
-    color: #000000 !important; /* Noir */
+    color: #FFFFFF !important; /* 🆕 Texte en blanc */
     font-style: normal !important;
     letter-spacing: -0.5px;
 }
@@ -3369,7 +3369,7 @@ body {
     content: '\f078';
     font-family: 'Font Awesome 6 Free';
     font-weight: 900;
-    color: #6500F5; /* Violet */
+    color: #6500F5; /* Flèche violette */
     font-size: 14px;
     margin-left: 6px;
     margin-top: 4px;
@@ -3388,7 +3388,7 @@ body {
     width: 48px !important;
     height: 48px !important;
     border-radius: 50% !important;
-    background-color: #F4F0FC !important; /* Violet clair */
+    background-color: #2B2D3A !important; /* 🆕 Fond gris foncé */
     margin: 0 !important;
     display: flex;
     align-items: center;
@@ -3404,7 +3404,7 @@ body {
     padding: 0;
 }
 #app-screen.v2-active .search-icon {
-    color: #000000 !important; /* Noir */
+    color: #FFFFFF !important; /* 🆕 Icône blanche */
     font-size: 20px !important;
     margin: 0 !important;
 }
@@ -3417,15 +3417,15 @@ body {
     order: 4;
     width: 48px !important;
     height: 48px !important;
-    background-color: #F4F0FC !important; /* Violet clair */
-    color: #000000 !important; /* Noir */
+    background-color: #2B2D3A !important; /* 🆕 Fond gris foncé */
+    color: #FFFFFF !important; /* 🆕 Icône blanche */
     border: none !important;
     box-shadow: none !important;
     border-radius: 50%;
 }
 #app-screen.v2-active .icon-btn .notif-dot {
     background-color: #F01858 !important;
-    border: 2px solid #F4F0FC !important;
+    border: 2px solid #2B2D3A !important; /* Bordure assortie au fond */
     top: 12px;
     right: 12px;
 }
