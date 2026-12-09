@@ -3310,12 +3310,12 @@ body {
 /* 🆕 STYLE DU NOM DANS L'INTERFACE V2 */
 .dashboard-v2 .v2-greeting-header {
     position: absolute;
-    top: 25px; /* Ajusté pour la nouvelle taille */
+    top: 25px; 
     left: 20px;
     color: #FFFFFF !important; /* Texte blanc bien visible sur fond bleu nuit */
-    font-size: 28px; /* 🆕 Augmenté de 18px à 28px */
-    font-weight: 800; /* 🆕 Plus gras pour un meilleur impact */
-    z-index: 15; /* Sous la bannière (qui est à 20) pour ne pas la bloquer */
+    font-size: 28px; 
+    font-weight: 600; /* 🆕 Réduit de 800 à 600 (semi-gras) */
+    z-index: 15; 
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
