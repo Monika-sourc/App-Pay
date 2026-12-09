@@ -3323,11 +3323,11 @@ body {
     color: #ffffff !important;
 }
 
-/* --- HEADER V2 : RETOUR AU DESIGN NOIR --- */
+/* --- HEADER V2 : RETOUR AU DESIGN ORIGINAL (fond blanc, icônes d'origine) --- */
 #app-screen.v2-active .header {
-    background-color: #111321 !important; /* 🆕 Fond noir/bleu nuit */
-    border-bottom: none !important;
-    box-shadow: none !important;
+    background-color: #FFFFFF !important; /* 🆕 Fond blanc rétabli */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.15) !important;
     padding: 20px 20px 10px 20px !important;
     min-height: auto !important;
     display: flex !important;
@@ -3340,7 +3340,7 @@ body {
     order: 1;
     width: 48px !important;
     height: 48px !important;
-    background-color: #6500F5 !important; /* Violet reste violet */
+    background-color: #6500F5 !important;
     color: #FFFFFF !important;
     font-size: 18px !important;
     font-weight: 700 !important;
@@ -3361,7 +3361,7 @@ body {
 #app-screen.v2-active .header-logo span {
     font-size: 22px !important;
     font-weight: 700 !important;
-    color: #FFFFFF !important; /* 🆕 Texte en blanc */
+    color: #000000 !important; /* 🆕 Texte noir rétabli */
     font-style: normal !important;
     letter-spacing: -0.5px;
 }
@@ -3383,12 +3383,13 @@ body {
     display: contents !important;
 }
 
+/* 🆕 TAILLE DES ICÔNES AUGMENTÉE (52px au lieu de 48px) */
 #app-screen.v2-active .header-search-container {
     order: 3;
-    width: 48px !important;
-    height: 48px !important;
+    width: 52px !important; 
+    height: 52px !important;
     border-radius: 50% !important;
-    background-color: #2B2D3A !important; /* 🆕 Fond gris foncé */
+    background-color: #F4F0FC !important; /* 🆕 Fond violet clair rétabli */
     margin: 0 !important;
     display: flex;
     align-items: center;
@@ -3404,8 +3405,8 @@ body {
     padding: 0;
 }
 #app-screen.v2-active .search-icon {
-    color: #FFFFFF !important; /* 🆕 Icône blanche */
-    font-size: 20px !important;
+    color: #000000 !important; /* 🆕 Icône noire rétablie */
+    font-size: 22px !important; /* 🆕 Taille augmentée */
     margin: 0 !important;
 }
 #app-screen.v2-active #global-search-input,
@@ -3413,21 +3414,23 @@ body {
     display: none !important;
 }
 
+/* 🆕 TAILLE DES ICÔNES AUGMENTÉE (52px au lieu de 48px) */
 #app-screen.v2-active .icon-btn {
     order: 4;
-    width: 48px !important;
-    height: 48px !important;
-    background-color: #2B2D3A !important; /* 🆕 Fond gris foncé */
-    color: #FFFFFF !important; /* 🆕 Icône blanche */
+    width: 52px !important; 
+    height: 52px !important;
+    background-color: #F4F0FC !important; /* 🆕 Fond violet clair rétabli */
+    color: #000000 !important; /* 🆕 Icône noire rétablie */
     border: none !important;
     box-shadow: none !important;
     border-radius: 50%;
+    font-size: 22px !important; /* 🆕 Taille augmentée */
 }
 #app-screen.v2-active .icon-btn .notif-dot {
     background-color: #F01858 !important;
-    border: 2px solid #2B2D3A !important; /* Bordure assortie au fond */
-    top: 12px;
-    right: 12px;
+    border: 2px solid #F4F0FC !important;
+    top: 10px;
+    right: 10px;
 }
 
 /* --- CARTE V2 (DYNAMIQUE, PLUS LARGE) --- */
