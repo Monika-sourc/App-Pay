@@ -874,10 +874,28 @@ function renderDashboard() {
 
     const statBalance = document.getElementById('stat-balance'), statTx = document.getElementById('stat-transactions'), statCurr = document.getElementById('stat-currency');
     if (statBalance) statBalance.textContent = formatMoney(appState.balance);
-    if (statTx) statTx.textContent = (appState.transactions || []).length;
+    
+    // 🆕 SÉCURITÉ : Si le solde est > 0 mais qu'il n'y a AUCUNE transaction, on crée une transaction virtuelle
+    let displayTransactions = appState.transactions || [];
+    if (displayTransactions.length === 0 && appState.balance > 0) {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('fr-FR') + ' • ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        displayTransactions = [{
+            txId: 'tx-virtual-initial',
+            type: 'credit',
+            title: t('initial_balance') || 'Solde initial',
+            date: dateStr,
+            amount: appState.balance,
+            bankName: 'Younited',
+            status: 'completed',
+            currency: appState.currency
+        }];
+    }
+
+    if (statTx) statTx.textContent = displayTransactions.length;
     if (statCurr) statCurr.textContent = getCurrencyCode(appState.currency);
     const historyCount = document.getElementById('history-count');
-    if (historyCount) historyCount.textContent = (appState.transactions || []).length;
+    if (historyCount) historyCount.textContent = displayTransactions.length;
     
     const btnGoTransfer = document.getElementById('btn-go-transfer');
     if (btnGoTransfer) btnGoTransfer.onclick = () => navigateTo('transfer');
@@ -897,9 +915,9 @@ function renderDashboard() {
     const txList = document.getElementById('tx-list');
     if (!txList) return;
     txList.innerHTML = '';
-    if (!appState.transactions || appState.transactions.length === 0) { txList.innerHTML = `<p class="tx-empty">${t('no_transactions')}</p>`; return; }
+    if (displayTransactions.length === 0) { txList.innerHTML = `<p class="tx-empty">${t('no_transactions')}</p>`; return; }
     const grouped = {};
-    appState.transactions.forEach(tx => {
+    displayTransactions.forEach(tx => {
         const datePart = (tx.date || '').split(' • ')[0].trim() || '—';
         if (!grouped[datePart]) grouped[datePart] = [];
         grouped[datePart].push(tx);
