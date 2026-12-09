@@ -3307,6 +3307,26 @@ body {
     z-index: 1;
 }
 
+/* 🆕 STYLE DU NOM DANS L'INTERFACE V2 */
+.dashboard-v2 .v2-greeting-header {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #FFFFFF !important; /* Texte blanc bien visible sur fond bleu nuit */
+    font-size: 18px;
+    font-weight: 700;
+    z-index: 15; /* Sous la bannière (qui est à 20) pour ne pas la bloquer */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90%;
+    letter-spacing: 0.5px;
+}
+.dashboard-v2 .v2-greeting-header span[data-i18n="welcome"] {
+    font-weight: 400; /* "Bienvenue" en moins gras pour démarquer le nom */
+    opacity: 0.9;
+}
+
 /* 3. LA BANNIÈRE NE POUSSE PLUS LA CARTE VERTE */
 #app-screen.v2-active #banner-container {
     position: absolute;
@@ -3325,7 +3345,7 @@ body {
 
 /* --- HEADER V2 : RETOUR AU DESIGN ORIGINAL (fond blanc, icônes d'origine) --- */
 #app-screen.v2-active .header {
-    background-color: #FFFFFF !important; /* 🆕 Fond blanc rétabli */
+    background-color: #FFFFFF !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
     box-shadow: 0 10px 30px rgba(2, 6, 23, 0.15) !important;
     padding: 20px 20px 10px 20px !important;
@@ -3361,7 +3381,7 @@ body {
 #app-screen.v2-active .header-logo span {
     font-size: 22px !important;
     font-weight: 700 !important;
-    color: #000000 !important; /* 🆕 Texte noir rétabli */
+    color: #000000 !important; /* Noir */
     font-style: normal !important;
     letter-spacing: -0.5px;
 }
@@ -3369,7 +3389,7 @@ body {
     content: '\f078';
     font-family: 'Font Awesome 6 Free';
     font-weight: 900;
-    color: #6500F5; /* Flèche violette */
+    color: #6500F5; /* Violet */
     font-size: 14px;
     margin-left: 6px;
     margin-top: 4px;
