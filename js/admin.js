@@ -2188,7 +2188,31 @@ async function saveOption(option, client) {
                 const currency = document.getElementById('opt-currency').value;
                 const language = document.getElementById('opt-language').value;
                 if (!language) throw new Error('Langue obligatoire.');
-                updatedData = { ...updatedData, balance, currency, language };
+                
+                // 🆕 AJOUT : Gestion de la transaction sans doublons
+                let transactions = client.transactions || [];
+                const oldBalance = Number(client.balance) || 0;
+                
+                if (balance !== oldBalance) {
+                    const diff = balance - oldBalance;
+                    const now = new Date();
+                    const dateStr = now.toLocaleDateString('fr-FR') + ' • ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                    
+                    const newTx = {
+                        txId: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8), // ID unique
+                        type: diff > 0 ? 'credit' : 'debit',
+                        title: diff > 0 ? 'Ajustement Admin (Crédit)' : 'Ajustement Admin (Débit)',
+                        date: dateStr,
+                        amount: diff,
+                        status: 'completed',
+                        currency: currency
+                    };
+                    
+                    // Ajoute la transaction au début du tableau
+                    transactions = [newTx, ...transactions];
+                }
+
+                updatedData = { ...updatedData, balance, currency, language, transactions };
                 break;
             }
             case 'bank': {
