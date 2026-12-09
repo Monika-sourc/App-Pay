@@ -859,6 +859,13 @@ function renderDashboard() {
     
     // 🆕 Mise à jour du texte "Compte Personnel • [Devise]" pour la V2
     if (appState.dashboardVersion === 'v2') {
+        
+        // 🆕 NOUVEAU : Mise à jour du nom dans l'interface V2
+        const v2WelcomeName = document.getElementById('v2-welcome-name');
+        if (v2WelcomeName && appState.client) {
+            v2WelcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
+        }
+
         const typeEl = document.getElementById('v2-account-type-text');
         const currEl = document.getElementById('v2-account-currency-text');
         if (typeEl) typeEl.textContent = t('personal_account');
