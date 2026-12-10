@@ -18,7 +18,7 @@ import { sendTransferSuccess, sendTransferFailed, sendPendingTransferNotificatio
 
 import { TRANSLATIONS } from './i18n/translations.js';
 import { BANNER_TRANSLATIONS } from './banner-translations.js';
-import { ACCOUNT_TRANSLATIONS } from './account-types.js'; // 🆕 Import des traductions de compte
+import { ACCOUNT_TRANSLATIONS } from './account-types.js';
 import { initBanners, processTransactionChanges, processQueue } from './banners.js';
 
 // Fusionner les traductions des balises dans le dictionnaire principal
@@ -47,7 +47,7 @@ const appState = {
     transactions: [],
     pendingTransfer: null,
     lang: 'fr',
-    dashboardVersion: 'v1', // 🆕 'v1' ou 'v2'
+    dashboardVersion: 'v1',
     unsubSnapshot: null
 };
 
@@ -55,7 +55,7 @@ const SESSION_KEY = 'apppay_session_v2';
 const DEVICE_ID_KEY = 'apppay_device_id';
 const ADMIN_ALERT_SENT_KEY = 'apppay_admin_alert_sent';
 
-let heartbeatInterval = null; // 🆕 Intervalle pour le statut En ligne
+let heartbeatInterval = null;
 
 // ============================================================
 // TRADUCTION
@@ -81,7 +81,7 @@ function applyLanguage() {
 }
 
 // ============================================================
-// 🆕 APPLICATION DE LA VERSION DU DASHBOARD (V1 ou V2)
+// APPLICATION DE LA VERSION DU DASHBOARD (V1 ou V2)
 // ============================================================
 function applyDashboardVersion() {
     const appScreen = document.getElementById('app-screen');
@@ -140,23 +140,20 @@ function applyClientColor(color) {
     document.documentElement.style.setProperty('--primary-color-dark', darkenColor(color, 15));
     document.documentElement.style.setProperty('--primary-color-soft', hexToRgba(color, 0.1));
 
-    // 🆕 GESTION DE LA COULEUR DE LA CARTE V2 (BALANCE CARD)
     const v2CardBg = appState.client?.v2CardColor || '#009F73';
-    let v2TextColor = '#FFFFFF'; // Par défaut, texte blanc sur fond vert
+    let v2TextColor = '#FFFFFF'; 
 
-    // Calcul de la luminance (YIQ) pour choisir texte noir ou blanc
     if (v2CardBg.startsWith('#') && v2CardBg.length === 7) {
         const hex = v2CardBg.replace('#', '');
         const r = parseInt(hex.substring(0, 2), 16);
         const g = parseInt(hex.substring(2, 4), 16);
         const b = parseInt(hex.substring(4, 6), 16);
         const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
-        v2TextColor = (yiq >= 128) ? '#111111' : '#FFFFFF'; // Si clair -> noir, si sombre -> blanc
+        v2TextColor = (yiq >= 128) ? '#111111' : '#FFFFFF'; 
     }
 
     document.documentElement.style.setProperty('--v2-card-bg', v2CardBg);
     document.documentElement.style.setProperty('--v2-card-text-color', v2TextColor);
-
 
     if (appState.client?.bigCardColor) {
         let bgColor = appState.client.bigCardColor;
@@ -521,7 +518,7 @@ function startRealtimeListener() {
             const oldColor = appState.client?.color;
             const oldV2Color = appState.client?.v2CardColor;
             const oldLang = appState.lang;
-            const oldDashVersion = appState.dashboardVersion; // 🆕
+            const oldDashVersion = appState.dashboardVersion; 
             
             appState.client = newData;
             appState.balance = Number(newData.balance) || 0;
@@ -529,19 +526,16 @@ function startRealtimeListener() {
             appState.transactions = newData.transactions || [];
             appState.lang = newData.language || 'fr';
             
-            // 🆕 Mise à jour de la version du dashboard si l'admin l'a changée
             const newDashVersion = newData.dashboardVersion === 'v2' ? 'v2' : 'v1';
             if (oldDashVersion !== newDashVersion) {
                 appState.dashboardVersion = newDashVersion;
                 applyDashboardVersion();
-                // Re-render de la vue dashboard si elle est active
                 const activeView = document.querySelector('#nav-links li.active');
                 if (activeView && activeView.dataset.view === 'dashboard') {
                     renderDashboard();
                 }
             }
             
-            // Mise à jour des couleurs si elles ont changé (y compris la V2)
             if (oldColor !== newData.color || oldV2Color !== newData.v2CardColor) {
                 applyClientColor(newData.color);
             }
@@ -562,6 +556,8 @@ function startRealtimeListener() {
                 
                 if (viewName === 'dashboard') {
                     renderDashboard();
+                } else if (viewName === 'full_history') {
+                    renderFullHistoryView(); // 🆕 Mise à jour temps réel de la page
                 } else if (viewName === 'card') {
                     renderCardView();
                 } else if (viewName === 'iban') {
@@ -615,7 +611,6 @@ async function loadClientFromFirestore() {
         appState.currency = client.currency || 'zł';
         appState.transactions = client.transactions || [];
         appState.lang = client.language || 'fr';
-        // 🆕 Version du dashboard choisie par l'admin
         appState.dashboardVersion = client.dashboardVersion === 'v2' ? 'v2' : 'v1';
         
         if (client.blocked === true) { 
@@ -648,9 +643,7 @@ async function loadClientFromFirestore() {
             appState.client.canViewIban = false;
         }
 
-        // Applique les couleurs (y compris la V2)
         applyClientColor(client.color);
-        // 🆕 Appliquer la version du dashboard
         applyDashboardVersion();
         
         const badgeText = document.getElementById('badge-text');
@@ -697,7 +690,6 @@ function handleLogin(event) {
 function loginSuccess(isFreshLogin = false) {
     const client = appState.client;
     showScreen('app-screen');
-    // 🆕 Appliquer la version du dashboard à l'écran d'application
     applyDashboardVersion();
     const initials = ((client.firstName || 'X')[0] + (client.lastName || 'X')[0]).toUpperCase();
     document.getElementById('header-avatar').textContent = initials;
@@ -771,7 +763,8 @@ const viewTemplates = {
     pending: 'tpl-success',
     card: 'tpl-card',
     iban: 'tpl-iban',
-    account: 'tpl-account'
+    account: 'tpl-account',
+    full_history: 'tpl-full-history' // 🆕 Nouvelle route ajoutée
 };
 
 function navigateTo(viewName, data = {}, addToHistory = true) {
@@ -799,7 +792,9 @@ function navigateTo(viewName, data = {}, addToHistory = true) {
             else li.classList.toggle('active', li.dataset.view === viewName);
         });
         applyLanguage();
+        
         if (viewName === 'dashboard') renderDashboard();
+        if (viewName === 'full_history') renderFullHistoryView(); // 🆕 Appel de la fonction
         if (viewName === 'transfer') renderTransferView();
         if (viewName === 'verification') renderVerificationView(data);
         if (viewName === 'progress') renderProgressView(data);
@@ -809,6 +804,7 @@ function navigateTo(viewName, data = {}, addToHistory = true) {
         if (viewName === 'card') renderCardView();
         if (viewName === 'iban') renderIbanView();
         if (viewName === 'account') renderAccountView();
+        
         container.scrollIntoView({ behavior: 'smooth', block: 'start' });
         hideLoader();
     }, 300);
@@ -848,7 +844,7 @@ window.handleBankLogoError = function (img) {
 };
 
 // ============================================================
-// VUE : DASHBOARD (fonctionne pour V1 et V2 — mêmes IDs)
+// VUE : DASHBOARD (V1 et V2)
 // ============================================================
 function renderDashboard() {
     const balanceEl = document.getElementById('balance-display');
@@ -857,10 +853,8 @@ function renderDashboard() {
     const welcomeName = document.getElementById('welcome-name');
     if (welcomeName && appState.client) welcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
     
-    // 🆕 Mise à jour du texte "Compte Personnel • [Devise]" pour la V2
     if (appState.dashboardVersion === 'v2') {
         
-        // 🆕 NOUVEAU : Mise à jour du nom dans l'interface V2
         const v2WelcomeName = document.getElementById('v2-welcome-name');
         if (v2WelcomeName && appState.client) {
             v2WelcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
@@ -934,7 +928,6 @@ function renderDashboard() {
             let statusLabel = t('completed');
             let amountColor = isDebit ? '#e02424' : '#00a04a';
             let statusColor = isDebit ? '#c0392b' : '#00a04a';
-            // Opacité augmentée de 0.06 à 0.15 pour que la couleur soit bien visible
             let bgColor = isDebit ? 'rgba(224, 36, 36, 0.15)' : 'rgba(0, 200, 83, 0.15)';
             
             if (isPending) { txLabel = t('transfer_pending'); statusLabel = t('pending_status'); amountColor = '#d97706'; statusColor = '#d97706'; bgColor = 'rgba(245, 158, 11, 0.15)'; }
@@ -945,14 +938,12 @@ function renderDashboard() {
             const item = document.createElement('div');
             item.className = 'transaction-item';
 
-            // 🆕 RENDU SPÉCIFIQUE POUR L'INTERFACE 2 (V2)
             if (appState.dashboardVersion === 'v2') {
                 let iconHtml = buildTransactionIcon(tx);
                 if (tx.title && tx.title.toLowerCase().includes('carte')) {
                     iconHtml = `<div class="tx-icon"><i class="fa-solid fa-credit-card"></i></div>`;
                 }
                 
-                // On applique le fond unique et coloré
                 item.style.background = bgColor;
                 
                 item.innerHTML = `
@@ -971,10 +962,7 @@ function renderDashboard() {
                         <div class="tx-status" style="color: ${statusColor};">${statusLabel}</div>
                     </div>
                 `;
-            } 
-            // RENDU ORIGINAL POUR L'INTERFACE 1 (V1)
-            else {
-                // On applique le fond unique et coloré
+            } else {
                 item.style.background = bgColor;
                 item.innerHTML = `
                     <div class="transaction-left">${buildTransactionIcon(tx)}
@@ -991,7 +979,6 @@ function renderDashboard() {
         });
     });
 
-    // 🆕 Initialisation des boutons spécifiques à la V2
     if (appState.dashboardVersion === 'v2') {
         const btnMore = document.getElementById('btn-go-more');
         if (btnMore) {
@@ -999,9 +986,9 @@ function renderDashboard() {
         }
         const btnSeeAll = document.querySelector('.v2-history-see-all');
         if (btnSeeAll) {
-            btnSeeAll.onclick = () => showToast('Toutes les transactions', 'info');
+            // 🆕 Redirection vers la nouvelle page "Voir tout"
+            btnSeeAll.onclick = () => navigateTo('full_history'); 
         }
-        // Bouton œil pour masquer le solde
         const eyeIcon = document.querySelector('.v2-balance-label i');
         if (eyeIcon) {
             eyeIcon.onclick = () => {
@@ -1023,6 +1010,91 @@ function renderDashboard() {
 
     processTransactionChanges(appState.transactions, appState.client);
     processQueue();
+}
+
+// 🆕 FONCTION : PAGE DE TOUTES LES TRANSACTIONS
+function renderFullHistoryView() {
+    const txList = document.getElementById('full-tx-list');
+    if (!txList) return;
+    
+    let displayTransactions = appState.transactions || [];
+    if (displayTransactions.length === 0 && appState.balance > 0) {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('fr-FR') + ' • ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        displayTransactions = [{
+            txId: 'tx-virtual-initial',
+            type: 'credit',
+            title: t('initial_balance') || 'Solde initial',
+            date: dateStr,
+            amount: appState.balance,
+            bankName: 'Younited',
+            status: 'completed',
+            currency: appState.currency
+        }];
+    }
+
+    txList.innerHTML = '';
+    if (displayTransactions.length === 0) { 
+        txList.innerHTML = `<p class="tx-empty">${t('no_transactions')}</p>`; 
+        return; 
+    }
+
+    const grouped = {};
+    displayTransactions.forEach(tx => {
+        const datePart = (tx.date || '').split(' • ')[0].trim() || '—';
+        if (!grouped[datePart]) grouped[datePart] = [];
+        grouped[datePart].push(tx);
+    });
+
+    Object.entries(grouped).forEach(([datePart, txs]) => {
+        const separator = document.createElement('div');
+        separator.className = 'history-date-separator';
+        separator.textContent = getDateGroupLabel(datePart + ' • 00:00', appState.lang);
+        txList.appendChild(separator);
+        
+        txs.forEach(tx => {
+            const isDebit = tx.amount < 0, isPending = tx.status === 'pending', isCancelled = tx.status === 'cancelled', isFailed = tx.status === 'failed';
+            const timePart = (tx.date || '').split(' • ')[1] || '';
+            let txLabel = isDebit ? t('transfer_sent') : t('transfer_received');
+            let statusLabel = t('completed');
+            let amountColor = isDebit ? '#e02424' : '#00a04a';
+            let statusColor = isDebit ? '#c0392b' : '#00a04a';
+            let bgColor = isDebit ? 'rgba(224, 36, 36, 0.15)' : 'rgba(0, 200, 83, 0.15)';
+            
+            if (isPending) { txLabel = t('transfer_pending'); statusLabel = t('pending_status'); amountColor = '#d97706'; statusColor = '#d97706'; bgColor = 'rgba(245, 158, 11, 0.15)'; }
+            else if (isCancelled) { txLabel = t('transfer_cancelled'); statusLabel = t('cancelled_status'); amountColor = '#3b82f6'; statusColor = '#3b82f6'; bgColor = 'rgba(59, 130, 246, 0.15)'; }
+            else if (isFailed) { txLabel = t('transfer_failed'); statusLabel = t('failed_status'); amountColor = '#e02424'; statusColor = '#e02424'; bgColor = 'rgba(239, 68, 68, 0.15)'; }
+            
+            const displaySubtitle = tx.bankName || tx.title || '';
+            const item = document.createElement('div');
+            item.className = 'transaction-item';
+            item.style.background = bgColor;
+            
+            let iconHtml = buildTransactionIcon(tx);
+            if (tx.title && tx.title.toLowerCase().includes('carte')) {
+                iconHtml = `<div class="tx-icon"><i class="fa-solid fa-credit-card"></i></div>`;
+            }
+            
+            item.innerHTML = `
+                <div class="transaction-left">
+                    ${iconHtml}
+                    <div class="tx-details">
+                        <h4>${txLabel}</h4>
+                        <p>${displaySubtitle}</p>
+                        <span class="tx-time">${timePart}</span>
+                    </div>
+                </div>
+                <div class="tx-right">
+                    <div class="tx-amount" style="color: ${amountColor};">
+                        ${isDebit ? '−' : '+'}${formatMoney(Math.abs(tx.amount))}
+                    </div>
+                    <div class="tx-status" style="color: ${statusColor};">${statusLabel}</div>
+                </div>
+            `;
+            item.addEventListener('click', () => openReceipt(tx));
+            txList.appendChild(item);
+        });
+    });
 }
 
 // ============================================================
@@ -1460,7 +1532,7 @@ window.openReceipt = function(tx) {
     if (isDebit && iban) { ibanRow.style.display = 'flex'; ibanEl.textContent = iban; }
     else ibanRow.style.display = 'none';
     const amountEl = document.getElementById('rcpt-amount');
-    amountEl.textContent = (isDebit ? '-' : '+') + formatMoney(Math.abs(tx.amount)); // 🆕 Utilise la devise actuelle
+    amountEl.textContent = (isDebit ? '-' : '+') + formatMoney(Math.abs(tx.amount));
     let amountColor = '#e02424', statusColor = '#00a04a', statusKey = 'completed';
     if (isPending) { amountColor = '#d97706'; statusColor = '#d97706'; statusKey = 'pending_status'; }
     else if (isCancelled) { amountColor = '#3b82f6'; statusColor = '#3b82f6'; statusKey = 'cancelled_status'; }
@@ -1546,7 +1618,7 @@ function performSearch(query) {
                     type: 'transaction',
                     tx: tx,
                     title: tx.title || t('transfer_sent'),
-                    subtitle: `${tx.bankName || ''} • ${formatMoney(tx.amount)}`, // 🆕 Utilise la devise actuelle
+                    subtitle: `${tx.bankName || ''} • ${formatMoney(tx.amount)}`,
                     icon: tx.amount < 0 ? 'fa-arrow-up' : 'fa-arrow-down'
                 });
             }
@@ -1625,7 +1697,6 @@ function initGlobalSearch() {
     const input = document.getElementById('global-search-input');
     const clearBtn = document.getElementById('search-clear-btn');
     
-    // 🆕 Gestion du clic sur le bouton de recherche en mode V2
     const searchContainer = document.querySelector('.header-search-container');
     if (searchContainer) {
         searchContainer.addEventListener('click', (e) => {
