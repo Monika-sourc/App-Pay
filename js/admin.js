@@ -1621,14 +1621,14 @@ function renderOptionCard(option, client) {
         case 'account':
             headerIcon = 'fa-wallet';
             headerTitle = 'Compte bancaire';
-            headerSubtitle = 'Solde, devise et langue d\'affichage';
+            headerSubtitle = 'Devise et langue d\'affichage';
             bodyHtml = `
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Solde actuel</label>
-                        <div class="input-with-addon">
-                            <input type="number" id="opt-balance" step="0.01" min="0" value="${Number(client.balance || 0).toFixed(2)}">
-                            <div class="input-addon">${client.currency || 'zł'}</div>
+                        <label>Solde actuel <span style="font-size:12px; color:#888; font-weight:normal;">(non modifiable)</span></label>
+                        <div class="input-with-addon" style="background-color: #f8f9fa;">
+                            <input type="number" id="opt-balance" step="0.01" min="0" value="${Number(client.balance || 0).toFixed(2)}" readonly style="background-color: #f8f9fa; cursor: not-allowed; color: #64748b; font-weight: 600;">
+                            <div class="input-addon" style="background-color: #e2e8f0; color: #64748b;">${client.currency || 'zł'}</div>
                         </div>
                     </div>
                     <div class="form-group">
