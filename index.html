@@ -390,6 +390,19 @@
     </div>
 </template>
 
+<!-- 🆕 TEMPLATE : HISTORIQUE COMPLET -->
+<template id="tpl-full-history">
+    <div class="dashboard-body dashboard-v2 full-history-page">
+        <div class="full-history-header">
+            <button class="btn-back" onclick="navigateTo('dashboard')">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <h1 class="welcome-title" style="color: #111321 !important; font-size: 22px; margin: 0; font-weight: 700;">Toutes les transactions</h1>
+        </div>
+        <div class="v2-history-list" id="full-tx-list"></div>
+    </div>
+</template>
+
 <template id="tpl-transfer">
     <div class="dashboard-body">
         <h1 class="welcome-title" data-i18n="make_transfer">Effectuer un virement</h1>
