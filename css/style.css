@@ -3662,7 +3662,7 @@ body {
     align-items: center;
     padding: 16px;
     /* Le fond est appliqué par le JS */
-    border-radius: 16px;
+    border-radius: 10px; /* 🆕 Réduit de 16px à 10px pour être un peu plus rectangulaire */
     margin-bottom: 10px;
     border: none;
     box-shadow: 0 2px 10px rgba(0,0,0,0.02);
@@ -3852,16 +3852,14 @@ body {
    🆕 PAGE : HISTORIQUE COMPLET (VOIR TOUT) - VERSION PROPRE
    ============================================================ */
 .standalone-history-page {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
     background-color: #f8f9fa;
-    z-index: 2000;
+    border-radius: 20px;
+    margin: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
-    animation: slideUpFade 0.3s ease;
+    overflow: hidden;
+    /* Suppression de position fixed, top, left, height, z-index pour une hauteur fluide */
 }
 
 .standalone-history-header {
@@ -3871,8 +3869,6 @@ body {
     justify-content: space-between;
     align-items: center;
     color: #ffffff;
-    border-radius: 20px 20px 0 0;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
 .standalone-history-header h2 {
@@ -3904,10 +3900,8 @@ body {
 }
 
 .standalone-history-body {
-    flex: 1;
-    overflow-y: auto;
     padding: 20px 15px;
-    background-color: #f8f9fa;
+    /* Suppression de flex: 1 et overflow-y pour que la page prenne juste la place nécessaire */
 }
 
 .standalone-history-list {
@@ -3928,9 +3922,9 @@ body {
 }
 
 .standalone-history-list .transaction-item {
-    background-color: #ffffff !important;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
+    /* background-color: #ffffff !important; SUPPRIMÉ pour laisser le JS appliquer la couleur */
+    border: none;
+    border-radius: 10px;
     padding: 16px;
     margin-bottom: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.02);
