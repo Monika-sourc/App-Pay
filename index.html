@@ -390,16 +390,18 @@
     </div>
 </template>
 
-<!-- 🆕 TEMPLATE : HISTORIQUE COMPLET -->
+<!-- 🆕 TEMPLATE : HISTORIQUE COMPLET (MODIFIÉ) -->
 <template id="tpl-full-history">
-    <div class="dashboard-body dashboard-v2 full-history-page">
-        <div class="full-history-header">
-            <button class="btn-back" onclick="navigateTo('dashboard')">
-                <i class="fa-solid fa-arrow-left"></i>
+    <div class="standalone-history-page">
+        <div class="standalone-history-header">
+            <h2 data-i18n="transactions_history">Historique des transactions</h2>
+            <button class="standalone-history-close" onclick="navigateTo('dashboard')">
+                <i class="fa-solid fa-xmark"></i>
             </button>
-            <h1 class="welcome-title" style="color: #111321 !important; font-size: 22px; margin: 0; font-weight: 700;">Toutes les transactions</h1>
         </div>
-        <div class="v2-history-list" id="full-tx-list"></div>
+        <div class="standalone-history-body">
+            <div class="standalone-history-list" id="full-tx-list"></div>
+        </div>
     </div>
 </template>
 
