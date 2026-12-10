@@ -3312,9 +3312,9 @@ body {
     position: absolute;
     top: 25px; 
     left: 20px;
-    color: #FFFFFF !important; /* Texte blanc bien visible sur fond bleu nuit */
+    color: #FFFFFF !important; 
     font-size: 28px; 
-    font-weight: 600; /* 🆕 Réduit de 800 à 600 (semi-gras) */
+    font-weight: 600; 
     z-index: 15; 
     white-space: nowrap;
     overflow: hidden;
@@ -3323,7 +3323,7 @@ body {
     letter-spacing: 0.5px;
 }
 .dashboard-v2 .v2-greeting-header span[data-i18n="welcome"] {
-    font-weight: 400; /* "Bienvenue" en moins gras pour démarquer le nom */
+    font-weight: 400; 
     opacity: 0.9;
 }
 
@@ -3381,7 +3381,7 @@ body {
 #app-screen.v2-active .header-logo span {
     font-size: 22px !important;
     font-weight: 700 !important;
-    color: #000000 !important; /* Noir */
+    color: #000000 !important; 
     font-style: normal !important;
     letter-spacing: -0.5px;
 }
@@ -3389,7 +3389,7 @@ body {
     content: '\f078';
     font-family: 'Font Awesome 6 Free';
     font-weight: 900;
-    color: #6500F5; /* Violet */
+    color: #6500F5; 
     font-size: 14px;
     margin-left: 6px;
     margin-top: 4px;
@@ -3409,7 +3409,7 @@ body {
     width: 52px !important; 
     height: 52px !important;
     border-radius: 50% !important;
-    background-color: #F4F0FC !important; /* Fond violet clair rétabli */
+    background-color: #F4F0FC !important; 
     margin: 0 !important;
     display: flex;
     align-items: center;
@@ -3425,8 +3425,8 @@ body {
     padding: 0;
 }
 #app-screen.v2-active .search-icon {
-    color: #000000 !important; /* Icône noire rétablie */
-    font-size: 22px !important; /* Taille augmentée */
+    color: #000000 !important; 
+    font-size: 22px !important; 
     margin: 0 !important;
 }
 #app-screen.v2-active #global-search-input,
@@ -3439,12 +3439,12 @@ body {
     order: 4;
     width: 52px !important; 
     height: 52px !important;
-    background-color: #F4F0FC !important; /* Fond violet clair rétabli */
-    color: #000000 !important; /* Icône noire rétablie */
+    background-color: #F4F0FC !important; 
+    color: #000000 !important; 
     border: none !important;
     box-shadow: none !important;
     border-radius: 50%;
-    font-size: 22px !important; /* Taille augmentée */
+    font-size: 22px !important; 
 }
 #app-screen.v2-active .icon-btn .notif-dot {
     background-color: #F01858 !important;
@@ -3455,12 +3455,11 @@ body {
 
 /* --- CARTE V2 (DYNAMIQUE, PLUS LARGE) --- */
 .dashboard-v2 .v2-balance-section {
-    background: var(--v2-card-bg) !important; /* Utilise la variable injectée par JS */
+    background: var(--v2-card-bg) !important; 
     border-radius: 16px; 
     padding: 30px 20px 20px 20px; 
-    /* Marges latérales réduites à 0 pour élargir la carte */
     margin: 95px 0px 50px 0px; 
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 0, 0, 0.15); /* Ombre neutre pour s'adapter à toutes les couleurs */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 0, 0, 0.15); 
     position: relative;
     z-index: 2;
     display: flex;
@@ -3472,7 +3471,7 @@ body {
 .dashboard-v2 .v2-account-type-label {
     font-size: 18px;
     font-weight: 700; 
-    color: var(--v2-card-text-color) !important; /* Variable */
+    color: var(--v2-card-text-color) !important; 
     margin-bottom: 10px;
     text-align: center;
     letter-spacing: 0.5px;
@@ -3482,7 +3481,7 @@ body {
 .dashboard-v2 .v2-balance-amount {
     font-size: 60px; 
     font-weight: 700; 
-    color: var(--v2-card-text-color) !important; /* Variable */
+    color: var(--v2-card-text-color) !important; 
     line-height: 1.1;
     letter-spacing: -1px;
     text-align: center;
@@ -3493,7 +3492,7 @@ body {
 .dashboard-v2 .v2-balance-amount .balance-curr {
     font-size: 32px; 
     font-weight: 600; 
-    color: var(--v2-card-text-color) !important; /* Variable */
+    color: var(--v2-card-text-color) !important; 
 }
 
 .dashboard-v2 .v2-balance-label {
@@ -3503,21 +3502,21 @@ body {
     gap: 8px;
     font-size: 20px; 
     font-weight: 600;
-    color: var(--v2-card-text-color) !important; /* Variable */
+    color: var(--v2-card-text-color) !important; 
     white-space: nowrap;
     margin-bottom: 25px; 
 }
 .dashboard-v2 .v2-balance-label i {
     font-size: 20px; 
     cursor: pointer;
-    color: var(--v2-card-text-color) !important; /* Variable */
+    color: var(--v2-card-text-color) !important; 
 }
 
 /* --- CARTE IBAN INTÉGRÉE --- */
 .dashboard-v2 .v2-iban-integrated {
     display: flex;
     align-items: center;
-    background: #FFFFFF !important; /* Reste blanc pour contraster avec la couleur principale */
+    background: #FFFFFF !important; 
     border-radius: 6px; 
     padding: 16px 20px;
     width: 100%; 
@@ -3528,7 +3527,7 @@ body {
 }
 .dashboard-v2 .v2-iban-icon {
     font-size: 32px; 
-    color: var(--v2-card-bg) !important; /* L'icône prend la couleur de la carte principale */
+    color: var(--v2-card-bg) !important; 
     flex-shrink: 0;
 }
 .dashboard-v2 .v2-iban-info {
@@ -3541,13 +3540,13 @@ body {
 .dashboard-v2 .v2-iban-label {
     font-size: 16px; 
     font-weight: 600;
-    color: #111321 !important; /* Texte noir sur fond blanc */
+    color: #111321 !important; 
     white-space: nowrap;
 }
 .dashboard-v2 .v2-iban-value {
     font-size: 16px; 
     font-weight: 600;
-    color: #111321 !important; /* Texte noir sur fond blanc */
+    color: #111321 !important; 
     letter-spacing: 0.5px;
     font-family: 'Titillium Web', sans-serif; 
     white-space: nowrap; 
@@ -3557,7 +3556,7 @@ body {
 .dashboard-v2 .v2-iban-copy {
     background: transparent;
     border: none;
-    color: var(--v2-card-bg) !important; /* L'icône prend la couleur de la carte principale */
+    color: var(--v2-card-bg) !important; 
     font-size: 22px; 
     cursor: pointer;
     padding: 5px;
@@ -3595,8 +3594,8 @@ body {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background-color: #009F73 !important; /* Vert fixe */
-    color: #FFFFFF !important; /* Blanc fixe */
+    background-color: #009F73 !important; 
+    color: #FFFFFF !important; 
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3642,8 +3641,8 @@ body {
 
 /* Bouton "Voir tout" avec fond bleu fort et texte blanc */
 .dashboard-v2 .v2-history-see-all {
-    background: #1d4ed8 !important; /* Fond bleu fort */
-    color: #FFFFFF !important; /* Texte blanc */
+    background: #1d4ed8 !important; 
+    color: #FFFFFF !important; 
     padding: 6px 14px;
     border-radius: 20px;
     font-size: 16px; 
@@ -3763,7 +3762,7 @@ body {
 
 /* --- BARRE DE NAVIGATION V2 (Fond Bleu Nuit) --- */
 #app-screen.v2-active .bottom-nav {
-    background-color: #111321 !important; /* Bleu nuit très foncé */
+    background-color: #111321 !important; 
     border-radius: 24px !important;
     border: none !important;
     box-shadow: 0 10px 30px rgba(0,0,0,0.3) !important;
@@ -3775,7 +3774,7 @@ body {
 /* COULEUR BLANCHE POUR LES BOUTONS INACTIFS */
 #app-screen.v2-active .nav-links li {
     background-color: transparent !important;
-    color: #FFFFFF !important; /* Blanc */
+    color: #FFFFFF !important; 
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3786,24 +3785,24 @@ body {
 }
 
 #app-screen.v2-active .nav-links li i {
-    color: #FFFFFF !important; /* Blanc */
+    color: #FFFFFF !important; 
     font-size: 26px !important; 
 }
 
 #app-screen.v2-active .nav-links li span {
     font-size: 16px !important; 
     font-weight: 700 !important;
-    color: #FFFFFF !important; /* Blanc */
+    color: #FFFFFF !important; 
     white-space: nowrap;
 }
 
 /* BOUTON ACTIF : Utilise la couleur de la page admin */
 #app-screen.v2-active .nav-links li.active {
-    background-color: rgba(255, 255, 255, 0.1) !important; /* Fond clair pour démarquer */
+    background-color: rgba(255, 255, 255, 0.1) !important; 
 }
 #app-screen.v2-active .nav-links li.active i,
 #app-screen.v2-active .nav-links li.active span {
-    color: var(--primary-color) !important; /* Couleur du thème admin */
+    color: var(--primary-color) !important; 
 }
 
 #app-screen.v2-active .nav-links li.active::after {
@@ -3848,3 +3847,40 @@ body {
 }
 
 #transfer-form .btn-continue { font-size: 19px; white-space: nowrap; }
+
+/* ============================================================
+   🆕 PAGE : HISTORIQUE COMPLET (VOIR TOUT)
+   ============================================================ */
+.full-history-page {
+    padding-top: 15px;
+    background-color: transparent !important;
+}
+
+.full-history-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 0 5px;
+}
+
+.full-history-header .btn-back {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 1px solid #E8EAEE;
+    color: #111321;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.full-history-header .btn-back:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
