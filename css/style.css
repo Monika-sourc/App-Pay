@@ -3589,19 +3589,19 @@ body {
     transform: scale(0.95);
 }
 
-/* ICÔNES DU MILIEU : FOND VERT ET SYMBOLES BLANCS */
+/* ICÔNES DU MILIEU : FOND GRIS FONCÉ (NOIR LÉGER) ET SYMBOLES BLANCS */
 .dashboard-v2 .v2-action-icon {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background-color: #009F73 !important; 
+    background-color: #333333 !important; /* 🆕 Changé de vert à gris foncé */
     color: #FFFFFF !important; 
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 24px; 
     flex-shrink: 0;
-    box-shadow: 0 4px 15px rgba(0,159,115,0.3);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25); /* 🆕 Ombre adaptée */
 }
 
 .dashboard-v2 .v2-action-title {
@@ -3687,7 +3687,7 @@ body {
     height: 52px !important;
     border-radius: 50% !important;
     background-color: #F4F0FC !important;
-    color: #009F73 !important;
+    color: #333333 !important; /* 🆕 Icônes intérieures passées en gris foncé pour suivre la logique */
     display: flex;
     align-items: center;
     justify-content: center;
