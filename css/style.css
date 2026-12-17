@@ -3568,12 +3568,13 @@ body {
 }
 
 /* --- BOUTONS D'ACTION (Sur fond ivoire) --- */
+/* 🆕 ESPACE AJOUTÉ SOUS LES 3 BOUTONS (margin-bottom 40px → 70px) */
 .dashboard-v2 .v2-actions-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
-    margin-bottom: 40px; 
+    margin-bottom: 70px; /* 🆕 Espace ajouté entre les 3 boutons et l'historique */
     padding: 0 15px;
 }
 
