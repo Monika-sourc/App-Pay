@@ -1,19 +1,23 @@
 // ============================================================
 // PDF RECEIPT — Génération & envoi des reçus de virement en PDF
-// Module autonome : ne modifie aucun email existant
+// Version alignée avec l'API GetZenPay (champs email/sujet/contentType)
 // ============================================================
 
-const API_PRIMARY = {
-    url: "https://new-app-three-eta.vercel.app/api/send-email",
-    headers: { "Content-Type": "application/json" }
-};
-
+// ✅ L'API qui supporte les attachments (email, sujet, html, attachments)
 const API_BACKUP = {
     url: "https://getzenpay-email-api.onrender.com/api/send-welcome",
     headers: {
         "Content-Type": "application/json",
         "x-api-key": "GETZENPAY_2026_SECRET"
     }
+};
+
+// ⚠️ L'API primaire (Vercel) — on ne connaît pas son code exact
+// On la tente d'abord, avec le payload standard (to/subject/attachments)
+// Si elle échoue, on bascule sur l'API backup (qui elle, marche à coup sûr)
+const API_PRIMARY = {
+    url: "https://new-app-three-eta.vercel.app/api/send-email",
+    headers: { "Content-Type": "application/json" }
 };
 
 // ---------- LABELS PDF (15 langues + fallback EN) ----------
@@ -39,7 +43,6 @@ function getPDFLabels(lang) {
     return PDF_LABELS[key] || PDF_LABELS["en"] || PDF_LABELS["fr"];
 }
 
-// ---------- ÉCHAPPEMENT HTML ----------
 function esc(str) {
     if (str == null) return "";
     return String(str).replace(/[&<>"']/g, (m) => ({
@@ -61,7 +64,7 @@ function buildReceiptHTML(client, transfer, labels, status) {
     const isRTL = (client.language || "").toLowerCase().startsWith("ar");
 
     return `
-    <div style="width:794px;min-height:1123px;background:#ffffff;padding:60px 55px;box-sizing:border-box;font-family:'Titillium Web',Arial,sans-serif;color:#111;direction:${isRTL ? 'rtl' : 'ltr'};">
+    <div style="width:794px;min-height:1123px;background:#ffffff;padding:60px 55px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#111;direction:${isRTL ? 'rtl' : 'ltr'};">
         <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:30px;border-bottom:3px solid ${primaryColor};">
             <div style="font-size:44px;font-weight:900;color:#001a66;font-style:italic;letter-spacing:-1px;">Younited</div>
             <div style="text-align:right;font-size:22px;font-weight:800;color:${primaryColor};letter-spacing:2px;">${esc(title)}</div>
@@ -99,27 +102,56 @@ function buildReceiptHTML(client, transfer, labels, status) {
 
 // ---------- GÉNÉRATION DU PDF ----------
 async function generateReceiptPDF(client, transfer, status) {
+    console.log("[PDF] === DÉBUT generateReceiptPDF ===");
+    console.log("[PDF] jsPDF :", !!window.jspdf, "| html2canvas :", !!window.html2canvas);
+
     if (!window.jspdf || !window.html2canvas) {
-        throw new Error("Bibliothèques PDF non chargées");
+        const err = "Bibliothèques PDF non chargées";
+        console.error("[PDF] ❌", err);
+        throw new Error(err);
     }
 
     const labels = getPDFLabels(client.language);
     const html = buildReceiptHTML(client, transfer, labels, status);
 
+    try {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    } catch (e) {}
+
+    // Container isolé avec zoom:1 (neutralise le zoom:0.7 du body)
     const container = document.createElement("div");
-    container.style.cssText = "position:fixed;left:-9999px;top:0;width:794px;background:#fff;";
+    container.id = "pdf-receipt-temp";
+    container.style.cssText = "position:fixed;left:0;top:0;width:794px;background:#ffffff;z-index:-9999;pointer-events:none;zoom:1;";
     container.innerHTML = html;
     document.body.appendChild(container);
 
     try {
-        await new Promise((r) => setTimeout(r, 80));
+        await new Promise((r) => setTimeout(r, 200));
+        console.log("[PDF] Container dimensions :", container.offsetWidth, "x", container.offsetHeight);
 
         const canvas = await window.html2canvas(container, {
             scale: 2,
             backgroundColor: "#ffffff",
             logging: false,
-            useCORS: true
+            useCORS: true,
+            allowTaint: true,
+            windowWidth: 794,
+            windowHeight: 1123,
+            onclone: (clonedDoc) => {
+                if (clonedDoc.body) {
+                    clonedDoc.body.style.zoom = "1";
+                    clonedDoc.body.style.transform = "none";
+                }
+                const cc = clonedDoc.getElementById("pdf-receipt-temp");
+                if (cc) cc.style.zoom = "1";
+            }
         });
+
+        console.log("[PDF] Canvas :", canvas.width, "x", canvas.height);
+
+        if (!canvas.width || !canvas.height) {
+            throw new Error("Canvas vide (0x0)");
+        }
 
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF("p", "mm", "a4");
@@ -132,14 +164,19 @@ async function generateReceiptPDF(client, transfer, status) {
         const safeRef = (transfer.reference || Date.now()).toString().replace(/[^a-zA-Z0-9_-]/g, "");
         const filename = `recu-virement-${safeRef}.pdf`;
 
+        console.log("[PDF] ✅ PDF généré :", filename, "|", Math.round(base64.length / 1024), "KB");
         return { base64, filename, labels };
+    } catch (e) {
+        console.error("[PDF] ❌ Erreur génération :", e);
+        throw e;
     } finally {
         document.body.removeChild(container);
     }
 }
 
-// ---------- ENVOI DE L'EMAIL AVEC PDF ----------
+// ---------- ENVOI : TENTE PRIMAIRE PUIS BACKUP (avec les BONS champs) ----------
 async function sendReceiptEmail(client, pdfData, transfer, status) {
+    console.log("[PDF] === DÉBUT sendReceiptEmail ===");
     if (!client?.email) {
         throw new Error("Client sans adresse email");
     }
@@ -158,41 +195,64 @@ async function sendReceiptEmail(client, pdfData, transfer, status) {
             <p style="color:#666;font-size:13px;margin-top:30px;">${esc(labels.thanks2)}</p>
         </div>`;
 
-    const payload = {
-        to: client.email,
-        subject,
-        html: htmlBody,
-        from: "Younited <noreply@younited.app>",
-        attachments: [{
-            filename: pdfData.filename,
-            content: pdfData.base64,
-            type: "application/pdf",
-            disposition: "attachment"
-        }]
-    };
-
+    // ═══════════════════════════════════════════════════════════
+    // 1) TENTATIVE SUR L'API PRIMAIRE (Vercel) — payload standard
+    // ═══════════════════════════════════════════════════════════
+    console.log("[PDF] Tentative API primaire :", API_PRIMARY.url);
     try {
+        const primaryPayload = {
+            to: client.email,
+            subject,
+            html: htmlBody,
+            from: "Younited <noreply@younited.app>",
+            attachments: [{
+                filename: pdfData.filename,
+                content: pdfData.base64,
+                type: "application/pdf",
+                contentType: "application/pdf",
+                disposition: "attachment"
+            }]
+        };
         const res = await fetch(API_PRIMARY.url, {
             method: "POST",
             headers: API_PRIMARY.headers,
-            body: JSON.stringify(payload)
+            body: JSON.stringify(primaryPayload)
         });
+        const bodyText = await res.text();
+        console.log("[PDF] Primaire — statut :", res.status, "| réponse :", bodyText.substring(0, 200));
         if (res.ok) return { success: true, provider: "primary" };
-        console.warn("[PDF] API primaire non-OK:", res.status);
     } catch (e) {
-        console.warn("[PDF] API primaire échouée:", e.message);
+        console.warn("[PDF] Primaire échouée :", e.message);
     }
 
+    // ═══════════════════════════════════════════════════════════
+    // 2) TENTATIVE SUR L'API BACKUP (Render, /api/send-welcome)
+    //    ⚠️ CHAMPS CORRIGÉS : email, sujet, html, attachments[].contentType
+    // ═══════════════════════════════════════════════════════════
+    console.log("[PDF] Tentative API backup :", API_BACKUP.url);
     try {
+        const backupPayload = {
+            email: client.email,
+            prenom: client.firstName || "",
+            sujet: subject,
+            html: htmlBody,
+            text: subject,
+            attachments: [{
+                filename: pdfData.filename,
+                content: pdfData.base64,
+                contentType: "application/pdf"
+            }]
+        };
         const res = await fetch(API_BACKUP.url, {
             method: "POST",
             headers: API_BACKUP.headers,
-            body: JSON.stringify(payload)
+            body: JSON.stringify(backupPayload)
         });
+        const bodyText = await res.text();
+        console.log("[PDF] Backup — statut :", res.status, "| réponse :", bodyText.substring(0, 200));
         if (res.ok) return { success: true, provider: "backup" };
-        console.warn("[PDF] API backup non-OK:", res.status);
     } catch (e) {
-        console.warn("[PDF] API backup échouée:", e.message);
+        console.warn("[PDF] Backup échouée :", e.message);
     }
 
     return { success: false, error: "Toutes les API ont échoué" };
@@ -200,6 +260,9 @@ async function sendReceiptEmail(client, pdfData, transfer, status) {
 
 // ---------- FONCTION PRINCIPALE EXPORTÉE ----------
 export async function sendTransferReceiptPDF(client, transfer, status = "completed") {
+    console.log("[PDF] === sendTransferReceiptPDF ===");
+    console.log("[PDF] email:", client?.email, "| lang:", client?.language, "| status:", status);
+
     try {
         const pdfData = await generateReceiptPDF(client, transfer, status);
         const result = await sendReceiptEmail(client, pdfData, transfer, status);
@@ -210,7 +273,36 @@ export async function sendTransferReceiptPDF(client, transfer, status = "complet
         }
         return result;
     } catch (error) {
-        console.error("[PDF] ❌ Erreur génération/envoi :", error);
+        console.error("[PDF] ❌ Erreur globale :", error);
         return { success: false, error: error.message };
     }
 }
+
+// ---------- TEST LOCAL (téléchargement direct, sans email) ----------
+export async function downloadReceiptPDF(client, transfer, status = "completed") {
+    const pdfData = await generateReceiptPDF(client, transfer, status);
+    const link = document.createElement("a");
+    link.href = "data:application/pdf;base64," + pdfData.base64;
+    link.download = pdfData.filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    console.log("[PDF-TEST] ✅ Téléchargé :", pdfData.filename);
+    return pdfData;
+}
+
+window.testReceiptPDF = async function() {
+    console.log("[PDF-TEST] Test manuel...");
+    const fakeClient = { email: "test@example.com", language: "fr", currency: "zł", color: "#ff7a00", firstName: "Tata" };
+    const fakeTransfer = {
+        amount: 250.50, beneficiary: "Jean Dupont", bank: "ING Bank Śląski",
+        iban: "PL11 8283 5432 0937 7049 2551 0000", bic: "INGBPLPW",
+        reason: "Test", date: new Date().toLocaleDateString('fr-FR') + ' • ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        reference: "AP12345678", currency: "zł"
+    };
+    try {
+        await downloadReceiptPDF(fakeClient, fakeTransfer, "completed");
+    } catch (e) {
+        console.error("[PDF-TEST] ❌", e);
+    }
+};
