@@ -557,7 +557,7 @@ function buildUnifiedCard(rows, lang, accent) {
         </div>`;
     }).join('');
 
-    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px 0;background:${bg};border-radius:10px;border-collapse:separate;overflow:hidden;">
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;background:${bg};border-radius:4px;border-collapse:separate;overflow:hidden;width:100%;">
         <tr><td style="padding:4px 0;">
             ${rowsHTML}
         </td></tr>
@@ -583,6 +583,7 @@ function buildCtaButton(text, url, color) {
 // ============================================================
 // MOTEUR HTML PRINCIPAL (Sans objet d'e-mail en haut, démarre par Cher nom)
 // ============================================================
+// ============================================================
 function buildEmailHTML({ lang, subject, greeting, intro, introExtra, cardsHTML, ctaHTML, footer, accent, preheader, adminStyle }) {
     const safeAccent = escapeHtml(accent || '#2563eb');
     const isAdmin = adminStyle === true;
@@ -593,7 +594,7 @@ function buildEmailHTML({ lang, subject, greeting, intro, introExtra, cardsHTML,
           </td>
         </tr>`;
     const introExtraHTML = introExtra ? `<div style="margin:0 0 12px 0;">${introExtra}</div>` : '';
-    const cardsWrapperHTML = cardsHTML ? `<tr><td style="padding:0 6px 10px 6px;">${cardsHTML}</td></tr>` : '';
+    const cardsWrapperHTML = cardsHTML ? `<tr><td style="padding:0 0 10px 0;">${cardsHTML}</td></tr>` : '';
     const ctaWrapperHTML = ctaHTML ? `<tr><td align="center" style="padding:6px 12px 10px 12px;">${ctaHTML}</td></tr>` : '';
     return `<!DOCTYPE html>
 <html lang="${escapeHtml(lang || 'fr')}">
