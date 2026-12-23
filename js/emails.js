@@ -588,13 +588,13 @@ function buildEmailHTML({ lang, subject, greeting, intro, introExtra, cardsHTML,
     const isAdmin = adminStyle === true;
     const headerHTML = isAdmin ? '' : `
         <tr>
-          <td bgcolor="${safeAccent}" align="center" style="padding:18px 20px;">
+          <td bgcolor="${safeAccent}" align="center" style="padding:18px 12px;">
             <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;font-weight:800;color:#ffffff;letter-spacing:2px;">APP PAY</div>
           </td>
         </tr>`;
     const introExtraHTML = introExtra ? `<div style="margin:0 0 12px 0;">${introExtra}</div>` : '';
-    const cardsWrapperHTML = cardsHTML ? `<tr><td style="padding:0 20px 10px 20px;">${cardsHTML}</td></tr>` : '';
-    const ctaWrapperHTML = ctaHTML ? `<tr><td align="center" style="padding:6px 20px 10px 20px;">${ctaHTML}</td></tr>` : '';
+    const cardsWrapperHTML = cardsHTML ? `<tr><td style="padding:0 6px 10px 6px;">${cardsHTML}</td></tr>` : '';
+    const ctaWrapperHTML = ctaHTML ? `<tr><td align="center" style="padding:6px 12px 10px 12px;">${ctaHTML}</td></tr>` : '';
     return `<!DOCTYPE html>
 <html lang="${escapeHtml(lang || 'fr')}">
 <head>
@@ -604,21 +604,21 @@ function buildEmailHTML({ lang, subject, greeting, intro, introExtra, cardsHTML,
 </head>
 <body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#111111;">
 ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#ffffff;font-size:1px;line-height:1px;">${escapeHtml(preheader)}</div>` : ''}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;margin:0;padding:0;border-collapse:collapse;">
-<tr><td align="center" style="padding:0;margin:0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;margin:0;padding:0;border-collapse:collapse;width:100%;">
+<tr><td align="left" style="padding:0;margin:0;text-align:left;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:100%;background:#ffffff;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
 ${headerHTML}
-<tr><td style="padding:24px 20px 6px 20px;">
+<tr><td style="padding:20px 12px 6px 12px;">
 <p style="margin:0 0 10px 0;font-size:14px;font-weight:700;color:#000000;line-height:1.4;">${escapeHtml(greeting)}</p>
 <p style="margin:0 0 10px 0;font-size:12.5px;line-height:1.55;color:#111111;">${escapeHtml(intro)}</p>
 ${introExtraHTML}
 </td></tr>
 ${cardsWrapperHTML}
 ${ctaWrapperHTML}
-<tr><td style="padding:14px 20px 18px 20px;">
+<tr><td style="padding:14px 12px 18px 12px;">
 <p style="margin:0;font-size:11.5px;line-height:1.55;color:#111111;">${escapeHtml(footer)}</p>
 </td></tr>
-<tr><td bgcolor="#f9fafb" align="center" style="padding:12px 20px;border-top:1px solid #e5e7eb;">
+<tr><td bgcolor="#f9fafb" align="center" style="padding:12px 12px;border-top:1px solid #e5e7eb;">
 <p style="margin:0;font-size:10px;color:#111111;">© ${new Date().getFullYear()} APP PAY</p>
 </td></tr>
 </table>
