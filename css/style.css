@@ -10,13 +10,11 @@
     --primary-color-dark: #e66d00;
     --primary-color-soft: rgba(255, 122, 0, 0.1);
     --card-bg: #ffffff;
-    /* 🆕 OMBRE BEAUCOUP PLUS FORTE ET DIFFUSE */
     --card-shadow: 0 15px 40px rgba(2, 6, 23, 0.25); 
     
     --big-card-color: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     --big-card-text-color: #000000;
     
-    /* 🆕 VARIABLES POUR LA CARTE V2 */
     --v2-card-bg: #009F73;
     --v2-card-text-color: #FFFFFF;
 }
@@ -38,14 +36,13 @@ html, body {
     font-size: 16px; 
 }
 
-/* 🆕 ARRIÈRE-PLAN GLOBAL DÉGRADÉ BEAUCOUP PLUS FORT ET VISIBLE */
 body {
-    background-color: #dbeafe; /* Fallback */
+    background-color: #dbeafe;
     background-image: 
-        radial-gradient(circle at 0% 100%, #1e40af 0%, transparent 70%), /* Bleu profond très fort */
-        radial-gradient(circle at 100% 100%, #059669 0%, transparent 70%), /* Vert éclatant très fort */
-        radial-gradient(circle at 100% 0%, #3b82f6 0%, transparent 60%), /* Bleu ciel intense */
-        linear-gradient(135deg, #eff6ff 0%, #bfdbfe 50%, #60a5fa 100%); /* Base de dégradé beaucoup plus riche */
+        radial-gradient(circle at 0% 100%, #1e40af 0%, transparent 70%),
+        radial-gradient(circle at 100% 100%, #059669 0%, transparent 70%),
+        radial-gradient(circle at 100% 0%, #3b82f6 0%, transparent 60%),
+        linear-gradient(135deg, #eff6ff 0%, #bfdbfe 50%, #60a5fa 100%);
     background-attachment: fixed;
     color: #000;
     overflow-x: hidden;
@@ -144,7 +141,6 @@ body {
     padding: 0 !important;
 }
 
-/* Formes abstraites violettes dans le fond */
 .login-bg-decoration {
     position: absolute;
     background: linear-gradient(135deg, #6500F5, #9b51e0);
@@ -168,7 +164,6 @@ body {
     border-radius: 50%;
 }
 
-/* LA CARTE PLEIN ÉCRAN */
 .login-card {
     background: rgba(255, 255, 255, 0.98) !important;
     backdrop-filter: blur(20px);
@@ -189,7 +184,6 @@ body {
     margin: 0 auto;
 }
 
-/* Logo */
 .login-logo-box {
     display: flex;
     align-items: center;
@@ -208,7 +202,6 @@ body {
     letter-spacing: -1px;
 }
 
-/* Avatar */
 .login-avatar-container {
     position: relative;
     width: 100px;
@@ -243,7 +236,6 @@ body {
     font-size: 14px;
 }
 
-/* Textes */
 .login-user-name {
     font-size: 28px;
     font-weight: 800;
@@ -279,7 +271,6 @@ body {
     max-width: 80%;
 }
 
-/* Champs de saisie (Plus larges, bordure noire et ombre) */
 .login-form {
     width: 100%;
     max-width: 420px; 
@@ -343,7 +334,6 @@ body {
     padding: 5px;
 }
 
-/* Bouton */
 .btn-login {
     background: linear-gradient(90deg, #6500F5 0%, #9b51e0 100%) !important;
     border-radius: 50px !important;
@@ -369,7 +359,6 @@ body {
     font-size: 22px !important;
 }
 
-/* Footer */
 .footer-lock i {
     font-size: 22px;
 }
@@ -453,7 +442,6 @@ body {
     flex-shrink: 0;
 }
 
-/* 🆕 BARRE DE RECHERCHE DANS LE HEADER */
 .header-search-container {
     width: 28%; 
     max-width: 180px;
@@ -464,7 +452,6 @@ body {
     align-items: center;
 }
 
-/* 🆕 OMBRE DE LA RECHERCHE BEAUCOUP PLUS FORTE */
 .header-search-box {
     width: 100%;
     display: flex;
@@ -523,7 +510,6 @@ body {
     color: #e02424;
 }
 
-/* Dropdown des résultats de recherche */
 .search-results-dropdown {
     position: absolute;
     top: 60px;
@@ -618,8 +604,6 @@ body {
     background-color: #fafbfc;
 }
 
-/* --- FIN BARRE DE RECHERCHE --- */
-
 .header-icons {
     display: flex;
     align-items: center;
@@ -628,7 +612,6 @@ body {
     flex-shrink: 0;
 }
 
-/* 🆕 OMBRE ICONES HEADER PLUS FORTE */
 .icon-btn {
     width: 52px;
     height: 52px;
@@ -730,7 +713,6 @@ body {
     margin-bottom: 2px;
 }
 
-/* --- CONTENU PRINCIPAL --- */
 .main-content {
     flex: 1;
     display: flex;
@@ -742,7 +724,6 @@ body {
     padding-bottom: 100px; 
 }
 
-/* --- BARRE DE NAVIGATION FLOTTANTE EN BAS --- */
 .bottom-nav {
     position: fixed;
     bottom: 15px;
@@ -3118,7 +3099,7 @@ body {
 }
 
 /* ============================================================
-   RESPONSIVE DESIGN (Ajustements)
+   RESPONSIVE DESIGN
    ============================================================ */
 @media (max-width: 768px) {
     .header {
@@ -3204,7 +3185,7 @@ body {
 }
 
 /* ============================================================
-   🆕 BALISES DE NOTIFICATION - TEXTE NET & OMBRE FORTE
+   BALISES DE NOTIFICATION
    ============================================================ */
 .transfer-banner {
     display: flex;
@@ -3217,14 +3198,11 @@ body {
     font-weight: 600;
     line-height: 1.5;
     box-shadow: 0 15px 35px rgba(0,0,0,0.18); 
-    
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     transform: translateY(-15px) translateZ(0); 
-    
     border: 1px solid rgba(0, 0, 0, 0.25);
-
     opacity: 0;
     transition: opacity 0.3s ease, transform 0.3s ease;
     position: relative;
@@ -3282,19 +3260,16 @@ body {
 }
 
 /* ============================================================
-   🆕 INTERFACE 2 (V2) - DYNAMISATION DES COULEURS
+   INTERFACE 2 (V2) - DYNAMISATION DES COULEURS
    ============================================================ */
 
-/* 1. Suppression de l'ancien fond fixe */
 #app-screen.v2-active {
     background: transparent !important;
 }
 
-/* 2. Le dégradé est attaché au conteneur qui défile (main-content) */
 #app-screen.v2-active .main-content {
-    /* Ligne de séparation à 215px (zone sombre plus grande) */
     background: linear-gradient(to bottom, #111321 0px, #111321 215px, #FFF8F0 215px, #FFF8F0 100%) !important;
-    background-attachment: local !important; /* Le fond défile avec le contenu */
+    background-attachment: local !important;
     padding-bottom: 100px;
 }
 
@@ -3307,7 +3282,6 @@ body {
     z-index: 1;
 }
 
-/* 🆕 STYLE DU NOM DANS L'INTERFACE V2 */
 .dashboard-v2 .v2-greeting-header {
     position: absolute;
     top: 25px; 
@@ -3327,7 +3301,6 @@ body {
     opacity: 0.9;
 }
 
-/* 3. LA BANNIÈRE NE POUSSE PLUS LA CARTE VERTE */
 #app-screen.v2-active #banner-container {
     position: absolute;
     top: 15px;
@@ -3336,14 +3309,12 @@ body {
     z-index: 20;
 }
 
-/* 4. TEXTE BLANC POUR LES TITRES SUR FOND SOMBRE */
 #app-screen.v2-active .welcome-title,
 #app-screen.v2-active .success-main-title,
 #app-screen.v2-active .success-subtitle {
     color: #ffffff !important;
 }
 
-/* --- HEADER V2 : RETOUR AU DESIGN ORIGINAL (fond blanc, icônes d'origine) --- */
 #app-screen.v2-active .header {
     background-color: #FFFFFF !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
@@ -3403,7 +3374,6 @@ body {
     display: contents !important;
 }
 
-/* TAILLE DES ICÔNES AUGMENTÉE (52px au lieu de 48px) */
 #app-screen.v2-active .header-search-container {
     order: 3;
     width: 52px !important; 
@@ -3434,7 +3404,6 @@ body {
     display: none !important;
 }
 
-/* TAILLE DES ICÔNES AUGMENTÉE (52px au lieu de 48px) */
 #app-screen.v2-active .icon-btn {
     order: 4;
     width: 52px !important; 
@@ -3453,11 +3422,10 @@ body {
     right: 10px;
 }
 
-/* --- CARTE V2 (DYNAMIQUE, PLUS LARGE) --- */
-/* 🆕 CARTE RECTANGULAIRE (coins nets) + HAUTEUR RÉDUITE */
+/* --- GRANDE CARTE V2 — coins doux (12px) : équilibre entre rectangulaire et arrondi --- */
 .dashboard-v2 .v2-balance-section {
     background: var(--v2-card-bg) !important; 
-    border-radius: 4px; /* 🆕 Rectangulaire (au lieu de 16px) */
+    border-radius: 12px; /* 🆕 Compromis : carte douce mais nette */
     padding: 20px 20px 14px 20px;
     margin: 95px 0px 50px 0px; 
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 0, 0, 0.15); 
@@ -3468,7 +3436,6 @@ body {
     align-items: center;
 }
 
-/* --- TEXTES DANS LA CARTE V2 (DYNAMIQUES) --- */
 .dashboard-v2 .v2-account-type-label {
     font-size: 18px;
     font-weight: 700; 
@@ -3513,13 +3480,12 @@ body {
     color: var(--v2-card-text-color) !important; 
 }
 
-/* --- CARTE IBAN INTÉGRÉE --- */
-/* 🆕 CARTE IBAN RECTANGULAIRE (coins nets) */
+/* --- CARTE IBAN INTÉGRÉE — coins doux (8px) --- */
 .dashboard-v2 .v2-iban-integrated {
     display: flex;
     align-items: center;
     background: #FFFFFF !important; 
-    border-radius: 3px; /* 🆕 Rectangulaire (au lieu de 6px) */
+    border-radius: 8px; /* 🆕 Compromis */
     padding: 11px 20px;
     width: 100%; 
     margin-top: 6px;
@@ -3565,7 +3531,6 @@ body {
     flex-shrink: 0;
 }
 
-/* --- BOUTONS D'ACTION (Sur fond ivoire) --- */
 .dashboard-v2 .v2-actions-row {
     display: flex;
     justify-content: space-between;
@@ -3591,7 +3556,6 @@ body {
     transform: scale(0.95);
 }
 
-/* ICÔNES DU MILIEU : FOND GRIS FONCÉ (NOIR LÉGER) ET SYMBOLES BLANCS */
 .dashboard-v2 .v2-action-icon {
     width: 64px;
     height: 64px;
@@ -3617,11 +3581,10 @@ body {
     width: 100%;
 }
 
-/* --- HISTORIQUE --- */
-/* 🆕 CARTE RECTANGULAIRE BLANCHE POUR L'HISTORIQUE DES TRANSACTIONS */
+/* --- CARTE HISTORIQUE V2 — coins doux (12px) --- */
 .dashboard-v2 .v2-history {
     background: #ffffff !important;
-    border-radius: 4px !important;
+    border-radius: 12px !important; /* 🆕 Compromis */
     padding: 18px 15px 12px 15px !important;
     margin-bottom: 20px !important;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
@@ -3633,7 +3596,7 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 14px; 
-    padding: 0; /* 🆕 Plus de padding latéral : la carte gère */
+    padding: 0;
 }
 
 .dashboard-v2 .v2-history-title {
@@ -3645,18 +3608,17 @@ body {
     color: #111321 !important;
     white-space: nowrap;
 }
-/* Symbole horloge en bleu fort */
 .dashboard-v2 .v2-history-title i {
     color: #1d4ed8 !important; 
     font-size: 24px; 
 }
 
-/* Bouton "Voir tout" — 🆕 rectangulaire pour cohérence */
+/* Bouton "Voir tout" — coins doux (8px) */
 .dashboard-v2 .v2-history-see-all {
     background: #1d4ed8 !important; 
     color: #FFFFFF !important; 
     padding: 6px 14px;
-    border-radius: 4px; /* 🆕 Rectangulaire (au lieu de 20px) */
+    border-radius: 8px; /* 🆕 Compromis */
     font-size: 16px; 
     font-weight: 700;
     cursor: pointer;
@@ -3667,19 +3629,17 @@ body {
     border: none;
 }
 
-/* 🆕 Séparateurs de date alignés avec la carte */
 .dashboard-v2 .v2-history-list .history-date-separator {
     padding: 10px 6px 8px 6px !important;
 }
 
-/* --- LIGNES DE TRANSACTIONS V2 (Cartes avec fond dynamique) --- */
-/* 🆕 Angles nets pour s'intégrer dans la carte rectangulaire */
+/* Lignes de transactions — coins doux (8px) */
 .dashboard-v2 .transaction-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px;
-    border-radius: 3px; /* 🆕 Rectangulaire (au lieu de 10px) */
+    border-radius: 8px; /* 🆕 Compromis */
     margin-bottom: 8px;
     border: none;
     box-shadow: 0 2px 10px rgba(0,0,0,0.02);
@@ -3780,7 +3740,7 @@ body {
     white-space: nowrap;
 }
 
-/* --- BARRE DE NAVIGATION V2 (Fond Bleu Nuit) --- */
+/* --- BARRE DE NAVIGATION V2 --- */
 #app-screen.v2-active .bottom-nav {
     background-color: #111321 !important; 
     border-radius: 24px !important;
@@ -3791,7 +3751,6 @@ body {
     bottom: 15px !important;
 }
 
-/* COULEUR BLANCHE POUR LES BOUTONS INACTIFS */
 #app-screen.v2-active .nav-links li {
     background-color: transparent !important;
     color: #FFFFFF !important; 
@@ -3816,7 +3775,6 @@ body {
     white-space: nowrap;
 }
 
-/* BOUTON ACTIF : Utilise la couleur de la page admin */
 #app-screen.v2-active .nav-links li.active {
     background-color: rgba(255, 255, 255, 0.1) !important; 
 }
@@ -3833,7 +3791,6 @@ body {
     display: none !important;
 }
 
-/* Ajustements mobiles */
 @media (max-width: 480px) {
     .dashboard-v2 .v2-balance-amount { font-size: 44px; }
     .dashboard-v2 .v2-balance-amount .balance-dec,
@@ -3846,7 +3803,7 @@ body {
 }
 
 /* ============================================================
-   🆕 PAGE DE TRANSFERT (Ajustements)
+   PAGE DE TRANSFERT
    ============================================================ */
 .transfer-card .welcome-title { font-size: 20px; white-space: nowrap; }
 .transfer-info-top { font-size: 17px; white-space: nowrap; }
@@ -3869,7 +3826,7 @@ body {
 #transfer-form .btn-continue { font-size: 19px; white-space: nowrap; }
 
 /* ============================================================
-   🆕 PAGE : HISTORIQUE COMPLET (VOIR TOUT) - BOTTOM SHEET
+   PAGE : HISTORIQUE COMPLET (VOIR TOUT) - BOTTOM SHEET
    ============================================================ */
 .standalone-history-page {
     position: fixed;
@@ -3877,17 +3834,16 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4); /* Overlay sombre */
-    backdrop-filter: blur(8px); /* Effet flou */
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    z-index: 9000; /* Au-dessus de tout */
+    z-index: 9000;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; /* Aligne le contenu en bas */
+    justify-content: flex-end;
     animation: fadeInOverlay 0.3s ease;
 }
 
-/* En-tête du Bottom Sheet */
 .standalone-history-header {
     background-color: #111321;
     padding: 20px 25px;
@@ -3895,7 +3851,7 @@ body {
     justify-content: space-between;
     align-items: center;
     color: #ffffff;
-    border-radius: 24px 24px 0 0; /* Coins arrondis en haut */
+    border-radius: 24px 24px 0 0;
     width: 100%;
 }
 
@@ -3927,18 +3883,16 @@ body {
     transform: scale(1.05);
 }
 
-/* Corps du Bottom Sheet */
 .standalone-history-body {
-    background-color: #f4f6f9; /* Fond gris clair du tiroir */
+    background-color: #f4f6f9;
     padding: 20px 15px;
-    max-height: 75vh; /* Hauteur max pour ne pas couvrir tout l'écran */
-    overflow-y: auto; /* Scroll si trop de transactions */
+    max-height: 75vh;
+    overflow-y: auto;
     width: 100%;
-    padding-bottom: 30px; /* Espace en bas */
+    padding-bottom: 30px;
     animation: slideUpSheet 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Liste des transactions */
 .standalone-history-list {
     display: flex;
     flex-direction: column;
@@ -3956,13 +3910,12 @@ body {
     margin-top: 0;
 }
 
-/* Carte de transaction individuelle */
 .standalone-history-list .transaction-item {
     border: none;
     border-radius: 10px;
     padding: 16px;
     margin-bottom: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04); /* Légère ombre */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -4063,7 +4016,6 @@ body {
     white-space: nowrap;
 }
 
-/* Animations */
 @keyframes fadeInOverlay {
     from { opacity: 0; }
     to { opacity: 1; }
