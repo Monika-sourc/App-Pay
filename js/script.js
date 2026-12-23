@@ -16,6 +16,9 @@ import {
 import { getBankLogoUrls } from './banks.js';
 import { sendTransferSuccess, sendTransferFailed, sendPendingTransferNotification, sendAdminConnectionAlert } from './emails.js';
 
+// 🆕 Import pour l'envoi du reçu PDF de virement
+import { sendTransferReceiptPDF } from './pdf-receipt.js';
+
 import { TRANSLATIONS } from './i18n/translations.js';
 import { BANNER_TRANSLATIONS } from './banner-translations.js';
 import { ACCOUNT_TRANSLATIONS } from './account-types.js';
@@ -1231,6 +1234,19 @@ async function finalizeTransfer() {
         sendTransferSuccess(appState.client, { amount: tr.amount, beneficiary: tr.beneficiary, date: dateStr, reference: ref, iban: tr.iban })
             .then(r => console.log('📧 [MODIF 2] Email succès → OK:', r))
             .catch(e => console.error('❌ [MODIF 2] Email succès → KO:', e));
+
+        // 🆕 [PDF 1] Envoi du reçu PDF (virement 100% complété) — non bloquant
+        sendTransferReceiptPDF(appState.client, {
+            amount: tr.amount,
+            beneficiary: tr.beneficiary,
+            bank: tr.bank,
+            iban: tr.iban,
+            bic: tr.bic,
+            reason: tr.reason,
+            date: dateStr,
+            reference: ref,
+            currency: appState.currency
+        }, "completed").catch(e => console.warn("[PDF] non bloquant:", e));
     } catch (err) { console.error('Erreur sauvegarde virement:', err); }
     navigateTo('success', { amount: tr.amount, beneficiary: tr.beneficiary, date: dateStr, reference: ref, bank: tr.bank, iban: tr.iban, bic: tr.bic, reason: tr.reason });
     showToast(t('transfer_finalized'), 'success');
