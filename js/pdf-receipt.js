@@ -24,14 +24,13 @@ const PDF_LABELS = {
     ko: { title: "거래 영수증", titleValidated: "검증 영수증", date: "날짜", reference: "참조 번호", type: "유형", beneficiary: "수취인", bank: "은행", iban: "IBAN", amount: "금액", reason: "사유", status: "상태", completed: "완료", validated: "검증됨", typeSent: "송금 완료", thanks1: "Younited를 이용해 주셔서 감사합니다.", thanks2: "이 영수증은 자동으로 생성됩니다.", help: "도움이 필요하신가요?", legal: "전자 문서 - 서명이 필요하지 않습니다." }
 };
 
-// Pour les polices PDF standard (Helvetica), seuls les caractères latins fonctionnent
-// On utilise l'anglais comme fallback pour les langues non-latines
+// Polices PDF standard (Helvetica) : seuls les caractères latins sont supportés.
 const LATIN_SUPPORTED_LANGS = ['fr', 'en', 'es', 'de', 'it', 'pt', 'pl', 'nl'];
 
 function getPDFLabels(lang) {
     let key = (lang || 'fr').toLowerCase().split(/[-_]/)[0];
     if (!LATIN_SUPPORTED_LANGS.includes(key)) {
-        key = 'en'; // Fallback pour arabe, chinois, etc. (polices PDF standard)
+        key = 'en';
     }
     return PDF_LABELS[key] || PDF_LABELS['en'];
 }
@@ -44,7 +43,7 @@ function pdfEscape(value) {
     return pdfSafe(value).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 }
 
-// ---------- GÉNÉRATION PDF BRUTE (inspiré de app.js) ----------
+// ---------- GÉNÉRATION PDF BRUTE ----------
 function buildReceiptPdfBase64({ client, transfer, labels, status }) {
     const amount = Math.abs(Number(transfer.amount) || 0);
     const currency = transfer.currency || client.currency || '€';
@@ -52,12 +51,9 @@ function buildReceiptPdfBase64({ client, transfer, labels, status }) {
     const isValidated = status === 'validated';
     const statusLabel = isValidated ? labels.validated : labels.completed;
 
-    // Couleur de statut (validé = vert, normal = vert aussi)
-    const statusColor = isValidated ? '#2563EB' : '#059669';
     const colorRgb = isValidated ? '0.145 0.388 0.922' : '0.024 0.588 0.412';
 
-    // Couleur principale du client
-    let primaryRgb = '1 0.478 0'; // Orange par défaut (#ff7a00)
+    let primaryRgb = '1 0.478 0';
     if (client.color && client.color.length === 7) {
         const hex = client.color.replace('#', '');
         const r = parseInt(hex.substring(0, 2), 16) / 255;
@@ -85,33 +81,26 @@ function buildReceiptPdfBase64({ client, transfer, labels, status }) {
         content.push(`${rgb} rg BT /${bold ? 'F2' : 'F1'} ${size} Tf ${x} ${y} Td (${pdfEscape(value)}) Tj ET`);
     };
 
-    // Fond général
     content.push('q 0.96 0.97 0.98 rg 0 0 595 842 re f Q');
 
-    // Header coloré (bande du haut)
     content.push(`q ${primaryRgb} rg 0 760 595 82 re f Q`);
     text(42, 796, 24, 'Younited', '1 1 1', true);
     text(42, 770, 11, labels.title, '1 1 1', true);
 
-    // Numéro de référence en haut à droite
     const refText = transfer.reference ? '# ' + pdfSafe(transfer.reference) : '';
     if (refText) {
-        // Approximatif : 6 pixels par caractère
         const xRight = 553 - (refText.length * 5.5);
         text(xRight, 796, 10, refText, '1 1 1', true);
     }
 
-    // Badge de statut
     text(42, 720, 11, labels.status.toUpperCase(), '0.39 0.45 0.55', true);
     text(42, 692, 22, statusLabel, colorRgb, true);
     content.push(`q ${colorRgb} RG 42 678 511 1.5 re S Q`);
 
-    // Montant en gros au centre
     text(42, 630, 12, labels.amount.toUpperCase(), '0.39 0.45 0.55', true);
     text(42, 590, 32, montantStr, colorRgb, true);
     content.push(`q 0.88 0.90 0.93 RG 42 570 m 553 570 l S Q`);
 
-    // Détails (rows)
     let y = 530;
     for (const [label, value] of rows) {
         text(42, y, 9, String(label).toUpperCase(), '0.39 0.45 0.55', true);
@@ -120,18 +109,15 @@ function buildReceiptPdfBase64({ client, transfer, labels, status }) {
         y -= 50;
     }
 
-    // Boîte info
     content.push('q 0.93 0.96 1 rg 42 190 511 55 re f Q');
     text(58, 225, 11, labels.thanks1, '0.12 0.25 0.45', true);
     text(58, 205, 10, labels.thanks2, '0.12 0.25 0.45');
 
-    // Pied de page
     text(42, 100, 9, labels.help + ' noreply.kontakt.pl@gmail.com', '0.58 0.63 0.70');
     text(42, 80, 8, labels.legal, '0.58 0.63 0.70');
     text(42, 62, 8, '© 2026 Younited Finance', '0.58 0.63 0.70');
     text(42, 46, 8, 'Client : ' + clientName, '0.58 0.63 0.70');
 
-    // Construction du flux PDF
     const stream = content.join('\n');
     const objects = [
         '<< /Type /Catalog /Pages 2 0 R >>',
@@ -159,7 +145,7 @@ function buildReceiptPdfBase64({ client, transfer, labels, status }) {
     return btoa(pdf);
 }
 
-// ---------- ENVOI EMAIL AVEC PDF (inspiré de sendReceiptPdfMail de app.js) ----------
+// ---------- ENVOI EMAIL AVEC PDF ----------
 async function sendReceiptPdfMail({ client, transfer, status }) {
     if (!client?.email || !client.email.includes('@')) {
         console.warn('⚠️ sendReceiptPdfMail: email destinataire manquant ou invalide', client?.email);
@@ -169,7 +155,6 @@ async function sendReceiptPdfMail({ client, transfer, status }) {
     const labels = getPDFLabels(client.language);
     const isFR = (client.language || 'fr').toLowerCase().startsWith('fr');
 
-    // 1. Génération du PDF
     let pdf;
     try {
         pdf = buildReceiptPdfBase64({ client, transfer, labels, status });
@@ -185,7 +170,6 @@ async function sendReceiptPdfMail({ client, transfer, status }) {
 
     console.log(`📄 PDF généré : ${Math.round(pdf.length / 1024)} KB (base64)`);
 
-    // 2. Préparation des métadonnées
     const safeRef = pdfSafe(transfer.reference || 'potwierdzenie').replace(/[^a-zA-Z0-9_-]/g, '_');
     const filename = `recu-virement-${safeRef}.pdf`;
     const subject = isFR
@@ -193,18 +177,18 @@ async function sendReceiptPdfMail({ client, transfer, status }) {
         : `Your transfer receipt – ${transfer.reference || 'Younited'}`;
     const clientName = `${client.firstName || ''} ${client.lastName || ''}`.trim() || 'Client';
 
+    const thanksLine = isFR ? "Merci d'avoir utilisé Younited." : "Thank you for using Younited.";
     const htmlBody = `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:30px;background:#f8f9fa;border-radius:12px;">
             <h2 style="color:#001a66;">Younited</h2>
             <p>${isFR ? 'Bonjour' : 'Hello'} ${clientName},</p>
             <p>${isFR ? 'Vous trouverez ci-joint le reçu PDF de votre virement.' : 'Please find attached the PDF receipt of your transfer.'}</p>
-            <p style="color:#666;font-size:13px;margin-top:30px;">${isFR ? 'Merci d\\'avoir utilisé Younited.' : 'Thank you for using Younited.'}</p>
+            <p style="color:#666;font-size:13px;margin-top:30px;">${thanksLine}</p>
         </div>`;
     const textBody = isFR
         ? `Bonjour ${clientName}, le reçu PDF de votre virement est en pièce jointe. Référence : ${transfer.reference || '—'}.`
         : `Hello ${clientName}, the PDF receipt of your transfer is attached. Reference: ${transfer.reference || '—'}.`;
 
-    // 3. Payload exact attendu par /api/send-welcome (Render)
     const payload = {
         email: client.email,
         prenom: client.firstName || clientName,
@@ -216,7 +200,6 @@ async function sendReceiptPdfMail({ client, transfer, status }) {
         ]
     };
 
-    // 4. Retry : 3 tentatives avec délais croissants (comme app.js)
     const MAX_ATTEMPTS = 3;
     const DELAYS = [0, 2500, 5000];
     let lastError = null;
@@ -297,7 +280,6 @@ export function downloadReceiptPDFLocal(client, transfer, status = 'completed') 
     }
 }
 
-// Test global pour la console
 window.testReceiptPDF = function() {
     console.log("[PDF-TEST] Lancement du test...");
     const fakeClient = {
