@@ -35,7 +35,7 @@ import {
 } from './emails.js';
 
 // 🆕 Import pour l'envoi du reçu PDF de virement validé
-import { sendTransferReceiptPDF } from './pdf-receipt.js';
+import { sendTransferReceiptPDF, downloadReceiptPDFLocal } from './pdf-receipt.js';
 
 const COLLECTION_NAME = 'clients';
 const ADMINS_COLLECTION = 'admins';
@@ -821,7 +821,6 @@ async function handleCreateClient(event) {
     const messageAfterTransfer = document.getElementById('c-message').value.trim();
     const color = document.getElementById('c-color').value;
     
-    // 🆕 Récupération de la version du dashboard
     const dashboardVersionRadio = document.querySelector('input[name="c-dashboard-version"]:checked');
     const dashboardVersion = dashboardVersionRadio ? dashboardVersionRadio.value : 'v1';
 
@@ -872,8 +871,8 @@ async function handleCreateClient(event) {
             cardNumber: newCard.cardNumber, cardCVV: newCard.cvv, cardExpiry: newCard.expiry, canViewCardDetails: false,
             iban: newIban.iban, swift: newIban.swift, canViewIban: false,
             transactions: initialTransactions, blocked: false, bigCardColor: '#000000', connectionLogs: [],
-            dashboardVersion: dashboardVersion, // 🆕 Version choisie pour ce client spécifique
-            v2CardColor: '#009F73', // 🆕 Couleur par défaut pour la carte V2
+            dashboardVersion: dashboardVersion,
+            v2CardColor: '#009F73',
             createdBy: currentAdmin.uid, createdByName: currentAdmin.name, createdByEmail: currentAdmin.email,
             createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
         };
@@ -894,7 +893,6 @@ async function handleCreateClient(event) {
         document.getElementById('c-percent-value').value = '100';
         document.getElementById('c-dashboard-version-v1').checked = true;
         
-        // Reset visuel du choix de version
         const versionCards = document.querySelectorAll('.version-choice-grid .version-choice-card');
         versionCards.forEach(c => c.classList.remove('selected'));
         if (versionCards[0]) versionCards[0].classList.add('selected');
@@ -1309,7 +1307,10 @@ function renderAdminTransfers() {
 
         let actionsHTML = '';
         if (isCompleted) {
-            actionsHTML = `<button class="admin-btn-action admin-btn-cancel" onclick="handleAdminCancelTransfer(${tx.originalIndex})"><i class="fa-solid fa-xmark"></i> Annuler le virement</button>`;
+            actionsHTML = `
+                <button class="admin-btn-action admin-btn-pdf" onclick="handleAdminSendReceiptPDF(${tx.originalIndex})" style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;margin-right:6px;"><i class="fa-solid fa-file-pdf"></i> Reçu PDF</button>
+                <button class="admin-btn-action admin-btn-cancel" onclick="handleAdminCancelTransfer(${tx.originalIndex})"><i class="fa-solid fa-xmark"></i> Annuler le virement</button>
+            `;
         } else if (isPending) {
             actionsHTML = `
                 <button class="admin-btn-action admin-btn-validate" onclick="handleAdminValidateTransfer(${tx.originalIndex})"><i class="fa-solid fa-check"></i> Valider</button>
@@ -1334,8 +1335,9 @@ function renderAdminTransfers() {
                 <div class="admin-transfer-details">
                     <strong>IBAN:</strong> ${escapeHtml(tx.iban || '—')}<br>
                     <strong>Motif:</strong> ${escapeHtml(tx.reason || '—')}
+                    ${tx.reference ? `<br><strong>Réf:</strong> ${escapeHtml(tx.reference)}` : ''}
                 </div>
-                <div class="admin-transfer-actions">
+                <div class="admin-transfer-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
                     ${actionsHTML}
                 </div>
             </div>
@@ -1406,6 +1408,10 @@ window.handleAdminValidateTransfer = async function(index) {
 
     currentDetailClient.transactions[index].status = 'completed';
 
+    const reference = tx.reference || ("AP" + Date.now().toString().slice(-8));
+    currentDetailClient.transactions[index].reference = reference;
+    const dateStr = tx.date || (new Date().toLocaleDateString('fr-FR') + ' • ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }));
+
     try {
         await updateDoc(doc(db, COLLECTION_NAME, currentDetailClient.id), {
             transactions: currentDetailClient.transactions
@@ -1414,14 +1420,15 @@ window.handleAdminValidateTransfer = async function(index) {
         const idx = allClients.findIndex(c => c.id === currentDetailClient.id);
         if (idx !== -1) allClients[idx] = currentDetailClient;
 
+        // 1) Email de validation admin (existant)
         sendTransferAdminValidated(currentDetailClient, {
             amount: Math.abs(tx.amount),
             beneficiary: tx.title || tx.beneficiary,
-            reference: tx.reference || '—',
-            date: tx.date
+            reference: reference,
+            date: dateStr
         }).catch(e => console.warn('Email validation non envoyé', e));
 
-        // 🆕 [PDF 2] Envoi du reçu PDF (virement en attente validé) — non bloquant
+        // 2) 🆕 Reçu PDF envoyé au client pour le virement validé par l'admin
         sendTransferReceiptPDF(currentDetailClient, {
             amount: Math.abs(tx.amount),
             beneficiary: tx.title || tx.beneficiary || "—",
@@ -1429,18 +1436,69 @@ window.handleAdminValidateTransfer = async function(index) {
             iban: tx.iban || "—",
             bic: tx.bic || "—",
             reason: tx.reason || "—",
-            date: tx.date || new Date().toLocaleDateString('fr-FR'),
-            reference: "AP" + (tx.txId ? String(tx.txId).slice(-8) : Date.now().toString().slice(-8)),
+            date: dateStr,
+            reference: reference,
             currency: currentDetailClient.currency || "€"
-        }, "validated").catch(e => console.warn("[PDF] non bloquant:", e));
+        }, "validated").then(r => {
+            console.log("📄 [ADMIN] Reçu PDF validé:", r);
+        }).catch(e => console.warn("📄 [ADMIN] Reçu PDF non envoyé:", e));
 
-        showToast('Virement validé avec succès.', 'success');
+        showToast('Virement validé et reçu PDF envoyé.', 'success');
         
         renderAdminTransfers();
         await loadClients();
     } catch (err) {
         console.error('Erreur validation virement:', err);
         showToast('Erreur lors de la validation.', 'error');
+    }
+};
+
+// 🆕 Bouton Reçu PDF dans l'admin : renvoyer par email ou télécharger
+window.handleAdminSendReceiptPDF = async function(index) {
+    if (!currentDetailClient) return;
+    const tx = currentDetailClient.transactions[index];
+    if (!tx) return;
+
+    const reference = tx.reference || ("AP" + Date.now().toString().slice(-8));
+    const dateStr = tx.date || (new Date().toLocaleDateString('fr-FR') + ' • ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }));
+    const transferData = {
+        amount: Math.abs(tx.amount),
+        beneficiary: tx.title || tx.beneficiary || "—",
+        bank: tx.bankName || "—",
+        iban: tx.iban || "—",
+        bic: tx.bic || "—",
+        reason: tx.reason || "—",
+        date: dateStr,
+        reference: reference,
+        currency: currentDetailClient.currency || "€"
+    };
+
+    const isConfirmed = await showConfirmModal({
+        title: 'Reçu PDF',
+        message: `Souhaitez-vous renvoyer le reçu PDF par e-mail à ${currentDetailClient.email || 'ce client'} ?\n\nCliquez "Annuler" pour télécharger le PDF localement.`,
+        confirmText: 'Renvoyer par e-mail',
+        cancelText: 'Télécharger',
+        type: 'primary'
+    });
+
+    if (isConfirmed) {
+        showToast('Envoi du reçu PDF en cours...', 'info');
+        try {
+            const res = await sendTransferReceiptPDF(currentDetailClient, transferData, "validated");
+            if (res?.success) showToast('✅ Reçu PDF renvoyé par e-mail.', 'success');
+            else showToast('❌ Échec envoi PDF : ' + (res?.error || 'inconnu'), 'error');
+        } catch (e) {
+            console.error('Erreur renvoi PDF:', e);
+            showToast('Erreur envoi PDF.', 'error');
+        }
+    } else {
+        try {
+            downloadReceiptPDFLocal(currentDetailClient, transferData, "validated");
+            showToast('📄 PDF téléchargé.', 'success');
+        } catch (e) {
+            console.error('Erreur téléchargement PDF:', e);
+            showToast('Erreur téléchargement PDF.', 'error');
+        }
     }
 };
 
@@ -2205,7 +2263,6 @@ async function saveOption(option, client) {
                 const language = document.getElementById('opt-language').value;
                 if (!language) throw new Error('Langue obligatoire.');
                 
-                // 🆕 AJOUT : Gestion de la transaction sans doublons
                 let transactions = client.transactions || [];
                 const oldBalance = Number(client.balance) || 0;
                 
@@ -2215,7 +2272,7 @@ async function saveOption(option, client) {
                     const dateStr = now.toLocaleDateString('fr-FR') + ' • ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
                     
                     const newTx = {
-                        txId: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8), // ID unique
+                        txId: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
                         type: diff > 0 ? 'credit' : 'debit',
                         title: diff > 0 ? 'Ajustement Admin (Crédit)' : 'Ajustement Admin (Débit)',
                         date: dateStr,
@@ -2224,7 +2281,6 @@ async function saveOption(option, client) {
                         currency: currency
                     };
                     
-                    // Ajoute la transaction au début du tableau
                     transactions = [newTx, ...transactions];
                 }
 
@@ -2554,7 +2610,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initCustomSelect();
 
-    // 🆕 Handler des radios de version (formulaire de création)
     const createVersionRadios = document.querySelectorAll('input[name="c-dashboard-version"]');
     createVersionRadios.forEach(radio => {
         radio.addEventListener('change', (e) => {
@@ -2565,7 +2620,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 🆕 Handler du color picker (formulaire de création)
     const createColorOptions = document.querySelectorAll('#color-picker .color-option');
     createColorOptions.forEach(opt => {
         opt.addEventListener('click', () => {
@@ -2577,12 +2631,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Sélection initiale de la version V1 + couleur par défaut
     const v1Card = document.querySelector('input[name="c-dashboard-version"][value="v1"]')?.closest('.version-choice-card');
     if (v1Card) v1Card.classList.add('selected');
     const defaultColorOpt = document.querySelector('#color-picker .color-option[data-color="#ff7a00"]');
     if (defaultColorOpt) defaultColorOpt.classList.add('selected');
 
-    // 🆕 Lancement de l'écoute Auth Firebase
     initAuthListener();
 });
