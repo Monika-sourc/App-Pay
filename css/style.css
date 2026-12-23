@@ -841,6 +841,17 @@ body {
     padding-bottom: 0px; 
 }
 
+/* 🆕 Titre progression : toujours sur une seule ligne, sans couper le texte */
+.dashboard-body.progress-page .welcome-title {
+    font-size: clamp(15px, 4.6vw, 20px) !important;
+    white-space: nowrap !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.2px;
+    margin-bottom: 15px;
+    overflow: visible;
+    text-overflow: clip;
+}
+
 .dashboard-new-header {
     display: flex;
     align-items: center;
@@ -3581,7 +3592,7 @@ body {
     width: 100%;
 }
 
-/* --- 🆕 CARTE HISTORIQUE V2 — PLEINE LARGEUR (BORD À BORD) --- */
+/* --- CARTE HISTORIQUE V2 — PLEINE LARGEUR (BORD À BORD) --- */
 .dashboard-v2 .v2-history {
     background: #ffffff !important;
     border-radius: 12px !important;
