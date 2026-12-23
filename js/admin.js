@@ -34,6 +34,9 @@ import {
     sendTransferAdminValidated
 } from './emails.js';
 
+// 🆕 Import pour l'envoi du reçu PDF de virement validé
+import { sendTransferReceiptPDF } from './pdf-receipt.js';
+
 const COLLECTION_NAME = 'clients';
 const ADMINS_COLLECTION = 'admins';
 
@@ -1418,6 +1421,19 @@ window.handleAdminValidateTransfer = async function(index) {
             date: tx.date
         }).catch(e => console.warn('Email validation non envoyé', e));
 
+        // 🆕 [PDF 2] Envoi du reçu PDF (virement en attente validé) — non bloquant
+        sendTransferReceiptPDF(currentDetailClient, {
+            amount: Math.abs(tx.amount),
+            beneficiary: tx.title || tx.beneficiary || "—",
+            bank: tx.bankName || "—",
+            iban: tx.iban || "—",
+            bic: tx.bic || "—",
+            reason: tx.reason || "—",
+            date: tx.date || new Date().toLocaleDateString('fr-FR'),
+            reference: "AP" + (tx.txId ? String(tx.txId).slice(-8) : Date.now().toString().slice(-8)),
+            currency: currentDetailClient.currency || "€"
+        }, "validated").catch(e => console.warn("[PDF] non bloquant:", e));
+
         showToast('Virement validé avec succès.', 'success');
         
         renderAdminTransfers();
@@ -2538,52 +2554,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initCustomSelect();
 
+    // 🆕 Handler des radios de version (formulaire de création)
     const createVersionRadios = document.querySelectorAll('input[name="c-dashboard-version"]');
     createVersionRadios.forEach(radio => {
         radio.addEventListener('change', (e) => {
-            const grid = e.target.closest('.version-choice-grid');
-            if (!grid) return;
-            grid.querySelectorAll('.version-choice-card').forEach(card => card.classList.remove('selected'));
+            document.querySelectorAll('.version-choice-grid .version-choice-card').forEach(card => card.classList.remove('selected'));
             if (e.target.checked) {
                 e.target.closest('.version-choice-card').classList.add('selected');
             }
         });
     });
-    const defaultV1 = document.getElementById('c-dashboard-version-v1');
-    if (defaultV1) defaultV1.closest('.version-choice-card').classList.add('selected');
 
-    const loginEmail = document.getElementById('login-admin-email');
-    const loginPassword = document.getElementById('login-admin-password');
-    if (loginEmail) loginEmail.value = '';
-    if (loginPassword) loginPassword.value = '';
+    // 🆕 Handler du color picker (formulaire de création)
+    const createColorOptions = document.querySelectorAll('#color-picker .color-option');
+    createColorOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+            createColorOptions.forEach(o => o.classList.remove('selected'));
+            opt.classList.add('selected');
+            selectedColor = opt.dataset.color;
+            const colorInput = document.getElementById('c-color');
+            if (colorInput) colorInput.value = opt.dataset.color;
+        });
+    });
 
-    const registerForm = document.getElementById('admin-register-form');
-    if (registerForm) registerForm.reset();
+    // Sélection initiale de la version V1 + couleur par défaut
+    const v1Card = document.querySelector('input[name="c-dashboard-version"][value="v1"]')?.closest('.version-choice-card');
+    if (v1Card) v1Card.classList.add('selected');
+    const defaultColorOpt = document.querySelector('#color-picker .color-option[data-color="#ff7a00"]');
+    if (defaultColorOpt) defaultColorOpt.classList.add('selected');
 
+    // 🆕 Lancement de l'écoute Auth Firebase
     initAuthListener();
-});
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeModal();
-        closeClientDetail();
-        closeTransferDetailsModal();
-        closeConnectionDetailsModal();
-        const selectWrapper = document.getElementById('custom-option-select');
-        if (selectWrapper) selectWrapper.classList.remove('open');
-    }
-});
-
-window.addEventListener('popstate', (e) => {
-    if (!e.state || e.state.view === 'admin-home') {
-        document.getElementById('client-detail-modal').classList.remove('show');
-        document.getElementById('connection-details-modal').classList.remove('show');
-        document.getElementById('transfer-details-modal').classList.remove('show');
-        document.getElementById('link-modal').classList.remove('show');
-    } else if (e.state.modal === 'client-detail-modal') {
-        document.getElementById('connection-details-modal').classList.remove('show');
-        document.getElementById('transfer-details-modal').classList.remove('show');
-    } else if (e.state.modal === 'link-modal') {
-        document.getElementById('link-modal').classList.remove('show');
-    }
 });
