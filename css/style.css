@@ -840,19 +840,19 @@ body {
 }
 
 /* ============================================================
-   ✅ FIX RENFORCÉ — TITRE PAGE PROGRESSION SUR 1 SEULE LIGNE
-   (Force la taille + 1 ligne + ellipsis de secours)
+   ✅ FIX AJUSTÉ — TITRE PAGE PROGRESSION SUR 1 LIGNE
+   Tailles augmentées pour compenser le zoom:0.7 du body :
+   visuellement ~18px desktop / ~16px mobile → lisible, 1 ligne
    ============================================================ */
 .dashboard-body.progress-page h1.welcome-title,
 .dashboard-body.progress-page .welcome-title,
 #app-screen.v2-active .dashboard-body.progress-page .welcome-title,
 #app-screen .dashboard-body.progress-page h1.welcome-title {
-    font-size: 16px !important;
+    font-size: 26px !important;
     font-weight: 700 !important;
     line-height: 1.2 !important;
     white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+    overflow: visible !important;
     letter-spacing: -0.3px !important;
     margin: 0 0 15px 0 !important;
     padding: 0 !important;
@@ -867,7 +867,7 @@ body {
     .dashboard-body.progress-page .welcome-title,
     #app-screen.v2-active .dashboard-body.progress-page .welcome-title,
     #app-screen .dashboard-body.progress-page h1.welcome-title {
-        font-size: 15px !important;
+        font-size: 23px !important;
     }
 }
 
@@ -876,7 +876,7 @@ body {
     .dashboard-body.progress-page .welcome-title,
     #app-screen.v2-active .dashboard-body.progress-page .welcome-title,
     #app-screen .dashboard-body.progress-page h1.welcome-title {
-        font-size: 13.5px !important;
+        font-size: 22px !important;
     }
 }
 
@@ -885,7 +885,7 @@ body {
     .dashboard-body.progress-page .welcome-title,
     #app-screen.v2-active .dashboard-body.progress-page .welcome-title,
     #app-screen .dashboard-body.progress-page h1.welcome-title {
-        font-size: 12px !important;
+        font-size: 20px !important;
     }
 }
 
