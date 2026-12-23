@@ -130,7 +130,7 @@ body {
 }
 
 /* ============================================================
-   ÉCRAN DE CONNEXION (CARTE PLEIN ÉCRAN)
+   ÉCRAN DE CONNEXION
    ============================================================ */
 #login-screen {
     background: linear-gradient(135deg, #f4f0ff 0%, #ffffff 50%, #e8d5ff 100%) !important;
@@ -3422,10 +3422,10 @@ body {
     right: 10px;
 }
 
-/* --- GRANDE CARTE V2 — coins doux (12px) : équilibre entre rectangulaire et arrondi --- */
+/* --- GRANDE CARTE V2 — coins doux (12px) --- */
 .dashboard-v2 .v2-balance-section {
     background: var(--v2-card-bg) !important; 
-    border-radius: 12px; /* 🆕 Compromis : carte douce mais nette */
+    border-radius: 12px;
     padding: 20px 20px 14px 20px;
     margin: 95px 0px 50px 0px; 
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 10px 25px rgba(0, 0, 0, 0.15); 
@@ -3485,7 +3485,7 @@ body {
     display: flex;
     align-items: center;
     background: #FFFFFF !important; 
-    border-radius: 8px; /* 🆕 Compromis */
+    border-radius: 8px;
     padding: 11px 20px;
     width: 100%; 
     margin-top: 6px;
@@ -3581,11 +3581,13 @@ body {
     width: 100%;
 }
 
-/* --- CARTE HISTORIQUE V2 — coins doux (12px) --- */
+/* --- 🆕 CARTE HISTORIQUE V2 — PLEINE LARGEUR (BORD À BORD) --- */
 .dashboard-v2 .v2-history {
     background: #ffffff !important;
-    border-radius: 12px !important; /* 🆕 Compromis */
-    padding: 18px 15px 12px 15px !important;
+    border-radius: 12px !important;
+    padding: 18px 20px 12px 20px !important;
+    margin-left: -20px !important;
+    margin-right: -20px !important;
     margin-bottom: 20px !important;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
     border: 1px solid rgba(0, 0, 0, 0.05) !important;
@@ -3613,12 +3615,11 @@ body {
     font-size: 24px; 
 }
 
-/* Bouton "Voir tout" — coins doux (8px) */
 .dashboard-v2 .v2-history-see-all {
     background: #1d4ed8 !important; 
     color: #FFFFFF !important; 
     padding: 6px 14px;
-    border-radius: 8px; /* 🆕 Compromis */
+    border-radius: 8px;
     font-size: 16px; 
     font-weight: 700;
     cursor: pointer;
@@ -3633,13 +3634,12 @@ body {
     padding: 10px 6px 8px 6px !important;
 }
 
-/* Lignes de transactions — coins doux (8px) */
 .dashboard-v2 .transaction-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px;
-    border-radius: 8px; /* 🆕 Compromis */
+    border-radius: 8px;
     margin-bottom: 8px;
     border: none;
     box-shadow: 0 2px 10px rgba(0,0,0,0.02);
