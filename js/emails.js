@@ -527,6 +527,7 @@ function buildUnifiedCard(rows, lang, accent) {
     const keys = TABLE_KEYS[code] || TABLE_KEYS['fr'] || {};
     const safeAccent = accent || '#2563eb';
     const bg = lightenHex(safeAccent, 94);
+    const FONT = "'Cabin',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
 
     const valueColorFor = (key, rawValue) => {
         const str = String(rawValue || '');
@@ -552,8 +553,8 @@ function buildUnifiedCard(rows, lang, accent) {
         const label = keys[r.key] || r.label || r.key || '';
         const vColor = valueColorFor(r.key, r.value);
         return `<div style="padding:12px 16px;">
-            <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#000000;margin:0 0 4px 0;line-height:1.2;">${escapeHtml(label)}</div>
-            <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;font-weight:700;color:${vColor};word-break:break-word;line-height:1.4;">${escapeHtml(r.value)}</div>
+            <div style="font-family:${FONT};font-size:10px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#000000;margin:0 0 4px 0;line-height:1.2;">${escapeHtml(label)}</div>
+            <div style="font-family:${FONT};font-size:14px;font-weight:700;color:${vColor};word-break:break-word;line-height:1.4;">${escapeHtml(r.value)}</div>
         </div>`;
     }).join('');
 
@@ -574,9 +575,10 @@ function buildDetailsTable(rows, lang, accent) {
 
 function buildCtaButton(text, url, color) {
     const safeColor = escapeHtml(color || '#2563eb');
+    const FONT = "'Cabin',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
     return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr>
 <td bgcolor="${safeColor}" style="border-radius:8px;">
-<a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 28px;font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0.3px;">${escapeHtml(text)} →</a>
+<a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 28px;font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;font-family:${FONT};letter-spacing:0.3px;">${escapeHtml(text)} →</a>
 </td></tr></table>`;
 }
 
@@ -587,10 +589,11 @@ function buildCtaButton(text, url, color) {
 function buildEmailHTML({ lang, subject, greeting, intro, introExtra, cardsHTML, ctaHTML, footer, accent, preheader, adminStyle }) {
     const safeAccent = escapeHtml(accent || '#2563eb');
     const isAdmin = adminStyle === true;
+    const FONT = "'Cabin',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
     const headerHTML = isAdmin ? '' : `
         <tr>
           <td bgcolor="${safeAccent}" align="center" style="padding:18px 12px;">
-            <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;font-weight:800;color:#ffffff;letter-spacing:2px;">APP PAY</div>
+            <div style="font-family:${FONT};font-size:16px;font-weight:800;color:#ffffff;letter-spacing:2px;">APP PAY</div>
           </td>
         </tr>`;
     const introExtraHTML = introExtra ? `<div style="margin:0 0 12px 0;">${introExtra}</div>` : '';
@@ -602,25 +605,32 @@ function buildEmailHTML({ lang, subject, greeting, intro, introExtra, cardsHTML,
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>${escapeHtml(subject)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap');
+body, table, td, p, div, a { font-family: ${FONT} !important; }
+</style>
 </head>
-<body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#111111;">
+<body style="margin:0;padding:0;background:#ffffff;font-family:${FONT};color:#111111;">
 ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#ffffff;font-size:1px;line-height:1px;">${escapeHtml(preheader)}</div>` : ''}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;margin:0;padding:0;border-collapse:collapse;width:100%;">
 <tr><td align="left" style="padding:0;margin:0;text-align:left;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:100%;background:#ffffff;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:100%;background:#ffffff;border-collapse:collapse;font-family:${FONT};">
 ${headerHTML}
 <tr><td style="padding:20px 12px 6px 12px;">
-<p style="margin:0 0 10px 0;font-size:14px;font-weight:700;color:#000000;line-height:1.4;">${escapeHtml(greeting)}</p>
-<p style="margin:0 0 10px 0;font-size:12.5px;line-height:1.55;color:#111111;">${escapeHtml(intro)}</p>
+<p style="margin:0 0 10px 0;font-size:14px;font-weight:700;color:#000000;line-height:1.4;font-family:${FONT};">${escapeHtml(greeting)}</p>
+<p style="margin:0 0 10px 0;font-size:12.5px;line-height:1.55;color:#111111;font-family:${FONT};">${escapeHtml(intro)}</p>
 ${introExtraHTML}
 </td></tr>
 ${cardsWrapperHTML}
 ${ctaWrapperHTML}
 <tr><td style="padding:14px 12px 18px 12px;">
-<p style="margin:0;font-size:11.5px;line-height:1.55;color:#111111;">${escapeHtml(footer)}</p>
+<p style="margin:0;font-size:11.5px;line-height:1.55;color:#111111;font-family:${FONT};">${escapeHtml(footer)}</p>
 </td></tr>
 <tr><td bgcolor="#f9fafb" align="center" style="padding:12px 12px;border-top:1px solid #e5e7eb;">
-<p style="margin:0;font-size:10px;color:#111111;">© ${new Date().getFullYear()} APP PAY</p>
+<p style="margin:0;font-size:10px;color:#111111;font-family:${FONT};">© ${new Date().getFullYear()} APP PAY</p>
 </td></tr>
 </table>
 </td></tr>
