@@ -164,7 +164,7 @@ function getV2CardGradient(color) {
 
 // ============================================================
 // 🆕 INJECTION DE LA RÈGLE CSS POUR LA BORDURE IBAN
-// (bordure = couleur de la carte, appliquée à chaud)
+// ✅ Bordure 3px + anneau lumineux externe → très visible sur mobile
 // ============================================================
 function injectIbanBorderStyle(borderColor, shadowColor) {
     let styleTag = document.getElementById('v2-iban-border-style');
@@ -175,9 +175,12 @@ function injectIbanBorderStyle(borderColor, shadowColor) {
     }
     styleTag.textContent = `
         .dashboard-v2 .v2-iban-integrated {
-            border: 2px solid ${borderColor} !important;
+            border: 3px solid ${borderColor} !important;
             border-radius: 10px !important;
-            box-shadow: 0 6px 20px ${shadowColor}, inset 0 1px 0 rgba(255,255,255,0.5) !important;
+            box-shadow:
+                0 0 0 3px ${shadowColor},
+                0 8px 24px ${shadowColor},
+                inset 0 1px 0 rgba(255,255,255,0.5) !important;
         }
     `;
 }
