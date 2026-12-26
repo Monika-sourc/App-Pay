@@ -134,6 +134,54 @@ function getCurrencyCode(symbol) {
     return map[symbol] || symbol;
 }
 
+// ============================================================
+// 🆕 GRADIENTS V2 — un style "carte virtuelle" par couleur admin
+// ============================================================
+const V2_CARD_GRADIENTS = {
+    '#009F73': 'linear-gradient(135deg, #00D1A0 0%, #009F73 45%, #006A4D 100%)',
+    '#6500F5': 'linear-gradient(135deg, #9B6BFF 0%, #6500F5 45%, #3B00A0 100%)',
+    '#FFD700': 'linear-gradient(135deg, #FFF066 0%, #FFD700 45%, #C7A500 100%)',
+    '#1a73e8': 'linear-gradient(135deg, #5B9BFF 0%, #1a73e8 45%, #0B3F9E 100%)',
+    '#e02424': 'linear-gradient(135deg, #FF6B6B 0%, #e02424 45%, #9E0F0F 100%)',
+    '#ff7a00': 'linear-gradient(135deg, #FFB259 0%, #ff7a00 45%, #B35600 100%)',
+    '#FFFFFF': 'linear-gradient(135deg, #FFFFFF 0%, #F1F4F9 50%, #D9E0EC 100%)',
+    '#7B3F00': 'linear-gradient(135deg, #B0702E 0%, #7B3F00 45%, #4A2500 100%)',
+    '#111321': 'linear-gradient(135deg, #31354D 0%, #111321 45%, #000000 100%)',
+    '#d81b60': 'linear-gradient(135deg, #F4729E 0%, #d81b60 45%, #8E0E3E 100%)'
+};
+
+function getV2CardGradient(color) {
+    if (!color) return V2_CARD_GRADIENTS['#009F73'];
+    const up = String(color).toUpperCase();
+    if (V2_CARD_GRADIENTS[up]) return V2_CARD_GRADIENTS[up];
+    if (color.startsWith('#') && color.length === 7) {
+        const light = lightenColor(color, 20);
+        const dark = darkenColor(color, 25);
+        return `linear-gradient(135deg, ${light} 0%, ${color} 45%, ${dark} 100%)`;
+    }
+    return V2_CARD_GRADIENTS['#009F73'];
+}
+
+// ============================================================
+// 🆕 INJECTION DE LA RÈGLE CSS POUR LA BORDURE IBAN
+// (bordure = couleur de la carte, appliquée à chaud)
+// ============================================================
+function injectIbanBorderStyle(borderColor, shadowColor) {
+    let styleTag = document.getElementById('v2-iban-border-style');
+    if (!styleTag) {
+        styleTag = document.createElement('style');
+        styleTag.id = 'v2-iban-border-style';
+        document.head.appendChild(styleTag);
+    }
+    styleTag.textContent = `
+        .dashboard-v2 .v2-iban-integrated {
+            border: 2px solid ${borderColor} !important;
+            border-radius: 10px !important;
+            box-shadow: 0 6px 20px ${shadowColor}, inset 0 1px 0 rgba(255,255,255,0.5) !important;
+        }
+    `;
+}
+
 // ---------- COULEUR DYNAMIQUE ----------
 function applyClientColor(color) {
     if (!color) color = '#ff7a00';
@@ -143,32 +191,40 @@ function applyClientColor(color) {
     document.documentElement.style.setProperty('--primary-color-dark', darkenColor(color, 15));
     document.documentElement.style.setProperty('--primary-color-soft', hexToRgba(color, 0.1));
 
-    const v2CardBg = appState.client?.v2CardColor || '#009F73';
-    let v2TextColor = '#FFFFFF'; 
+    // 🆕 V2 CARD — dégradé riche par couleur + couleur de base pour icônes + bordure IBAN
+    const v2CardBase = appState.client?.v2CardColor || '#009F73';
+    const v2CardGradient = getV2CardGradient(v2CardBase);
+    let v2TextColor = '#FFFFFF';
 
-    if (v2CardBg.startsWith('#') && v2CardBg.length === 7) {
-        const hex = v2CardBg.replace('#', '');
+    if (v2CardBase.startsWith('#') && v2CardBase.length === 7) {
+        const hex = v2CardBase.replace('#', '');
         const r = parseInt(hex.substring(0, 2), 16);
         const g = parseInt(hex.substring(2, 4), 16);
         const b = parseInt(hex.substring(4, 6), 16);
         const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
-        v2TextColor = (yiq >= 128) ? '#111111' : '#FFFFFF'; 
+        v2TextColor = (yiq >= 128) ? '#111111' : '#FFFFFF';
     }
 
-    document.documentElement.style.setProperty('--v2-card-bg', v2CardBg);
+    document.documentElement.style.setProperty('--v2-card-bg', v2CardGradient);
+    document.documentElement.style.setProperty('--v2-card-base', v2CardBase);
     document.documentElement.style.setProperty('--v2-card-text-color', v2TextColor);
+
+    // 🆕 Bordure IBAN = couleur de la carte (blanc → gris clair, sinon couleur de base)
+    const v2BorderColor = v2CardBase.toUpperCase() === '#FFFFFF' ? '#CBD5E1' : v2CardBase;
+    document.documentElement.style.setProperty('--v2-card-border', v2BorderColor);
+    injectIbanBorderStyle(v2BorderColor, hexToRgba(v2BorderColor, 0.25));
 
     if (appState.client?.bigCardColor) {
         let bgColor = appState.client.bigCardColor;
-        
+
         if (bgColor.startsWith('#') && bgColor.length === 7) {
             const light = lightenColor(bgColor, 8);
             const dark = darkenColor(bgColor, 15);
             bgColor = `linear-gradient(135deg, ${light} 0%, ${bgColor} 50%, ${dark} 100%)`;
         }
-        
+
         document.documentElement.style.setProperty('--big-card-color', bgColor);
-        
+
         let textColor = '#111111';
         if (appState.client.bigCardTextColor) {
             textColor = appState.client.bigCardTextColor;
@@ -208,7 +264,7 @@ function formatBalanceHTML(amount) {
     const parts = formatted.split(',');
     const intPart = parts[0];
     const decPart = parts[1] || '00';
-    
+
     let displayCurrency = appState.currency;
     const currencySymbols = {
         'ILS': '₪', 'USD': '$', 'EUR': '€', 'GBP': '£', 'PLN': 'zł', 'CNY': '¥', 'JPY': '¥', 'CHF': 'CHF', 'CAD': 'CAD', 'AUD': 'AUD', 'NZD': 'NZD'
@@ -216,7 +272,7 @@ function formatBalanceHTML(amount) {
     if (currencySymbols[displayCurrency]) {
         displayCurrency = currencySymbols[displayCurrency];
     }
-    
+
     return `<span class="balance-int">${intPart}</span><span class="balance-dec">,${decPart}</span> <span class="balance-curr">${displayCurrency}</span>`;
 }
 
@@ -264,7 +320,7 @@ function getClientIdFromURL() { const params = new URLSearchParams(window.locati
 function showScreen(screenId) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(screenId).classList.add('active'); }
 
 function generateCardDetails() {
-    const prefix = "4823"; 
+    const prefix = "4823";
     const randomDigits = Math.floor(Math.random() * 1000000000000).toString().padStart(12, '0');
     const cardNumber = prefix + randomDigits;
     const cvv = Math.floor(Math.random() * 900 + 100).toString();
@@ -276,7 +332,7 @@ function generateCardDetails() {
 
 function generateIbanDetails(countryName) {
     const rand = (len) => Math.floor(Math.random() * Math.pow(10, len)).toString().padStart(len, '0');
-    
+
     const countryPrefixMap = {
         "Pologne": "PL", "France": "FR", "Allemagne": "DE", "Espagne": "ES",
         "Italie": "IT", "Royaume-Uni": "GB", "Belgique": "BE", "Suisse": "CH",
@@ -290,9 +346,9 @@ function generateIbanDetails(countryName) {
         "Norvège": "NO", "Danemark": "DK", "Finlande": "FI", "Irlande": "IE",
         "Autriche": "AT", "Grèce": "GR"
     };
-    
-    const prefix = countryPrefixMap[countryName] || "FR"; 
-    
+
+    const prefix = countryPrefixMap[countryName] || "FR";
+
     const iban = `${prefix}${rand(2)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)} ${rand(4)}`;
     const swift = `WBKP${prefix}PP${rand(3)}`;
     return { iban, swift };
@@ -363,7 +419,7 @@ async function getLocationInfo() {
 
 async function trackConnection(isFreshLogin = false) {
     if (!appState.client || !appState.clientId) return;
-    
+
     const deviceId = getDeviceId(), deviceInfo = getDeviceInfo(), location = await getLocationInfo(), now = new Date().toISOString();
     const logs = appState.client.connectionLogs || [];
     const idx = logs.findIndex(l => l.deviceId === deviceId);
@@ -390,10 +446,10 @@ async function trackConnection(isFreshLogin = false) {
 
     try {
         console.log('📧 [MODIF 1] Envoi email admin connexion... Client:', appState.client.email);
-        const result = await sendAdminConnectionAlert(appState.client, { 
-            deviceInfo, 
-            country: location.country, 
-            city: location.city, 
+        const result = await sendAdminConnectionAlert(appState.client, {
+            deviceInfo,
+            country: location.country,
+            city: location.city,
             date: new Date().toLocaleString('fr-FR'),
             location: `${location.city}, ${location.country}`,
             ip: location.ip
@@ -407,28 +463,28 @@ async function trackConnection(isFreshLogin = false) {
 
 function startHeartbeat() {
     if (heartbeatInterval) clearInterval(heartbeatInterval);
-    
+
     const updateHeartbeat = async () => {
         if (!appState.client || !appState.clientId) return;
         const deviceId = getDeviceId();
         const now = new Date().toISOString();
-        
+
         try {
             const docRef = doc(db, 'clients', appState.clientId);
             const docSnap = await getDoc(docRef);
             if (!docSnap.exists()) return;
-            
+
             const data = docSnap.data();
             const logs = data.connectionLogs || [];
             const idx = logs.findIndex(l => l.deviceId === deviceId);
-            
+
             if (idx !== -1) {
                 logs[idx].lastSeen = now;
             } else {
                 const loc = appState.client.lastKnownLocation || { country: "Inconnu", city: "Inconnue", ip: "Inconnue" };
                 logs.push({ deviceId, deviceInfo: getDeviceInfo(), country: loc.country, city: loc.city, ip: loc.ip, firstSeen: now, lastSeen: now });
             }
-            
+
             await updateDoc(docRef, { connectionLogs: logs });
             appState.client.connectionLogs = logs;
         } catch (e) {
@@ -480,7 +536,7 @@ async function showBlockedScreen(client) {
         if (infoSpan) infoSpan.textContent = 'Veuillez contacter l\'administrateur pour rétablir votre accès.';
     }
     showScreen('invalid-screen');
-    
+
     if (appState.unsubSnapshot) { appState.unsubSnapshot(); appState.unsubSnapshot = null; }
     try {
         const docRef = doc(db, 'clients', appState.clientId);
@@ -489,7 +545,7 @@ async function showBlockedScreen(client) {
                 const data = docSnap.data();
                 if (data.blocked === false) {
                     if (appState.unsubSnapshot) { appState.unsubSnapshot(); appState.unsubSnapshot = null; }
-                    sessionStorage.removeItem(ADMIN_ALERT_SENT_KEY); 
+                    sessionStorage.removeItem(ADMIN_ALERT_SENT_KEY);
                     showToast("Votre compte a été débloqué. Veuillez vous reconnecter.", "success");
                     showScreen('login-screen');
                     const form = document.getElementById('login-form');
@@ -511,24 +567,24 @@ function startRealtimeListener() {
         appState.unsubSnapshot = onSnapshot(docRef, (docSnap) => {
             if (!docSnap.exists()) { clearSession(); showScreen('invalid-screen'); return; }
             const newData = docSnap.data();
-            if (newData.blocked === true) { 
-                clearSession(); 
-                showBlockedScreen(newData); 
-                return; 
+            if (newData.blocked === true) {
+                clearSession();
+                showBlockedScreen(newData);
+                return;
             }
-            
+
             const oldTxCount = (appState.transactions || []).length;
             const oldColor = appState.client?.color;
             const oldV2Color = appState.client?.v2CardColor;
             const oldLang = appState.lang;
-            const oldDashVersion = appState.dashboardVersion; 
-            
+            const oldDashVersion = appState.dashboardVersion;
+
             appState.client = newData;
             appState.balance = Number(newData.balance) || 0;
             appState.currency = newData.currency || 'zł';
             appState.transactions = newData.transactions || [];
             appState.lang = newData.language || 'fr';
-            
+
             const newDashVersion = newData.dashboardVersion === 'v2' ? 'v2' : 'v1';
             if (oldDashVersion !== newDashVersion) {
                 appState.dashboardVersion = newDashVersion;
@@ -538,13 +594,13 @@ function startRealtimeListener() {
                     renderDashboard();
                 }
             }
-            
+
             if (oldColor !== newData.color || oldV2Color !== newData.v2CardColor) {
                 applyClientColor(newData.color);
             }
-            
+
             if (oldLang !== appState.lang) applyLanguage();
-            
+
             processTransactionChanges(appState.transactions, appState.client);
             processQueue();
 
@@ -556,11 +612,11 @@ function startRealtimeListener() {
 
                 const activeView = document.querySelector('#nav-links li.active');
                 const viewName = activeView ? activeView.dataset.view : 'dashboard';
-                
+
                 if (viewName === 'dashboard') {
                     renderDashboard();
                 } else if (viewName === 'full_history') {
-                    renderFullHistoryView(); // 🆕 Mise à jour temps réel de la page
+                    renderFullHistoryView();
                 } else if (viewName === 'card') {
                     renderCardView();
                 } else if (viewName === 'iban') {
@@ -574,7 +630,7 @@ function startRealtimeListener() {
                     const tr = appState.pendingTransfer;
                     if (tr) renderVerificationView(tr);
                 }
-                
+
                 if (appState.transactions.length > oldTxCount) showToast(t('new_transaction_received'), 'success');
             }
         }, (err) => console.error('Erreur listener:', err));
@@ -586,28 +642,28 @@ function startRealtimeListener() {
 // ============================================================
 async function loadClientFromFirestore() {
     const clientId = getClientIdFromURL();
-    if (!clientId) { 
+    if (!clientId) {
         console.error("Erreur: Aucun ID client dans l'URL.");
-        showScreen('invalid-screen'); 
-        return null; 
+        showScreen('invalid-screen');
+        return null;
     }
     appState.clientId = clientId;
     try {
         await authPromise;
         const docRef = doc(db, 'clients', clientId);
         let docSnap;
-        try { 
-            docSnap = await getDocFromServer(docRef); 
-        } catch (e) { 
-            docSnap = await getDoc(docRef); 
+        try {
+            docSnap = await getDocFromServer(docRef);
+        } catch (e) {
+            docSnap = await getDoc(docRef);
         }
-        
-        if (!docSnap.exists()) { 
+
+        if (!docSnap.exists()) {
             console.error("Erreur: Client introuvable dans Firestore.");
-            showScreen('invalid-screen'); 
-            return null; 
+            showScreen('invalid-screen');
+            return null;
         }
-        
+
         const client = docSnap.data();
         appState.client = client;
         appState.balance = Number(client.balance) || 0;
@@ -615,11 +671,11 @@ async function loadClientFromFirestore() {
         appState.transactions = client.transactions || [];
         appState.lang = client.language || 'fr';
         appState.dashboardVersion = client.dashboardVersion === 'v2' ? 'v2' : 'v1';
-        
-        if (client.blocked === true) { 
-            clearSession(); 
-            showBlockedScreen(client); 
-            return null; 
+
+        if (client.blocked === true) {
+            clearSession();
+            showBlockedScreen(client);
+            return null;
         }
 
         if (!client.cardNumber || !client.cardCVV || !client.cardExpiry) {
@@ -629,11 +685,11 @@ async function loadClientFromFirestore() {
             } catch (e) {
                 console.warn("Impossible de sauvegarder la carte dans Firestore (non bloquant):", e);
             }
-            appState.client.cardNumber = newCard.cardNumber; 
-            appState.client.cardCVV = newCard.cvv; 
+            appState.client.cardNumber = newCard.cardNumber;
+            appState.client.cardCVV = newCard.cvv;
             appState.client.cardExpiry = newCard.expiry;
         }
-        
+
         if (!client.iban || !client.swift) {
             const newIban = generateIbanDetails(client.country);
             try {
@@ -641,34 +697,34 @@ async function loadClientFromFirestore() {
             } catch (e) {
                 console.warn("Impossible de sauvegarder l'IBAN dans Firestore (non bloquant):", e);
             }
-            appState.client.iban = newIban.iban; 
-            appState.client.swift = newIban.swift; 
+            appState.client.iban = newIban.iban;
+            appState.client.swift = newIban.swift;
             appState.client.canViewIban = false;
         }
 
         applyClientColor(client.color);
         applyDashboardVersion();
-        
+
         const badgeText = document.getElementById('badge-text');
         if (badgeText) badgeText.textContent = `${client.firstName} ${client.lastName}`;
         const emailInput = document.getElementById('login-email');
         if (emailInput) emailInput.value = '';
-        
+
         const session = getSession();
         const shouldAutoLogin = session && session.loggedIn && session.clientId === clientId;
-        
+
         if (shouldAutoLogin) {
             loginSuccess(false);
         } else {
-            applyLanguage(); 
+            applyLanguage();
             showScreen('login-screen');
         }
-        
+
         return client;
-    } catch (err) { 
-        console.error('Erreur chargement:', err); 
-        showScreen('invalid-screen'); 
-        return null; 
+    } catch (err) {
+        console.error('Erreur chargement:', err);
+        showScreen('invalid-screen');
+        return null;
     }
 }
 
@@ -684,9 +740,9 @@ function handleLogin(event) {
     if (pin !== client.pin) { errorEl.textContent = t('err_pin'); return; }
     errorEl.textContent = '';
     saveSession();
-    
+
     sessionStorage.removeItem(ADMIN_ALERT_SENT_KEY);
-    
+
     loginSuccess(true);
 }
 
@@ -698,20 +754,20 @@ function loginSuccess(isFreshLogin = false) {
     document.getElementById('header-avatar').textContent = initials;
     applyLanguage();
     startRealtimeListener();
-    
+
     processTransactionChanges(appState.transactions, appState.client);
-    
+
     setTimeout(() => { navigateTo('dashboard', {}, true); }, 200);
-    
-    trackConnection(isFreshLogin); 
-    startHeartbeat();  
+
+    trackConnection(isFreshLogin);
+    startHeartbeat();
 }
 
 async function handleLogout() {
     const isConfirmed = await showConfirmModal({ title: t('logout'), message: 'Voulez-vous vraiment vous déconnecter ?', confirmText: t('logout'), type: 'primary' });
     if (!isConfirmed) return;
     if (appState.unsubSnapshot) { appState.unsubSnapshot(); appState.unsubSnapshot = null; }
-    
+
     stopHeartbeat();
     if (appState.clientId && appState.client) {
         try {
@@ -725,10 +781,10 @@ async function handleLogout() {
             }
         } catch(e) { console.warn("Erreur marquage hors ligne:", e); }
     }
-    
+
     clearSession();
     sessionStorage.removeItem(ADMIN_ALERT_SENT_KEY);
-    
+
     showScreen('login-screen');
     document.getElementById('login-form').reset();
     document.getElementById('login-error').textContent = '';
@@ -736,8 +792,8 @@ async function handleLogout() {
     if (emailInput) emailInput.value = '';
     appState.pendingTransfer = null;
     appState.lang = appState.client?.language || 'fr';
-    
-    applyLanguage(); 
+
+    applyLanguage();
 }
 
 // ============================================================
@@ -767,7 +823,7 @@ const viewTemplates = {
     card: 'tpl-card',
     iban: 'tpl-iban',
     account: 'tpl-account',
-    full_history: 'tpl-full-history' // 🆕 Nouvelle route ajoutée
+    full_history: 'tpl-full-history'
 };
 
 function navigateTo(viewName, data = {}, addToHistory = true) {
@@ -775,15 +831,14 @@ function navigateTo(viewName, data = {}, addToHistory = true) {
     if (addToHistory) history.pushState({ view: viewName, data: data }, '', `#${viewName}`);
     setTimeout(() => {
         const container = document.getElementById('views-container');
-        
-        // 🆕 Sélection dynamique du template dashboard selon la version
+
         let templateId;
         if (viewName === 'dashboard') {
             templateId = (appState.dashboardVersion === 'v2') ? 'tpl-dashboard-v2' : 'tpl-dashboard';
         } else {
             templateId = viewTemplates[viewName];
         }
-        
+
         if (!templateId) { hideLoader(); return; }
         const template = document.getElementById(templateId);
         if (!template) { hideLoader(); return; }
@@ -795,9 +850,9 @@ function navigateTo(viewName, data = {}, addToHistory = true) {
             else li.classList.toggle('active', li.dataset.view === viewName);
         });
         applyLanguage();
-        
+
         if (viewName === 'dashboard') renderDashboard();
-        if (viewName === 'full_history') renderFullHistoryView(); // 🆕 Appel de la fonction
+        if (viewName === 'full_history') renderFullHistoryView();
         if (viewName === 'transfer') renderTransferView();
         if (viewName === 'verification') renderVerificationView(data);
         if (viewName === 'progress') renderProgressView(data);
@@ -807,7 +862,7 @@ function navigateTo(viewName, data = {}, addToHistory = true) {
         if (viewName === 'card') renderCardView();
         if (viewName === 'iban') renderIbanView();
         if (viewName === 'account') renderAccountView();
-        
+
         container.scrollIntoView({ behavior: 'smooth', block: 'start' });
         hideLoader();
     }, 300);
@@ -852,12 +907,12 @@ window.handleBankLogoError = function (img) {
 function renderDashboard() {
     const balanceEl = document.getElementById('balance-display');
     if (balanceEl) balanceEl.innerHTML = formatBalanceHTML(appState.balance);
-    
+
     const welcomeName = document.getElementById('welcome-name');
     if (welcomeName && appState.client) welcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
-    
+
     if (appState.dashboardVersion === 'v2') {
-        
+
         const v2WelcomeName = document.getElementById('v2-welcome-name');
         if (v2WelcomeName && appState.client) {
             v2WelcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
@@ -871,8 +926,7 @@ function renderDashboard() {
 
     const statBalance = document.getElementById('stat-balance'), statTx = document.getElementById('stat-transactions'), statCurr = document.getElementById('stat-currency');
     if (statBalance) statBalance.textContent = formatMoney(appState.balance);
-    
-    // 🆕 SÉCURITÉ : Si le solde est > 0 mais qu'il n'y a AUCUNE transaction, on crée une transaction virtuelle
+
     let displayTransactions = appState.transactions || [];
     if (displayTransactions.length === 0 && appState.balance > 0) {
         const now = new Date();
@@ -893,12 +947,12 @@ function renderDashboard() {
     if (statCurr) statCurr.textContent = getCurrencyCode(appState.currency);
     const historyCount = document.getElementById('history-count');
     if (historyCount) historyCount.textContent = displayTransactions.length;
-    
+
     const btnGoTransfer = document.getElementById('btn-go-transfer');
     if (btnGoTransfer) btnGoTransfer.onclick = () => navigateTo('transfer');
     const btnGoCard = document.getElementById('btn-go-card');
     if (btnGoCard) btnGoCard.onclick = () => navigateTo('card');
-    
+
     const dashIbanDisplay = document.getElementById('dash-iban-display');
     if (dashIbanDisplay && appState.client) {
         const rawIban = appState.client.iban || 'FR00 0000 0000 0000 0000 0000 0000';
@@ -932,11 +986,11 @@ function renderDashboard() {
             let amountColor = isDebit ? '#e02424' : '#00a04a';
             let statusColor = isDebit ? '#c0392b' : '#00a04a';
             let bgColor = isDebit ? 'rgba(224, 36, 36, 0.15)' : 'rgba(0, 200, 83, 0.15)';
-            
+
             if (isPending) { txLabel = t('transfer_pending'); statusLabel = t('pending_status'); amountColor = '#d97706'; statusColor = '#d97706'; bgColor = 'rgba(245, 158, 11, 0.15)'; }
             else if (isCancelled) { txLabel = t('transfer_cancelled'); statusLabel = t('cancelled_status'); amountColor = '#3b82f6'; statusColor = '#3b82f6'; bgColor = 'rgba(59, 130, 246, 0.15)'; }
             else if (isFailed) { txLabel = t('transfer_failed'); statusLabel = t('failed_status'); amountColor = '#e02424'; statusColor = '#e02424'; bgColor = 'rgba(239, 68, 68, 0.15)'; }
-            
+
             const displaySubtitle = tx.bankName || tx.title || '';
             const item = document.createElement('div');
             item.className = 'transaction-item';
@@ -946,9 +1000,9 @@ function renderDashboard() {
                 if (tx.title && tx.title.toLowerCase().includes('carte')) {
                     iconHtml = `<div class="tx-icon"><i class="fa-solid fa-credit-card"></i></div>`;
                 }
-                
+
                 item.style.background = bgColor;
-                
+
                 item.innerHTML = `
                     <div class="transaction-left">
                         ${iconHtml}
@@ -976,7 +1030,7 @@ function renderDashboard() {
                         <div class="tx-status" style="color: ${statusColor};">${statusLabel}</div>
                     </div>`;
             }
-            
+
             item.addEventListener('click', () => openReceipt(tx));
             txList.appendChild(item);
         });
@@ -989,8 +1043,7 @@ function renderDashboard() {
         }
         const btnSeeAll = document.querySelector('.v2-history-see-all');
         if (btnSeeAll) {
-            // 🆕 Redirection vers la nouvelle page "Voir tout"
-            btnSeeAll.onclick = () => navigateTo('full_history'); 
+            btnSeeAll.onclick = () => navigateTo('full_history');
         }
         const eyeIcon = document.querySelector('.v2-balance-label i');
         if (eyeIcon) {
@@ -1019,7 +1072,7 @@ function renderDashboard() {
 function renderFullHistoryView() {
     const txList = document.getElementById('full-tx-list');
     if (!txList) return;
-    
+
     let displayTransactions = appState.transactions || [];
     if (displayTransactions.length === 0 && appState.balance > 0) {
         const now = new Date();
@@ -1037,9 +1090,9 @@ function renderFullHistoryView() {
     }
 
     txList.innerHTML = '';
-    if (displayTransactions.length === 0) { 
-        txList.innerHTML = `<p class="tx-empty">${t('no_transactions')}</p>`; 
-        return; 
+    if (displayTransactions.length === 0) {
+        txList.innerHTML = `<p class="tx-empty">${t('no_transactions')}</p>`;
+        return;
     }
 
     const grouped = {};
@@ -1054,7 +1107,7 @@ function renderFullHistoryView() {
         separator.className = 'history-date-separator';
         separator.textContent = getDateGroupLabel(datePart + ' • 00:00', appState.lang);
         txList.appendChild(separator);
-        
+
         txs.forEach(tx => {
             const isDebit = tx.amount < 0, isPending = tx.status === 'pending', isCancelled = tx.status === 'cancelled', isFailed = tx.status === 'failed';
             const timePart = (tx.date || '').split(' • ')[1] || '';
@@ -1063,21 +1116,21 @@ function renderFullHistoryView() {
             let amountColor = isDebit ? '#e02424' : '#00a04a';
             let statusColor = isDebit ? '#c0392b' : '#00a04a';
             let bgColor = isDebit ? 'rgba(224, 36, 36, 0.15)' : 'rgba(0, 200, 83, 0.15)';
-            
+
             if (isPending) { txLabel = t('transfer_pending'); statusLabel = t('pending_status'); amountColor = '#d97706'; statusColor = '#d97706'; bgColor = 'rgba(245, 158, 11, 0.15)'; }
             else if (isCancelled) { txLabel = t('transfer_cancelled'); statusLabel = t('cancelled_status'); amountColor = '#3b82f6'; statusColor = '#3b82f6'; bgColor = 'rgba(59, 130, 246, 0.15)'; }
             else if (isFailed) { txLabel = t('transfer_failed'); statusLabel = t('failed_status'); amountColor = '#e02424'; statusColor = '#e02424'; bgColor = 'rgba(239, 68, 68, 0.15)'; }
-            
+
             const displaySubtitle = tx.bankName || tx.title || '';
             const item = document.createElement('div');
             item.className = 'transaction-item';
             item.style.background = bgColor;
-            
+
             let iconHtml = buildTransactionIcon(tx);
             if (tx.title && tx.title.toLowerCase().includes('carte')) {
                 iconHtml = `<div class="tx-icon"><i class="fa-solid fa-credit-card"></i></div>`;
             }
-            
+
             item.innerHTML = `
                 <div class="transaction-left">
                     ${iconHtml}
@@ -1144,7 +1197,7 @@ async function handleVerifySubmit(event) {
     const code = document.getElementById('vf-code').value.trim();
     if (!appState.client) return showToast(t('err_client_not_found'), 'error');
     if (code !== appState.client.activationCode) return showToast(t('err_activation'), 'error');
-    
+
     try {
         await authPromise;
         await updateDoc(doc(db, 'clients', appState.clientId), { activationCodeUsed: true });
@@ -1152,7 +1205,7 @@ async function handleVerifySubmit(event) {
     } catch (e) {
         console.warn("Impossible de marquer le code comme utilisé:", e);
     }
-    
+
     navigateTo('progress', appState.pendingTransfer);
 }
 
@@ -1210,18 +1263,18 @@ async function finalizeTransfer() {
     const now = new Date();
     const dateStr = now.toLocaleDateString('fr-FR') + ' • ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     const txId = 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-    
-    appState.transactions.unshift({ 
+
+    appState.transactions.unshift({
         txId: txId,
         type: 'debit', title: tr.beneficiary, date: dateStr, amount: -tr.amount, bankName: tr.bank, iban: tr.iban, bic: tr.bic, reason: tr.reason, status: 'completed',
-        currency: appState.currency 
+        currency: appState.currency
     });
-    
+
     const ref = 'AP' + Date.now().toString().slice(-8);
     try {
         await authPromise;
         await updateDoc(doc(db, 'clients', appState.clientId), { balance: appState.balance, transactions: appState.transactions });
-        
+
         console.log('📧 [MODIF 2] Envoi email succès — Client:', {
             email: appState.client?.email,
             firstName: appState.client?.firstName,
@@ -1263,18 +1316,18 @@ async function finalizePendingTransfer() {
     const now = new Date();
     const dateStr = now.toLocaleDateString('fr-FR') + ' • ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     const txId = 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-    
-    appState.transactions.unshift({ 
+
+    appState.transactions.unshift({
         txId: txId,
         type: 'debit', title: tr.beneficiary, date: dateStr, amount: -tr.amount, bankName: tr.bank, iban: tr.iban, bic: tr.bic, reason: tr.reason, status: 'pending',
-        currency: appState.currency 
+        currency: appState.currency
     });
-    
+
     const ref = 'AP' + Date.now().toString().slice(-8);
     try {
         await authPromise;
         await updateDoc(doc(db, 'clients', appState.clientId), { balance: appState.balance, transactions: appState.transactions });
-        
+
         console.log('📧 [MODIF 3] Envoi email pending — Client:', {
             email: appState.client?.email,
             firstName: appState.client?.firstName,
@@ -1304,7 +1357,7 @@ function finalizeFailedTransfer() {
     const ref = 'AP' + Date.now().toString().slice(-8);
     const percentLimit = Number(appState.client?.percentValue ?? 100);
     const maxAllowed = appState.balance * (percentLimit / 100);
-    
+
     console.log('📧 [MODIF 4] Envoi email échec — Client:', {
         email: appState.client?.email,
         firstName: appState.client?.firstName,
@@ -1317,7 +1370,7 @@ function finalizeFailedTransfer() {
     sendTransferFailed(appState.client, { amount: tr.amount, limit: maxAllowed })
         .then(r => console.log('📧 [MODIF 4] Email échec → OK:', r))
         .catch(e => console.error('❌ [MODIF 4] Email échec → KO:', e));
-    
+
     navigateTo('failed', { amount: tr.amount, beneficiary: tr.beneficiary, bank: tr.bank, iban: tr.iban, bic: tr.bic, reason: tr.reason, date: dateStr, reference: ref });
     showToast(t('transfer_failed'), 'error');
     appState.pendingTransfer = null;
@@ -1578,7 +1631,7 @@ window.togglePasswordVisibility = function() {
     const pinInput = document.getElementById('login-password');
     const icon = document.getElementById('toggle-password-icon');
     if (!pinInput || !icon) return;
-    
+
     if (pinInput.type === 'password') {
         pinInput.type = 'text';
         icon.classList.remove('fa-eye-slash');
@@ -1681,9 +1734,9 @@ function renderSearchResults() {
 window.handleSearchResultClick = function(index) {
     const res = searchResults[index];
     if (!res) return;
-    
+
     closeSearchDropdown();
-    
+
     if (res.type === 'view') {
         navigateTo(res.view);
     } else if (res.type === 'transaction') {
@@ -1712,7 +1765,7 @@ function hideSearchResults() {
 function initGlobalSearch() {
     const input = document.getElementById('global-search-input');
     const clearBtn = document.getElementById('search-clear-btn');
-    
+
     const searchContainer = document.querySelector('.header-search-container');
     if (searchContainer) {
         searchContainer.addEventListener('click', (e) => {
