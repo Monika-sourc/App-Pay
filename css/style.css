@@ -13,10 +13,10 @@
     --card-shadow: 0 15px 40px rgba(2, 6, 23, 0.25);
     --big-card-color: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
     --big-card-text-color: #000000;
-    /* 🆕 V2 CARD : --v2-card-bg est un dégradé (injecté par JS) */
-    --v2-card-bg: linear-gradient(135deg, #00D1A0 0%, #009F73 45%, #006A4D 100%);
+    /* 🆕 V2 CARD : couleur UNIE injectée par JS (pas de dégradé) */
+    --v2-card-bg: #009F73;
     --v2-card-base: #009F73;
-    --v2-card-border: #009F73;
+    --v2-card-border: #004D38;
     --v2-card-text-color: #FFFFFF;
 }
 
@@ -843,7 +843,7 @@ body {
 }
 
 /* ============================================================
-   ✅ TITRE PAGE PROGRESSION — 1 LIGNE (tailles validées)
+   ✅ TITRE PAGE PROGRESSION — 1 LIGNE
    ============================================================ */
 .dashboard-body.progress-page h1.welcome-title,
 .dashboard-body.progress-page .welcome-title,
@@ -3472,67 +3472,20 @@ body {
 }
 
 /* ============================================================
-   🆕 GRANDE CARTE V2 — STYLE "CARTE VIRTUELLE"
-   (dégradé riche + halo + brillance, bordure IBAN injectée par JS)
+   🆕 GRANDE CARTE V2 — COULEUR UNIE FORTE, SANS FLOU
+   (aucun halo, aucune brillance, aucun dégradé)
    ============================================================ */
 .dashboard-v2 .v2-balance-section {
-    /* --v2-card-bg est maintenant un DÉGRADÉ injecté depuis script.js */
     background: var(--v2-card-bg) !important;
     border-radius: 16px;
     padding: 22px 20px 18px 20px;
     margin: 95px 0px 50px 0px;
-    box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.25),
-        0 10px 25px rgba(0, 0, 0, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.30);
     position: relative;
-    overflow: hidden;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-/* Halo lumineux en haut à droite (effet carte virtuelle) */
-.dashboard-v2 .v2-balance-section::before {
-    content: '';
-    position: absolute;
-    top: -70px;
-    right: -70px;
-    width: 240px;
-    height: 240px;
-    background: radial-gradient(circle, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.06) 40%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* Effet brillance diagonal */
-.dashboard-v2 .v2-balance-section::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0) 40%,
-        rgba(255, 255, 255, 0.06) 47%,
-        rgba(255, 255, 255, 0.13) 50%,
-        rgba(255, 255, 255, 0.06) 53%,
-        rgba(255, 255, 255, 0) 60%
-    );
-    transform: rotate(30deg);
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* Le contenu reste au-dessus des décorations */
-.dashboard-v2 .v2-balance-section > * {
-    position: relative;
-    z-index: 2;
 }
 
 .dashboard-v2 .v2-account-type-label {
@@ -3579,7 +3532,7 @@ body {
     color: var(--v2-card-text-color) !important;
 }
 
-/* --- CARTE IBAN INTÉGRÉE — la bordure est injectée dynamiquement par JS --- */
+/* --- 🆕 CARTE IBAN : bordure 3px colorée injectée par JS --- */
 .dashboard-v2 .v2-iban-integrated {
     display: flex;
     align-items: center;
@@ -3590,13 +3543,12 @@ body {
     margin-top: 10px;
     margin-bottom: 2px;
     gap: 12px;
-    /* Pas de border ici : injectIbanBorderStyle() ajoute la bordure colorée */
-    box-shadow: 0 6px 20px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.5);
+    /* La bordure est injectée dynamiquement par injectIbanBorderStyle() dans script.js */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
 }
 
 .dashboard-v2 .v2-iban-icon {
     font-size: 28px;
-    /* --v2-card-base = couleur unie (--v2-card-bg est un dégradé, pas valide pour color:) */
     color: var(--v2-card-base) !important;
     flex-shrink: 0;
 }
