@@ -135,38 +135,57 @@ function getCurrencyCode(symbol) {
 }
 
 // ============================================================
-// 🆕 GRADIENTS V2 — un style "carte virtuelle" par couleur admin
+// 🆕 COULEURS FORTES / UNIES POUR LA CARTE V2
+// (plus de dégradé flou, couleur nette et intense)
 // ============================================================
-const V2_CARD_GRADIENTS = {
-    '#009F73': 'linear-gradient(135deg, #00D1A0 0%, #009F73 45%, #006A4D 100%)',
-    '#6500F5': 'linear-gradient(135deg, #9B6BFF 0%, #6500F5 45%, #3B00A0 100%)',
-    '#FFD700': 'linear-gradient(135deg, #FFF066 0%, #FFD700 45%, #C7A500 100%)',
-    '#1a73e8': 'linear-gradient(135deg, #5B9BFF 0%, #1a73e8 45%, #0B3F9E 100%)',
-    '#e02424': 'linear-gradient(135deg, #FF6B6B 0%, #e02424 45%, #9E0F0F 100%)',
-    '#ff7a00': 'linear-gradient(135deg, #FFB259 0%, #ff7a00 45%, #B35600 100%)',
-    '#FFFFFF': 'linear-gradient(135deg, #FFFFFF 0%, #F1F4F9 50%, #D9E0EC 100%)',
-    '#7B3F00': 'linear-gradient(135deg, #B0702E 0%, #7B3F00 45%, #4A2500 100%)',
-    '#111321': 'linear-gradient(135deg, #31354D 0%, #111321 45%, #000000 100%)',
-    '#d81b60': 'linear-gradient(135deg, #F4729E 0%, #d81b60 45%, #8E0E3E 100%)'
+const V2_CARD_SOLIDS = {
+    '#009F73': '#009F73',
+    '#6500F5': '#6500F5',
+    '#FFD700': '#FFD700',
+    '#1a73e8': '#1a73e8',
+    '#e02424': '#e02424',
+    '#ff7a00': '#ff7a00',
+    '#FFFFFF': '#FFFFFF',
+    '#7B3F00': '#7B3F00',
+    '#111321': '#111321',
+    '#d81b60': '#d81b60'
 };
 
-function getV2CardGradient(color) {
-    if (!color) return V2_CARD_GRADIENTS['#009F73'];
+// 🆕 Bordure IBAN contrastée pour être bien visible sur la boîte blanche
+const V2_CARD_BORDERS = {
+    '#009F73': '#004D38', // vert très foncé
+    '#6500F5': '#380096', // violet très foncé
+    '#FFD700': '#8C6D00', // or foncé
+    '#1a73e8': '#0B3F9E', // bleu foncé
+    '#e02424': '#8E0F0F', // rouge foncé
+    '#ff7a00': '#9E4700', // orange foncé
+    '#FFFFFF': '#94A3B8', // gris ardoise (visible sur blanc)
+    '#7B3F00': '#3E1F00', // bronze foncé
+    '#111321': '#9CA3AF', // gris clair/argent (visible sur noir)
+    '#d81b60': '#7A0E36'  // rose foncé
+};
+
+function getV2CardSolid(color) {
+    if (!color) return V2_CARD_SOLIDS['#009F73'];
     const up = String(color).toUpperCase();
-    if (V2_CARD_GRADIENTS[up]) return V2_CARD_GRADIENTS[up];
+    if (V2_CARD_SOLIDS[up]) return V2_CARD_SOLIDS[up];
+    return color; // couleur personnalisée → on garde telle quelle (forte)
+}
+
+function getV2CardBorder(color) {
+    if (!color) return V2_CARD_BORDERS['#009F73'];
+    const up = String(color).toUpperCase();
+    if (V2_CARD_BORDERS[up]) return V2_CARD_BORDERS[up];
     if (color.startsWith('#') && color.length === 7) {
-        const light = lightenColor(color, 20);
-        const dark = darkenColor(color, 25);
-        return `linear-gradient(135deg, ${light} 0%, ${color} 45%, ${dark} 100%)`;
+        return darkenColor(color, 45); // fallback : version très foncée
     }
-    return V2_CARD_GRADIENTS['#009F73'];
+    return V2_CARD_BORDERS['#009F73'];
 }
 
 // ============================================================
-// 🆕 INJECTION DE LA RÈGLE CSS POUR LA BORDURE IBAN
-// ✅ Bordure 3px + anneau lumineux externe → très visible sur mobile
+// 🆕 INJECTION CSS BORDURE IBAN (bordure 3px contrastée + ombre nette)
 // ============================================================
-function injectIbanBorderStyle(borderColor, shadowColor) {
+function injectIbanBorderStyle(borderColor) {
     let styleTag = document.getElementById('v2-iban-border-style');
     if (!styleTag) {
         styleTag = document.createElement('style');
@@ -177,10 +196,7 @@ function injectIbanBorderStyle(borderColor, shadowColor) {
         .dashboard-v2 .v2-iban-integrated {
             border: 3px solid ${borderColor} !important;
             border-radius: 10px !important;
-            box-shadow:
-                0 0 0 3px ${shadowColor},
-                0 8px 24px ${shadowColor},
-                inset 0 1px 0 rgba(255,255,255,0.5) !important;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.20) !important;
         }
     `;
 }
@@ -194,9 +210,10 @@ function applyClientColor(color) {
     document.documentElement.style.setProperty('--primary-color-dark', darkenColor(color, 15));
     document.documentElement.style.setProperty('--primary-color-soft', hexToRgba(color, 0.1));
 
-    // 🆕 V2 CARD — dégradé riche par couleur + couleur de base pour icônes + bordure IBAN
+    // 🆕 V2 CARD — couleur unie forte + bordure IBAN contrastée
     const v2CardBase = appState.client?.v2CardColor || '#009F73';
-    const v2CardGradient = getV2CardGradient(v2CardBase);
+    const v2CardSolid = getV2CardSolid(v2CardBase);
+    const v2BorderColor = getV2CardBorder(v2CardBase);
     let v2TextColor = '#FFFFFF';
 
     if (v2CardBase.startsWith('#') && v2CardBase.length === 7) {
@@ -208,14 +225,12 @@ function applyClientColor(color) {
         v2TextColor = (yiq >= 128) ? '#111111' : '#FFFFFF';
     }
 
-    document.documentElement.style.setProperty('--v2-card-bg', v2CardGradient);
-    document.documentElement.style.setProperty('--v2-card-base', v2CardBase);
+    document.documentElement.style.setProperty('--v2-card-bg', v2CardSolid);
+    document.documentElement.style.setProperty('--v2-card-base', v2CardSolid);
     document.documentElement.style.setProperty('--v2-card-text-color', v2TextColor);
-
-    // 🆕 Bordure IBAN = couleur de la carte (blanc → gris clair, sinon couleur de base)
-    const v2BorderColor = v2CardBase.toUpperCase() === '#FFFFFF' ? '#CBD5E1' : v2CardBase;
     document.documentElement.style.setProperty('--v2-card-border', v2BorderColor);
-    injectIbanBorderStyle(v2BorderColor, hexToRgba(v2BorderColor, 0.25));
+
+    injectIbanBorderStyle(v2BorderColor);
 
     if (appState.client?.bigCardColor) {
         let bgColor = appState.client.bigCardColor;
