@@ -2565,7 +2565,7 @@ body {
     padding: 0 4px;
 }
 
-/* Grille de sélection V1 / V2 */
+/* Grille de sélection V1 / V2 / V3 */
 .version-choice-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2740,6 +2740,78 @@ body {
     height: 16px;
     background: #f1f5f9;
     border-radius: 4px;
+}
+
+/* --- 🆕 Aperçu V3 (TransferWire bleu) --- */
+.v3-preview {
+    background: #ffffff;
+}
+
+.v3-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.v3-preview-line-title {
+    width: 45%;
+    height: 8px;
+    background: #0b66ff;
+    border-radius: 3px;
+}
+
+.v3-preview-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #0b66ff;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #0b66ff;
+}
+
+.v3-preview-balance {
+    height: 26px;
+    background: linear-gradient(135deg, #0d6efd 0%, #0b66ff 100%);
+    border-radius: 5px;
+    margin-bottom: 6px;
+}
+
+.v3-preview-actions {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 6px;
+}
+
+.v3-preview-btn-yellow {
+    flex: 1;
+    height: 14px;
+    background: #ffc107;
+    border-radius: 3px;
+}
+
+.v3-preview-btn-green {
+    flex: 1;
+    height: 14px;
+    background: #1e8e5a;
+    border-radius: 3px;
+}
+
+.v3-preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+}
+
+.v3-preview-list > div {
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.v3-preview-list > div:first-child {
+    background: linear-gradient(90deg, #e2e8f0 0%, #e2e8f0 30%, #f1f5f9 30%, #f1f5f9 100%);
 }
 
 /* Label texte */
