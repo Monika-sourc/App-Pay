@@ -562,6 +562,7 @@
                 <div class="form-group">
                     <label>Interface à afficher pour ce client <span class="required">. requis</span></label>
                     <div class="version-choice-grid">
+                        <!-- V1 -->
                         <label class="version-choice-card">
                             <input type="radio" name="c-dashboard-version" value="v1" id="c-dashboard-version-v1" checked>
                             <div class="version-choice-content">
@@ -590,6 +591,8 @@
                                 </div>
                             </div>
                         </label>
+
+                        <!-- V2 -->
                         <label class="version-choice-card">
                             <input type="radio" name="c-dashboard-version" value="v2" id="c-dashboard-version-v2">
                             <div class="version-choice-content">
@@ -612,6 +615,35 @@
                                 <div class="version-choice-label">
                                     <strong>Page d'accueil 2</strong>
                                     <small>Interface blanche minimaliste</small>
+                                </div>
+                                <div class="version-choice-check">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- V3 -->
+                        <label class="version-choice-card">
+                            <input type="radio" name="c-dashboard-version" value="v3" id="c-dashboard-version-v3">
+                            <div class="version-choice-content">
+                                <div class="version-choice-preview v3-preview">
+                                    <div class="v3-preview-header">
+                                        <div class="v3-preview-line-title"></div>
+                                        <div class="v3-preview-dot"></div>
+                                    </div>
+                                    <div class="v3-preview-balance"></div>
+                                    <div class="v3-preview-actions">
+                                        <div class="v3-preview-btn-yellow"></div>
+                                        <div class="v3-preview-btn-green"></div>
+                                    </div>
+                                    <div class="v3-preview-list">
+                                        <div></div>
+                                        <div></div>
+                                    </div>
+                                </div>
+                                <div class="version-choice-label">
+                                    <strong>Page d'accueil 3</strong>
+                                    <small>Interface TransferWire bleue</small>
                                 </div>
                                 <div class="version-choice-check">
                                     <i class="fa-solid fa-circle-check"></i>
@@ -662,7 +694,7 @@
                         </div>
                         <div class="custom-option" data-value="account">
                             <i class="fa-solid fa-wallet"></i>
-                            <span>Modifier le compte (devise, langue)</span> <!-- 🆕 MODIFICATION ICI -->
+                            <span>Modifier le compte (devise, langue)</span>
                         </div>
                         <div class="custom-option" data-value="bank">
                             <i class="fa-solid fa-building-columns"></i>
@@ -672,7 +704,7 @@
                             <i class="fa-solid fa-shield-halved"></i>
                             <span>Modifier la sécurité (PIN, code d'activation)</span>
                         </div>
-                        
+
                         <div class="custom-option" data-value="card_info">
                             <i class="fa-solid fa-credit-card"></i>
                             <span>Modifier la carte virtuelle (Numéro, CVV, Date)</span>
