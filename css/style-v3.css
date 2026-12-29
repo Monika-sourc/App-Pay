@@ -1,5 +1,5 @@
 /* ============================================================
-   INTERFACE V3 - TRANSFERWIRE STYLE
+   INTERFACE V3 - YOUNITED STYLE
    Fichier : css/style-v3.css
    Scope : #login-screen-v3 et #app-screen.v3-active
    ============================================================ */
@@ -165,8 +165,19 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-#app-screen.v3-active * {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+/* ✅ FIX ICÔNES FONT AWESOME : l'ancienne règle
+   `#app-screen.v3-active * { font-family: 'Inter' }` écrasait
+   la police Font Awesome (d'où les carrés ▯). On force
+   maintenant FA pour les <i> et on laisse le reste hériter
+   d'Inter via #app-screen.v3-active. */
+#app-screen.v3-active i,
+#app-screen.v3-active i::before,
+#app-screen.v3-active i::after {
+    font-family: "Font Awesome 6 Free" !important;
+}
+#app-screen.v3-active .fa-brands,
+#app-screen.v3-active .fa-brands::before {
+    font-family: "Font Awesome 6 Brands" !important;
 }
 
 #app-screen.v3-active .main-content {
@@ -207,7 +218,7 @@
     order: 1;
 }
 
-/* Logo "TRANSFERWIRE" */
+/* Logo "YOUNITED" */
 #app-screen.v3-active .header-logo {
     order: 2;
     font-size: 0 !important;
@@ -220,7 +231,7 @@
 }
 
 #app-screen.v3-active .header-logo::after {
-    content: 'TRANSFERWIRE';
+    content: 'YOUNITED';
     font-size: 22px;
     font-weight: 700;
     color: #111;
@@ -430,12 +441,57 @@
     font-size: 22px;
 }
 
+/* --- États d'icônes (alignés sur V1/V2) --- */
 #app-screen.v3-active .v3-tx-icon.credit {
     background: #1e8e5a;
 }
 
 #app-screen.v3-active .v3-tx-icon.debit {
     background: #d92a2a;
+}
+
+#app-screen.v3-active .v3-tx-icon.pending {
+    background: #f59e0b;
+}
+
+#app-screen.v3-active .v3-tx-icon.cancelled {
+    background: #3b82f6;
+}
+
+#app-screen.v3-active .v3-tx-icon.failed {
+    background: #d92a2a;
+}
+
+/* --- Icône logo de banque (comme dans l'historique V1/V2) --- */
+#app-screen.v3-active .v3-tx-icon-bank {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+#app-screen.v3-active .v3-tx-icon-bank img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+#app-screen.v3-active .v3-tx-icon-bank.fallback {
+    background: #eef2ff;
+    color: #0b66ff;
+    font-size: 22px;
+    padding: 0;
 }
 
 #app-screen.v3-active .v3-tx-info {
@@ -457,6 +513,13 @@
     font-weight: 700;
     color: #111;
     line-height: 1.3;
+}
+
+#app-screen.v3-active .v3-tx-status {
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 3px;
+    line-height: 1.2;
 }
 
 #app-screen.v3-active .v3-tx-right {
@@ -577,7 +640,7 @@
     display: none !important;
 }
 
-/* V3 nav labels (Polish) */
+/* V3 nav labels */
 #app-screen.v3-active .nav-links li[data-view="dashboard"] span::after {
     content: 'Równowaga';
     font-size: 12.5px;
@@ -945,7 +1008,6 @@
     font-weight: 400;
 }
 
-/* Cancel button in verification */
 #app-screen.v3-active .v3-verify-cancel {
     background: transparent;
     border: 1px solid #d5d5d5;
