@@ -38,7 +38,7 @@
 }
 
 #login-screen-v3 .v3-login-title {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 600;
     color: #1c1c1c;
     text-align: center;
@@ -57,15 +57,15 @@
     padding: 10px 22px;
     margin-bottom: 34px;
     color: #4a4a4a;
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.6px;
     text-transform: uppercase;
 }
 
 #login-screen-v3 .v3-user-badge svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     stroke: #333;
     flex-shrink: 0;
 }
@@ -81,7 +81,7 @@
     display: flex;
     align-items: stretch;
     width: 100%;
-    height: 56px;
+    height: 58px;
     background: #ffffff;
     border: 1.5px solid #cfcfcf;
     border-radius: 8px;
@@ -101,7 +101,7 @@
     align-items: center;
     justify-content: center;
     color: #222;
-    font-size: 20px;
+    font-size: 22px;
     flex-shrink: 0;
 }
 
@@ -111,7 +111,7 @@
     outline: none;
     padding: 0 16px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 17px;
     color: #222;
     background: transparent;
     min-width: 0;
@@ -124,7 +124,7 @@
 
 #login-screen-v3 .v3-login-error {
     color: #dc2626;
-    font-size: 14px;
+    font-size: 15px;
     text-align: center;
     min-height: 18px;
     font-weight: 600;
@@ -132,13 +132,13 @@
 
 #login-screen-v3 .v3-btn-submit {
     width: 100%;
-    height: 56px;
+    height: 58px;
     background: #0b66ff;
     color: #ffffff;
     border: none;
     border-radius: 8px;
     font-family: inherit;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 500;
     cursor: pointer;
     display: flex;
@@ -165,11 +165,6 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-/* ✅ FIX ICÔNES FONT AWESOME : l'ancienne règle
-   `#app-screen.v3-active * { font-family: 'Inter' }` écrasait
-   la police Font Awesome (d'où les carrés ▯). On force
-   maintenant FA pour les <i> et on laisse le reste hériter
-   d'Inter via #app-screen.v3-active. */
 #app-screen.v3-active i,
 #app-screen.v3-active i::before,
 #app-screen.v3-active i::after {
@@ -232,7 +227,7 @@
 
 #app-screen.v3-active .header-logo::after {
     content: 'YOUNITED';
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
     color: #111;
     letter-spacing: 0.3px;
@@ -261,8 +256,8 @@
 
 /* Avatar circle blue with person icon */
 #app-screen.v3-active .user-avatar {
-    width: 38px !important;
-    height: 38px !important;
+    width: 40px !important;
+    height: 40px !important;
     border-radius: 50% !important;
     background: transparent !important;
     border: 2px solid #1a73e8 !important;
@@ -279,8 +274,8 @@
 
 #app-screen.v3-active .user-avatar::before {
     content: '';
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     background: #1a73e8;
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-3.6 0-7 1.9-7 4.5V20h14v-1.5c0-2.6-3.4-4.5-7-4.5z'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-3.6 0-7 1.9-7 4.5V20h14v-1.5c0-2.6-3.4-4.5-7-4.5z'/%3E%3C/svg%3E");
@@ -306,7 +301,7 @@
 }
 
 #app-screen.v3-active .v3-greeting {
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 400;
     color: #222;
     margin-bottom: 18px;
@@ -326,18 +321,18 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 400;
     margin-bottom: 22px;
 }
 
 #app-screen.v3-active .v3-balance-top i {
-    font-size: 24px;
+    font-size: 26px;
     color: #ffffff;
 }
 
 #app-screen.v3-active .v3-balance-amount {
-    font-size: 32px;
+    font-size: 38px;
     font-weight: 800;
     letter-spacing: 0.2px;
     margin-bottom: 28px;
@@ -365,7 +360,7 @@
     border-radius: 6px;
     padding: 12px 18px;
     font-family: inherit;
-    font-size: 15.5px;
+    font-size: 17px;
     font-weight: 500;
     cursor: pointer;
     display: inline-flex;
@@ -397,7 +392,7 @@
 }
 
 #app-screen.v3-active .v3-history-title {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     color: #111;
     margin-bottom: 12px;
@@ -430,15 +425,15 @@
 }
 
 #app-screen.v3-active .v3-tx-icon {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     color: #ffffff;
-    font-size: 22px;
+    font-size: 24px;
 }
 
 /* --- États d'icônes (alignés sur V1/V2) --- */
@@ -464,8 +459,8 @@
 
 /* --- Icône logo de banque (comme dans l'historique V1/V2) --- */
 #app-screen.v3-active .v3-tx-icon-bank {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: #ffffff;
     border: 2px solid #e5e7eb;
@@ -490,7 +485,7 @@
 #app-screen.v3-active .v3-tx-icon-bank.fallback {
     background: #eef2ff;
     color: #0b66ff;
-    font-size: 22px;
+    font-size: 24px;
     padding: 0;
 }
 
@@ -501,7 +496,7 @@
 }
 
 #app-screen.v3-active .v3-tx-title {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 400;
     color: #222;
     margin-bottom: 5px;
@@ -509,14 +504,14 @@
 }
 
 #app-screen.v3-active .v3-tx-bank {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
     color: #111;
     line-height: 1.3;
 }
 
 #app-screen.v3-active .v3-tx-status {
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     margin-top: 3px;
     line-height: 1.2;
@@ -529,7 +524,7 @@
 }
 
 #app-screen.v3-active .v3-tx-amount {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
     color: #1e8e5a;
     margin-bottom: 5px;
@@ -541,14 +536,14 @@
 }
 
 #app-screen.v3-active .v3-tx-date {
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 400;
     color: #333;
     white-space: nowrap;
 }
 
 #app-screen.v3-active .v3-history-empty {
-    font-size: 15px;
+    font-size: 16px;
     color: #666;
     text-align: center;
     padding: 24px 0;
@@ -593,7 +588,7 @@
     padding: 4px 2px 8px 2px !important;
     border-radius: 0 !important;
     color: #1a73e8 !important;
-    font-size: 12.5px !important;
+    font-size: 14px !important;
     font-weight: 400 !important;
     position: relative !important;
     background: transparent !important;
@@ -602,7 +597,7 @@
 }
 
 #app-screen.v3-active .nav-links li i {
-    font-size: 24px !important;
+    font-size: 26px !important;
     color: #1a73e8 !important;
     transform: none !important;
     filter: none !important;
@@ -643,28 +638,28 @@
 /* V3 nav labels */
 #app-screen.v3-active .nav-links li[data-view="dashboard"] span::after {
     content: 'Równowaga';
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 400;
     color: #1a73e8;
 }
 
 #app-screen.v3-active .nav-links li[data-view="card"] span::after {
     content: 'Moja karta';
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 400;
     color: #1a73e8;
 }
 
 #app-screen.v3-active .nav-links li[data-view="transfer"] span::after {
     content: 'Przeniesienie';
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 400;
     color: #1a73e8;
 }
 
 #app-screen.v3-active .nav-links li[data-view="account"] span::after {
     content: 'Moje konto';
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 400;
     color: #1a73e8;
 }
@@ -688,8 +683,8 @@
 }
 
 #app-screen.v3-active .v3-icon-blue-square {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 6px;
     background: #0b66ff;
     display: flex;
@@ -697,11 +692,11 @@
     justify-content: center;
     flex-shrink: 0;
     color: #ffffff;
-    font-size: 18px;
+    font-size: 19px;
 }
 
 #app-screen.v3-active .v3-page-title-text {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
     color: #1c1c1c;
     letter-spacing: 0.1px;
@@ -709,7 +704,7 @@
 
 #app-screen.v3-active .v3-amount-display {
     text-align: center;
-    font-size: 36px;
+    font-size: 40px;
     font-weight: 800;
     color: #111;
     margin: 8px 0 34px 0;
@@ -726,7 +721,7 @@
     outline: none;
     text-align: center;
     font-family: inherit;
-    font-size: 36px;
+    font-size: 40px;
     font-weight: 800;
     color: #111;
     letter-spacing: 0.2px;
@@ -754,13 +749,13 @@
 }
 
 #app-screen.v3-active .v3-section-label-row .v3-icon-blue-square {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 6px;
 }
 
 #app-screen.v3-active .v3-section-label-text {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 500;
     color: #111;
 }
@@ -782,12 +777,12 @@
 #app-screen.v3-active .v3-transfer-form .standard-input,
 #app-screen.v3-active .v3-transfer-form input[type="text"] {
     width: 100%;
-    height: 58px;
+    height: 60px;
     border: 1px solid #d5d5d5;
     border-radius: 6px;
     padding: 0 16px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 17px;
     color: #111;
     background: #ffffff;
     outline: none;
@@ -813,7 +808,7 @@
     align-items: center;
     border: 1px solid #d5d5d5;
     border-radius: 6px;
-    height: 58px;
+    height: 60px;
     background: #fff;
     overflow: hidden;
 }
@@ -821,11 +816,11 @@
 #app-screen.v3-active .v3-transfer-form .input-with-addon input {
     border: none;
     border-radius: 0;
-    height: 56px;
+    height: 58px;
     padding: 0 16px;
     flex: 1;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 17px;
     color: #111;
     background: transparent;
     outline: none;
@@ -844,7 +839,7 @@
     padding: 0 16px;
     display: flex;
     align-items: center;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 500;
     border-left: 1px solid #d5d5d5;
     flex-shrink: 0;
@@ -857,7 +852,7 @@
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
     color: #5c4a1a;
     margin-bottom: 4px;
@@ -866,20 +861,20 @@
 
 #app-screen.v3-active .v3-warning-box i {
     color: #5c4a1a;
-    font-size: 18px;
+    font-size: 19px;
     margin-top: 2px;
     flex-shrink: 0;
 }
 
 #app-screen.v3-active .v3-btn-submit {
     width: 100%;
-    height: 58px;
+    height: 60px;
     background: #0b66ff;
     color: #ffffff;
     border: none;
     border-radius: 6px;
     font-family: inherit;
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 500;
     cursor: pointer;
     display: flex;
@@ -921,22 +916,22 @@
 }
 
 #app-screen.v3-active .v3-summary-header i {
-    font-size: 20px;
+    font-size: 22px;
     color: #111;
 }
 
 #app-screen.v3-active .v3-summary-title {
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 700;
     color: #111;
     letter-spacing: -0.1px;
 }
 
 #app-screen.v3-active .v3-summary-line {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 400;
     color: #111;
-    line-height: 1.45;
+    line-height: 1.5;
     margin-bottom: 12px;
 }
 
@@ -957,39 +952,39 @@
 }
 
 #app-screen.v3-active .v3-shield-icon {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #0b66ff;
-    font-size: 30px;
+    font-size: 32px;
 }
 
 #app-screen.v3-active .v3-verify-title {
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 700;
     color: #111;
     letter-spacing: -0.2px;
 }
 
 #app-screen.v3-active .v3-verify-desc {
-    font-size: 15.5px;
+    font-size: 17px;
     font-weight: 400;
     color: #111;
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 18px;
 }
 
 #app-screen.v3-active .v3-code-input {
     width: 100%;
-    height: 58px;
+    height: 60px;
     border: 1px solid #d5d5d5;
     border-radius: 6px;
     padding: 0 16px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 17px;
     color: #111;
     background: #ffffff;
     outline: none;
@@ -1014,7 +1009,7 @@
     border-radius: 6px;
     padding: 12px 18px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
     color: #333;
     cursor: pointer;
@@ -1044,7 +1039,7 @@
 }
 
 #app-screen.v3-active .v3-confirm-title {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 500;
     color: #2b2b2b;
     margin-bottom: 12px;
@@ -1052,7 +1047,7 @@
 }
 
 #app-screen.v3-active .v3-confirm-desc {
-    font-size: 15.5px;
+    font-size: 17px;
     font-weight: 400;
     color: #333;
     line-height: 1.55;
@@ -1066,7 +1061,7 @@
 }
 
 #app-screen.v3-active .v3-detail-line {
-    font-size: 15.5px;
+    font-size: 17px;
     font-weight: 400;
     color: #2b2b2b;
     line-height: 1.5;
@@ -1084,7 +1079,7 @@
 
 #app-screen.v3-active .v3-status-text {
     text-align: center;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     color: #2b2b2b;
     margin-bottom: 18px;
@@ -1119,7 +1114,7 @@
 }
 
 #app-screen.v3-active .v3-progress-percent {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: 0.2px;
@@ -1171,7 +1166,7 @@
     cursor: pointer;
     padding: 4px;
     color: #ffffff;
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1;
 }
 
@@ -1197,7 +1192,7 @@
 }
 
 #app-screen.v3-active .v3-success-title {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
     color: #12b589;
     text-align: center;
@@ -1218,10 +1213,10 @@
 }
 
 #app-screen.v3-active .v3-success-detail-line {
-    font-size: 14.5px;
+    font-size: 16px;
     font-weight: 400;
     color: #2a2a2a;
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
 #app-screen.v3-active .v3-success-detail-line strong {
@@ -1233,22 +1228,22 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     color: #444;
     margin-top: 2px;
 }
 
 #app-screen.v3-active .v3-success-info-dot {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: #222;
     color: #fff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     font-style: italic;
     flex-shrink: 0;
@@ -1271,7 +1266,7 @@
     border-radius: 5px;
     padding: 10px 22px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
     color: #333;
     cursor: pointer;
