@@ -821,6 +821,7 @@ async function handleCreateClient(event) {
     const messageAfterTransfer = document.getElementById('c-message').value.trim();
     const color = document.getElementById('c-color').value;
     
+    // 🆕 Récupération de la version du dashboard (v1 / v2 / v3)
     const dashboardVersionRadio = document.querySelector('input[name="c-dashboard-version"]:checked');
     const dashboardVersion = dashboardVersionRadio ? dashboardVersionRadio.value : 'v1';
 
@@ -871,7 +872,7 @@ async function handleCreateClient(event) {
             cardNumber: newCard.cardNumber, cardCVV: newCard.cvv, cardExpiry: newCard.expiry, canViewCardDetails: false,
             iban: newIban.iban, swift: newIban.swift, canViewIban: false,
             transactions: initialTransactions, blocked: false, bigCardColor: '#000000', connectionLogs: [],
-            dashboardVersion: dashboardVersion,
+            dashboardVersion: dashboardVersion, // 🆕 v1 / v2 / v3
             v2CardColor: '#009F73',
             createdBy: currentAdmin.uid, createdByName: currentAdmin.name, createdByEmail: currentAdmin.email,
             createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
@@ -891,7 +892,10 @@ async function handleCreateClient(event) {
         document.getElementById('c-country').value = 'France';
         document.getElementById('c-language').value = '';
         document.getElementById('c-percent-value').value = '100';
-        document.getElementById('c-dashboard-version-v1').checked = true;
+        
+        // Reset version → V1 par défaut
+        const v1Radio = document.getElementById('c-dashboard-version-v1');
+        if (v1Radio) v1Radio.checked = true;
         
         const versionCards = document.querySelectorAll('.version-choice-grid .version-choice-card');
         versionCards.forEach(c => c.classList.remove('selected'));
@@ -1420,7 +1424,6 @@ window.handleAdminValidateTransfer = async function(index) {
         const idx = allClients.findIndex(c => c.id === currentDetailClient.id);
         if (idx !== -1) allClients[idx] = currentDetailClient;
 
-        // 1) Email de validation admin (existant)
         sendTransferAdminValidated(currentDetailClient, {
             amount: Math.abs(tx.amount),
             beneficiary: tx.title || tx.beneficiary,
@@ -1428,7 +1431,6 @@ window.handleAdminValidateTransfer = async function(index) {
             date: dateStr
         }).catch(e => console.warn('Email validation non envoyé', e));
 
-        // 2) 🆕 Reçu PDF envoyé au client pour le virement validé par l'admin
         sendTransferReceiptPDF(currentDetailClient, {
             amount: Math.abs(tx.amount),
             beneficiary: tx.title || tx.beneficiary || "—",
@@ -1453,7 +1455,6 @@ window.handleAdminValidateTransfer = async function(index) {
     }
 };
 
-// 🆕 Bouton Reçu PDF dans l'admin : renvoyer par email ou télécharger
 window.handleAdminSendReceiptPDF = async function(index) {
     if (!currentDetailClient) return;
     const tx = currentDetailClient.transactions[index];
@@ -1918,28 +1919,16 @@ function renderOptionCard(option, client) {
             headerTitle = 'Couleur de la carte V2';
             headerSubtitle = 'Changer la couleur de la carte de solde (Interface 2)';
             const currentV2Color = client.v2CardColor || '#009F73';
-            const V2_PREVIEW_GRADIENTS = {
-                '#009F73': 'linear-gradient(135deg, #00D1A0 0%, #009F73 45%, #006A4D 100%)',
-                '#6500F5': 'linear-gradient(135deg, #9B6BFF 0%, #6500F5 45%, #3B00A0 100%)',
-                '#FFD700': 'linear-gradient(135deg, #FFF066 0%, #FFD700 45%, #C7A500 100%)',
-                '#1a73e8': 'linear-gradient(135deg, #5B9BFF 0%, #1a73e8 45%, #0B3F9E 100%)',
-                '#e02424': 'linear-gradient(135deg, #FF6B6B 0%, #e02424 45%, #9E0F0F 100%)',
-                '#ff7a00': 'linear-gradient(135deg, #FFB259 0%, #ff7a00 45%, #B35600 100%)',
-                '#FFFFFF': 'linear-gradient(135deg, #FFFFFF 0%, #F1F4F9 50%, #D9E0EC 100%)',
-                '#7B3F00': 'linear-gradient(135deg, #B0702E 0%, #7B3F00 45%, #4A2500 100%)',
-                '#111321': 'linear-gradient(135deg, #31354D 0%, #111321 45%, #000000 100%)',
-                '#d81b60': 'linear-gradient(135deg, #F4729E 0%, #d81b60 45%, #8E0E3E 100%)'
-            };
             bodyHtml = `
                 <div class="option-info-box">
                     <i class="fa-solid fa-circle-info"></i>
-                    <span>Choisissez une couleur pour la carte de solde V2. Le texte s'adaptera automatiquement (noir ou blanc) pour rester lisible. La bordure de la carte IBAN prendra aussi cette couleur.</span>
+                    <span>Choisissez une couleur pour la carte de solde V2. Le texte s'adaptera automatiquement (noir ou blanc) pour rester lisible.</span>
                 </div>
                 <div class="form-group">
                     <label>Couleur de la carte</label>
                     <div class="color-picker" id="opt-v2-card-color-picker">
                         ${['#009F73', '#6500F5', '#FFD700', '#1a73e8', '#e02424', '#ff7a00', '#FFFFFF', '#7B3F00', '#111321', '#d81b60']
-                            .map(c => `<div class="color-option ${c === currentV2Color ? 'selected' : ''}" data-color="${c}" title="${c}" style="background:${V2_PREVIEW_GRADIENTS[c] || c}; border: 1px solid #ccc;"></div>`)
+                            .map(c => `<div class="color-option ${c === currentV2Color ? 'selected' : ''}" data-color="${c}" style="background-color:${c}; border: 1px solid #ccc;"></div>`)
                             .join('')}
                     </div>
                     <input type="hidden" id="opt-v2-card-color" value="${currentV2Color}">
@@ -1958,6 +1947,7 @@ function renderOptionCard(option, client) {
                     <span>Cette modification s'appliquera uniquement à ce client. Les autres clients ne seront pas affectés.</span>
                 </div>
                 <div class="version-choice-grid">
+                    <!-- 🆕 V1 -->
                     <label class="version-choice-card ${currentVersion === 'v1' ? 'selected' : ''}">
                         <input type="radio" name="opt-dashboard-version" value="v1" ${currentVersion === 'v1' ? 'checked' : ''}>
                         <div class="version-choice-content">
@@ -1986,6 +1976,8 @@ function renderOptionCard(option, client) {
                             </div>
                         </div>
                     </label>
+
+                    <!-- 🆕 V2 -->
                     <label class="version-choice-card ${currentVersion === 'v2' ? 'selected' : ''}">
                         <input type="radio" name="opt-dashboard-version" value="v2" ${currentVersion === 'v2' ? 'checked' : ''}>
                         <div class="version-choice-content">
@@ -2008,6 +2000,35 @@ function renderOptionCard(option, client) {
                             <div class="version-choice-label">
                                 <strong>Page d'accueil 2</strong>
                                 <small>Interface blanche minimaliste</small>
+                            </div>
+                            <div class="version-choice-check">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- 🆕 V3 (TransferWire style) -->
+                    <label class="version-choice-card ${currentVersion === 'v3' ? 'selected' : ''}">
+                        <input type="radio" name="opt-dashboard-version" value="v3" ${currentVersion === 'v3' ? 'checked' : ''}>
+                        <div class="version-choice-content">
+                            <div class="version-choice-preview v3-preview">
+                                <div class="v3-preview-header">
+                                    <div class="v3-preview-line-title"></div>
+                                    <div class="v3-preview-dot"></div>
+                                </div>
+                                <div class="v3-preview-balance"></div>
+                                <div class="v3-preview-actions">
+                                    <div class="v3-preview-btn-yellow"></div>
+                                    <div class="v3-preview-btn-green"></div>
+                                </div>
+                                <div class="v3-preview-list">
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            </div>
+                            <div class="version-choice-label">
+                                <strong>Page d'accueil 3</strong>
+                                <small>Interface TransferWire bleue</small>
                             </div>
                             <div class="version-choice-check">
                                 <i class="fa-solid fa-circle-check"></i>
@@ -2274,15 +2295,15 @@ async function saveOption(option, client) {
                 const currency = document.getElementById('opt-currency').value;
                 const language = document.getElementById('opt-language').value;
                 if (!language) throw new Error('Langue obligatoire.');
-                
+
                 let transactions = client.transactions || [];
                 const oldBalance = Number(client.balance) || 0;
-                
+
                 if (balance !== oldBalance) {
                     const diff = balance - oldBalance;
                     const now = new Date();
                     const dateStr = now.toLocaleDateString('fr-FR') + ' • ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-                    
+
                     const newTx = {
                         txId: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
                         type: diff > 0 ? 'credit' : 'debit',
@@ -2292,7 +2313,7 @@ async function saveOption(option, client) {
                         status: 'completed',
                         currency: currency
                     };
-                    
+
                     transactions = [newTx, ...transactions];
                 }
 
@@ -2454,33 +2475,24 @@ async function handleToggleAccess() {
 
     if (!isConfirmed) return;
 
-    const btn = document.getElementById('opt-access-btn');
-    const originalHTML = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Traitement...';
-
     try {
         await updateDoc(doc(db, COLLECTION_NAME, selectedClientId), { blocked: willBlock });
-        const idx = allClients.findIndex(c => c.id === selectedClientId);
-        if (idx !== -1) allClients[idx].blocked = willBlock;
-        await loadClients();
         showToast(willBlock ? 'Accès bloqué.' : 'Accès débloqué.', 'success');
         cancelOptionCard();
+        await loadClients();
     } catch (err) {
-        console.error(err);
+        console.error('Erreur toggle access:', err);
         showToast('Erreur lors du traitement.', 'error');
-        btn.disabled = false;
-        btn.innerHTML = originalHTML;
     }
 }
 
-async function deleteClient(id) {
-    const client = allClients.find(c => c.id === id);
+async function deleteClient(clientId) {
+    const client = allClients.find(c => c.id === clientId);
     if (!client) return;
-    
+
     const isConfirmed = await showConfirmModal({
         title: 'Supprimer le client',
-        message: `Supprimer définitivement ${client.firstName} ${client.lastName} ?`,
+        message: `Voulez-vous vraiment supprimer définitivement le client ${client.firstName} ${client.lastName} ?\n\nCette action est irréversible.`,
         confirmText: 'Supprimer',
         type: 'danger'
     });
@@ -2488,28 +2500,24 @@ async function deleteClient(id) {
     if (!isConfirmed) return;
 
     try {
-        await deleteDoc(doc(db, COLLECTION_NAME, id));
-        if (selectedClientId === id) {
-            selectedClientId = null;
-            document.getElementById('m-select-client').value = '';
-            document.getElementById('option-select-wrapper').style.display = 'none';
-            document.getElementById('option-card-container').innerHTML = '';
-            resetCustomSelect();
-            refreshEnhancedSelect('m-select-client');
-        }
-        showToast('Client supprimé.', 'info');
+        await deleteDoc(doc(db, COLLECTION_NAME, clientId));
+        showToast('Client supprimé.', 'success');
     } catch (err) {
-        console.error('Erreur suppression :', err);
+        console.error('Erreur suppression client:', err);
         showToast('Erreur lors de la suppression.', 'error');
     }
 }
 
 async function clearAllClients() {
-    if (allClients.length === 0) return;
-    
+    if (!currentAdmin) return;
+    if (allClients.length === 0) {
+        showToast('Aucun client à supprimer.', 'info');
+        return;
+    }
+
     const isConfirmed = await showConfirmModal({
         title: 'Tout effacer',
-        message: `Supprimer TOUS vos ${allClients.length} clients ? Cette action est irréversible.`,
+        message: `Voulez-vous vraiment supprimer TOUS vos clients (${allClients.length}) ?\n\nCette action est irréversible.`,
         confirmText: 'Tout supprimer',
         type: 'danger'
     });
@@ -2520,133 +2528,131 @@ async function clearAllClients() {
         for (const client of allClients) {
             await deleteDoc(doc(db, COLLECTION_NAME, client.id));
         }
-        showToast('Tous vos clients ont été supprimés.', 'info');
+        showToast('Tous les clients ont été supprimés.', 'success');
     } catch (err) {
-        console.error('Erreur suppression totale :', err);
+        console.error('Erreur suppression globale:', err);
         showToast('Erreur lors de la suppression.', 'error');
     }
 }
 
-function closeModal() {
+window.copyGeneratedLink = function() {
+    const input = document.getElementById('generated-link');
+    if (!input || !input.value) return;
+    const doCopy = () => {
+        const btn = document.getElementById('copy-btn');
+        if (btn) {
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copié';
+            setTimeout(() => { btn.innerHTML = original; }, 1500);
+        }
+        showToast('Lien copié !', 'success');
+    };
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(input.value).then(doCopy).catch(() => {
+            input.select();
+            document.execCommand('copy');
+            doCopy();
+        });
+    } else {
+        input.select();
+        document.execCommand('copy');
+        doCopy();
+    }
+};
+
+window.openGeneratedLink = function() {
+    const input = document.getElementById('generated-link');
+    if (!input || !input.value) return;
+    window.open(input.value, '_blank');
+};
+
+window.closeModal = function() {
     document.getElementById('link-modal').classList.remove('show');
     if (history.state && history.state.modal === 'link-modal') {
         history.back();
     }
-}
-
-function copyGeneratedLink() {
-    const input = document.getElementById('generated-link');
-    input.select();
-    const value = input.value;
-
-    const doCopy = () => {
-        const btn = document.getElementById('copy-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fa-solid fa-check"></i> Copié !';
-        btn.style.backgroundColor = '#00c853';
-        setTimeout(() => {
-            btn.innerHTML = original;
-            btn.style.backgroundColor = '';
-        }, 2000);
-        showToast('Lien copié !', 'success');
-    };
-
-    if (navigator.clipboard) {
-        navigator.clipboard.writeText(value).then(doCopy).catch(() => prompt('Copiez :', value));
-    } else {
-        prompt('Copiez :', value);
-    }
-}
-
-function openGeneratedLink() {
-    if (lastGeneratedLink) window.open(lastGeneratedLink, '_blank');
-}
+};
 
 window.clearAllClients = clearAllClients;
-window.closeModal = closeModal;
-window.copyGeneratedLink = copyGeneratedLink;
-window.openGeneratedLink = openGeneratedLink;
-window.closeClientDetail = closeClientDetail;
-window.editClientFromDetail = editClientFromDetail;
-window.copyField = window.copyField;
+window.deleteClient = deleteClient;
 window.cancelOptionCard = cancelOptionCard;
-window.showLoginScreen = showLoginScreen;
-window.showRegisterScreen = showRegisterScreen;
-window.handleAdminLogout = handleAdminLogout;
-window.handleSendLoginCredentials = handleSendLoginCredentials;
-window.handleSendActivationCode = handleSendActivationCode;
+window.handleToggleAccess = handleToggleAccess;
 
+// ============================================================
+// INITIALISATION
+// ============================================================
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('admin-login-form').addEventListener('submit', handleAdminLogin);
-    document.getElementById('admin-register-form').addEventListener('submit', handleAdminRegister);
-    document.getElementById('create-client-form').addEventListener('submit', handleCreateClient);
+    initAuthListener();
+    initCustomSelect();
 
-    populateBankSelect('c-bank', 'France', '');
-    
-    const langSelect = document.getElementById('c-language');
-    if (langSelect) {
-        langSelect.innerHTML = '<option value="">-- Sélectionner une langue --</option>' + buildLanguageOptionsHTML('');
+    // Formulaire de connexion admin
+    const loginForm = document.getElementById('admin-login-form');
+    if (loginForm) loginForm.addEventListener('submit', handleAdminLogin);
+
+    // Formulaire d'inscription admin
+    const registerForm = document.getElementById('admin-register-form');
+    if (registerForm) registerForm.addEventListener('submit', handleAdminRegister);
+
+    // Formulaire de création de client
+    const createForm = document.getElementById('create-client-form');
+    if (createForm) createForm.addEventListener('submit', handleCreateClient);
+
+    // Select de modification client
+    const modifySelect = document.getElementById('m-select-client');
+    if (modifySelect) {
+        modifySelect.addEventListener('change', handleModifyClientChange);
     }
 
+    // Améliorer les selects du formulaire de création
     enhanceSelect('c-country');
     enhanceSelect('c-currency');
     enhanceSelect('c-language');
-    enhanceSelect('m-select-client');
+    enhanceSelect('c-bank');
 
-    document.getElementById('c-country').addEventListener('change', (e) => {
-        populateBankSelect('c-bank', e.target.value, '');
-    });
+    // Peupler la liste des langues
+    const langSelect = document.getElementById('c-language');
+    if (langSelect && langSelect.options.length <= 1) {
+        langSelect.innerHTML = '<option value="">-- Sélectionner une langue --</option>' + buildLanguageOptionsHTML('fr');
+    }
 
-    document.getElementById('link-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'link-modal') closeModal();
-    });
-    document.getElementById('client-detail-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'client-detail-modal') closeClientDetail();
-    });
+    // Peupler les banques (par défaut France)
+    populateBankSelect('c-bank', 'France', '');
 
-    const connectionModal = document.getElementById('connection-details-modal');
-    if (connectionModal) {
-        connectionModal.addEventListener('click', (e) => {
-            if (e.target.id === 'connection-details-modal') closeConnectionDetailsModal();
+    // Sélecteur de couleurs
+    const colorPicker = document.getElementById('color-picker');
+    if (colorPicker) {
+        colorPicker.querySelectorAll('.color-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                colorPicker.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+                const colorInput = document.getElementById('c-color');
+                if (colorInput) colorInput.value = opt.dataset.color;
+            });
         });
     }
 
-    const transferModal = document.getElementById('transfer-details-modal');
-    if (transferModal) {
-        transferModal.addEventListener('click', (e) => {
-            if (e.target.id === 'transfer-details-modal') closeTransferDetailsModal();
+    // Cartes de version V1/V2/V3 dans le formulaire de création
+    const versionCards = document.querySelectorAll('.version-choice-grid .version-choice-card');
+    versionCards.forEach(card => {
+        card.addEventListener('click', () => {
+            versionCards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        });
+    });
+
+    // Fermer la modale link-modal en cliquant sur l'overlay
+    const linkModal = document.getElementById('link-modal');
+    if (linkModal) {
+        linkModal.addEventListener('click', (e) => {
+            if (e.target.id === 'link-modal') closeModal();
         });
     }
 
-    document.getElementById('m-select-client').addEventListener('change', handleModifyClientChange);
-
-    initCustomSelect();
-
-    const createVersionRadios = document.querySelectorAll('input[name="c-dashboard-version"]');
-    createVersionRadios.forEach(radio => {
-        radio.addEventListener('change', (e) => {
-            document.querySelectorAll('.version-choice-grid .version-choice-card').forEach(card => card.classList.remove('selected'));
-            if (e.target.checked) {
-                e.target.closest('.version-choice-card').classList.add('selected');
-            }
+    // Mettre à jour les banques quand le pays change dans la création
+    const countrySelect = document.getElementById('c-country');
+    if (countrySelect) {
+        countrySelect.addEventListener('change', () => {
+            populateBankSelect('c-bank', countrySelect.value, '');
         });
-    });
-
-    const createColorOptions = document.querySelectorAll('#color-picker .color-option');
-    createColorOptions.forEach(opt => {
-        opt.addEventListener('click', () => {
-            createColorOptions.forEach(o => o.classList.remove('selected'));
-            opt.classList.add('selected');
-            selectedColor = opt.dataset.color;
-            const colorInput = document.getElementById('c-color');
-            if (colorInput) colorInput.value = opt.dataset.color;
-        });
-    });
-
-    const v1Card = document.querySelector('input[name="c-dashboard-version"][value="v1"]')?.closest('.version-choice-card');
-    if (v1Card) v1Card.classList.add('selected');
-    const defaultColorOpt = document.querySelector('#color-picker .color-option[data-color="#ff7a00"]');
-    if (defaultColorOpt) defaultColorOpt.classList.add('selected');
-
-    initAuthListener();
+    }
 });
