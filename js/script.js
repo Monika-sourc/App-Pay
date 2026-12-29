@@ -1,5 +1,5 @@
 // ============================================================
-// YOUNITED - Logique client (Firebase + i18n + temps réel + Recherche Globale)
+// YOUNITED - Logique client (Firebase + i18n + temps réel + Recherche Globale + V3)
 // ============================================================
 
 import {
@@ -84,15 +84,16 @@ function applyLanguage() {
 }
 
 // ============================================================
-// APPLICATION DE LA VERSION DU DASHBOARD (V1 ou V2)
+// APPLICATION DE LA VERSION DU DASHBOARD (V1, V2 ou V3)
 // ============================================================
 function applyDashboardVersion() {
     const appScreen = document.getElementById('app-screen');
     if (!appScreen) return;
+    appScreen.classList.remove('v2-active', 'v3-active');
     if (appState.dashboardVersion === 'v2') {
         appScreen.classList.add('v2-active');
-    } else {
-        appScreen.classList.remove('v2-active');
+    } else if (appState.dashboardVersion === 'v3') {
+        appScreen.classList.add('v3-active');
     }
 }
 
@@ -136,7 +137,6 @@ function getCurrencyCode(symbol) {
 
 // ============================================================
 // 🆕 COULEURS FORTES / UNIES POUR LA CARTE V2
-// (plus de dégradé flou, couleur nette et intense)
 // ============================================================
 const V2_CARD_SOLIDS = {
     '#009F73': '#009F73',
@@ -151,25 +151,24 @@ const V2_CARD_SOLIDS = {
     '#d81b60': '#d81b60'
 };
 
-// 🆕 Bordure IBAN contrastée pour être bien visible sur la boîte blanche
 const V2_CARD_BORDERS = {
-    '#009F73': '#004D38', // vert très foncé
-    '#6500F5': '#380096', // violet très foncé
-    '#FFD700': '#8C6D00', // or foncé
-    '#1a73e8': '#0B3F9E', // bleu foncé
-    '#e02424': '#8E0F0F', // rouge foncé
-    '#ff7a00': '#9E4700', // orange foncé
-    '#FFFFFF': '#94A3B8', // gris ardoise (visible sur blanc)
-    '#7B3F00': '#3E1F00', // bronze foncé
-    '#111321': '#9CA3AF', // gris clair/argent (visible sur noir)
-    '#d81b60': '#7A0E36'  // rose foncé
+    '#009F73': '#004D38',
+    '#6500F5': '#380096',
+    '#FFD700': '#8C6D00',
+    '#1a73e8': '#0B3F9E',
+    '#e02424': '#8E0F0F',
+    '#ff7a00': '#9E4700',
+    '#FFFFFF': '#94A3B8',
+    '#7B3F00': '#3E1F00',
+    '#111321': '#9CA3AF',
+    '#d81b60': '#7A0E36'
 };
 
 function getV2CardSolid(color) {
     if (!color) return V2_CARD_SOLIDS['#009F73'];
     const up = String(color).toUpperCase();
     if (V2_CARD_SOLIDS[up]) return V2_CARD_SOLIDS[up];
-    return color; // couleur personnalisée → on garde telle quelle (forte)
+    return color;
 }
 
 function getV2CardBorder(color) {
@@ -177,14 +176,11 @@ function getV2CardBorder(color) {
     const up = String(color).toUpperCase();
     if (V2_CARD_BORDERS[up]) return V2_CARD_BORDERS[up];
     if (color.startsWith('#') && color.length === 7) {
-        return darkenColor(color, 45); // fallback : version très foncée
+        return darkenColor(color, 45);
     }
     return V2_CARD_BORDERS['#009F73'];
 }
 
-// ============================================================
-// 🆕 INJECTION CSS BORDURE IBAN (bordure 3px contrastée + ombre nette)
-// ============================================================
 function injectIbanBorderStyle(borderColor) {
     let styleTag = document.getElementById('v2-iban-border-style');
     if (!styleTag) {
@@ -210,7 +206,6 @@ function applyClientColor(color) {
     document.documentElement.style.setProperty('--primary-color-dark', darkenColor(color, 15));
     document.documentElement.style.setProperty('--primary-color-soft', hexToRgba(color, 0.1));
 
-    // 🆕 V2 CARD — couleur unie forte + bordure IBAN contrastée
     const v2CardBase = appState.client?.v2CardColor || '#009F73';
     const v2CardSolid = getV2CardSolid(v2CardBase);
     const v2BorderColor = getV2CardBorder(v2CardBase);
@@ -270,6 +265,13 @@ function darkenColor(hex, percent) { const { r, g, b } = hexToRgb(hex); return r
 function hexToRgba(hex, alpha) { const { r, g, b } = hexToRgb(hex); return `rgba(${r}, ${g}, ${b}, ${alpha})`; }
 
 // ---------- UTILITAIRES ----------
+function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+}
+
 function formatMoney(amount, currencyOverride = null) {
     const num = Number(amount) || 0;
     const curr = currencyOverride || appState.currency;
@@ -292,6 +294,22 @@ function formatBalanceHTML(amount) {
     }
 
     return `<span class="balance-int">${intPart}</span><span class="balance-dec">,${decPart}</span> <span class="balance-curr">${displayCurrency}</span>`;
+}
+
+// 🆕 Parse un montant depuis un input text (supporte virgule, point, espaces)
+function parseAmountInput(value) {
+    if (!value) return NaN;
+    let s = String(value).trim().replace(/\s/g, '');
+    if (s.includes(',') && s.includes('.')) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+            s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+            s = s.replace(/,/g, '');
+        }
+    } else if (s.includes(',')) {
+        s = s.replace(',', '.');
+    }
+    return parseFloat(s);
 }
 
 function showToast(message, type = 'info') {
@@ -335,7 +353,7 @@ function showConfirmModal({ title = '', message = '', confirmText = '', cancelTe
 }
 
 function getClientIdFromURL() { const params = new URLSearchParams(window.location.search); return params.get('id'); }
-function showScreen(screenId) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(screenId).classList.add('active'); }
+function showScreen(screenId) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const el = document.getElementById(screenId); if (el) el.classList.add('active'); }
 
 function generateCardDetails() {
     const prefix = "4823";
@@ -565,13 +583,24 @@ async function showBlockedScreen(client) {
                     if (appState.unsubSnapshot) { appState.unsubSnapshot(); appState.unsubSnapshot = null; }
                     sessionStorage.removeItem(ADMIN_ALERT_SENT_KEY);
                     showToast("Votre compte a été débloqué. Veuillez vous reconnecter.", "success");
-                    showScreen('login-screen');
+                    showLoginScreenForVersion();
                     const form = document.getElementById('login-form');
                     if (form) form.reset();
+                    const formV3 = document.getElementById('login-form-v3');
+                    if (formV3) formV3.reset();
                 }
             }
         });
     } catch (e) { console.error("Erreur listener blocked screen:", e); }
+}
+
+// 🆕 Affiche le bon écran de login selon la version
+function showLoginScreenForVersion() {
+    if (appState.dashboardVersion === 'v3') {
+        showScreen('login-screen-v3');
+    } else {
+        showScreen('login-screen');
+    }
 }
 
 // ============================================================
@@ -603,7 +632,7 @@ function startRealtimeListener() {
             appState.transactions = newData.transactions || [];
             appState.lang = newData.language || 'fr';
 
-            const newDashVersion = newData.dashboardVersion === 'v2' ? 'v2' : 'v1';
+            const newDashVersion = newData.dashboardVersion === 'v3' ? 'v3' : (newData.dashboardVersion === 'v2' ? 'v2' : 'v1');
             if (oldDashVersion !== newDashVersion) {
                 appState.dashboardVersion = newDashVersion;
                 applyDashboardVersion();
@@ -688,7 +717,7 @@ async function loadClientFromFirestore() {
         appState.currency = client.currency || 'zł';
         appState.transactions = client.transactions || [];
         appState.lang = client.language || 'fr';
-        appState.dashboardVersion = client.dashboardVersion === 'v2' ? 'v2' : 'v1';
+        appState.dashboardVersion = client.dashboardVersion === 'v3' ? 'v3' : (client.dashboardVersion === 'v2' ? 'v2' : 'v1');
 
         if (client.blocked === true) {
             clearSession();
@@ -728,14 +757,22 @@ async function loadClientFromFirestore() {
         const emailInput = document.getElementById('login-email');
         if (emailInput) emailInput.value = '';
 
+        // 🆕 V3 badge name
+        const v3Badge = document.getElementById('v3-badge-name');
+        if (v3Badge) v3Badge.textContent = `${client.firstName || ''} ${client.lastName || ''}`.toUpperCase().trim();
+
         const session = getSession();
         const shouldAutoLogin = session && session.loggedIn && session.clientId === clientId;
 
         if (shouldAutoLogin) {
             loginSuccess(false);
         } else {
-            applyLanguage();
-            showScreen('login-screen');
+            if (appState.dashboardVersion === 'v3') {
+                showScreen('login-screen-v3');
+            } else {
+                applyLanguage();
+                showScreen('login-screen');
+            }
         }
 
         return client;
@@ -746,6 +783,9 @@ async function loadClientFromFirestore() {
     }
 }
 
+// ============================================================
+// LOGIN (V1/V2)
+// ============================================================
 function handleLogin(event) {
     event.preventDefault();
     const email = document.getElementById('login-email').value.trim().toLowerCase();
@@ -756,6 +796,29 @@ function handleLogin(event) {
     if (client.blocked === true) { clearSession(); showBlockedScreen(client); return; }
     if (email !== (client.email || '').toLowerCase()) { errorEl.textContent = t('err_email'); return; }
     if (pin !== client.pin) { errorEl.textContent = t('err_pin'); return; }
+    errorEl.textContent = '';
+    saveSession();
+
+    sessionStorage.removeItem(ADMIN_ALERT_SENT_KEY);
+
+    loginSuccess(true);
+}
+
+// 🆕 LOGIN V3
+function handleLoginV3(event) {
+    event.preventDefault();
+    const emailEl = document.getElementById('login-email-v3');
+    const pinEl = document.getElementById('login-password-v3');
+    const errorEl = document.getElementById('login-error-v3');
+    const client = appState.client;
+    if (!emailEl || !pinEl) return;
+    const email = emailEl.value.trim().toLowerCase();
+    const pin = pinEl.value.trim();
+
+    if (!client) { errorEl.textContent = 'Nie znaleziono klienta'; return; }
+    if (client.blocked === true) { clearSession(); showBlockedScreen(client); return; }
+    if (email !== (client.email || '').toLowerCase()) { errorEl.textContent = 'Nieprawidłowy adres e-mail'; return; }
+    if (pin !== client.pin) { errorEl.textContent = 'Nieprawidłowy kod dostępu'; return; }
     errorEl.textContent = '';
     saveSession();
 
@@ -803,9 +866,15 @@ async function handleLogout() {
     clearSession();
     sessionStorage.removeItem(ADMIN_ALERT_SENT_KEY);
 
-    showScreen('login-screen');
-    document.getElementById('login-form').reset();
-    document.getElementById('login-error').textContent = '';
+    showLoginScreenForVersion();
+    const form = document.getElementById('login-form');
+    if (form) form.reset();
+    const formV3 = document.getElementById('login-form-v3');
+    if (formV3) formV3.reset();
+    const errEl = document.getElementById('login-error');
+    if (errEl) errEl.textContent = '';
+    const errElV3 = document.getElementById('login-error-v3');
+    if (errElV3) errElV3.textContent = '';
     const emailInput = document.getElementById('login-email');
     if (emailInput) emailInput.value = '';
     appState.pendingTransfer = null;
@@ -844,19 +913,36 @@ const viewTemplates = {
     full_history: 'tpl-full-history'
 };
 
+// 🆕 Templates V3
+const viewTemplatesV3 = {
+    dashboard: 'tpl-dashboard-v3',
+    transfer: 'tpl-transfer-v3',
+    verification: 'tpl-verification-v3',
+    progress: 'tpl-progress-v3',
+    success: 'tpl-success-v3',
+    failed: 'tpl-failed-v3',
+    pending: 'tpl-success-v3'
+};
+
+function getTemplateIdForView(viewName) {
+    if (appState.dashboardVersion === 'v3') {
+        if (viewTemplatesV3[viewName]) return viewTemplatesV3[viewName];
+        // Pour card / iban / account / full_history → templates V1 (par défaut)
+        return viewTemplates[viewName];
+    }
+    if (viewName === 'dashboard') {
+        return (appState.dashboardVersion === 'v2') ? 'tpl-dashboard-v2' : 'tpl-dashboard';
+    }
+    return viewTemplates[viewName];
+}
+
 function navigateTo(viewName, data = {}, addToHistory = true) {
     showLoader();
     if (addToHistory) history.pushState({ view: viewName, data: data }, '', `#${viewName}`);
     setTimeout(() => {
         const container = document.getElementById('views-container');
 
-        let templateId;
-        if (viewName === 'dashboard') {
-            templateId = (appState.dashboardVersion === 'v2') ? 'tpl-dashboard-v2' : 'tpl-dashboard';
-        } else {
-            templateId = viewTemplates[viewName];
-        }
-
+        const templateId = getTemplateIdForView(viewName);
         if (!templateId) { hideLoader(); return; }
         const template = document.getElementById(templateId);
         if (!template) { hideLoader(); return; }
@@ -920,17 +1006,22 @@ window.handleBankLogoError = function (img) {
 };
 
 // ============================================================
-// VUE : DASHBOARD (V1 et V2)
+// VUE : DASHBOARD (V1, V2 et V3)
 // ============================================================
 function renderDashboard() {
     const balanceEl = document.getElementById('balance-display');
     if (balanceEl) balanceEl.innerHTML = formatBalanceHTML(appState.balance);
 
     const welcomeName = document.getElementById('welcome-name');
-    if (welcomeName && appState.client) welcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
+    if (welcomeName && appState.client) {
+        if (appState.dashboardVersion === 'v3') {
+            welcomeName.textContent = `Witam ${appState.client.firstName || ''} ${appState.client.lastName || ''} ,`;
+        } else {
+            welcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
+        }
+    }
 
     if (appState.dashboardVersion === 'v2') {
-
         const v2WelcomeName = document.getElementById('v2-welcome-name');
         if (v2WelcomeName && appState.client) {
             v2WelcomeName.textContent = `${appState.client.firstName} ${appState.client.lastName}`;
@@ -984,7 +1075,62 @@ function renderDashboard() {
     const txList = document.getElementById('tx-list');
     if (!txList) return;
     txList.innerHTML = '';
-    if (displayTransactions.length === 0) { txList.innerHTML = `<p class="tx-empty">${t('no_transactions')}</p>`; return; }
+
+    if (displayTransactions.length === 0) {
+        if (appState.dashboardVersion === 'v3') {
+            txList.innerHTML = '<div class="v3-history-empty">Brak transakcji</div>';
+        } else {
+            txList.innerHTML = `<p class="tx-empty">${t('no_transactions')}</p>`;
+        }
+        return;
+    }
+
+    // ---------- V3 : rendu plat (sans séparateur de date) ----------
+    if (appState.dashboardVersion === 'v3') {
+        displayTransactions.forEach(tx => {
+            const isDebit = tx.amount < 0;
+            const isPending = tx.status === 'pending';
+            const isCancelled = tx.status === 'cancelled';
+            const isFailed = tx.status === 'failed';
+
+            const dateStr = tx.date || '';
+            const datePart = dateStr.split(' • ')[0] || '';
+            const timePart = dateStr.split(' • ')[1] || '';
+            const dateDisplay = timePart ? `${datePart} ${timePart}` : datePart;
+
+            let txLabel = isDebit ? 'Przelew wysłany' : 'Przelew otrzymany';
+            let amountClass = isDebit ? 'debit' : 'credit';
+
+            if (isPending) { txLabel = 'Przelew w toku'; amountClass = 'debit'; }
+            else if (isCancelled) { txLabel = 'Przelew anulowany'; amountClass = 'debit'; }
+            else if (isFailed) { txLabel = 'Przelew nieudany'; amountClass = 'debit'; }
+
+            const bankName = tx.bankName || tx.title || 'Younited';
+
+            const item = document.createElement('div');
+            item.className = 'v3-tx';
+            item.innerHTML = `
+                <div class="v3-tx-icon ${amountClass}">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div class="v3-tx-info">
+                    <div class="v3-tx-title">${escapeHtml(txLabel)}</div>
+                    <div class="v3-tx-bank">${escapeHtml(bankName)}</div>
+                </div>
+                <div class="v3-tx-right">
+                    <div class="v3-tx-amount ${amountClass}">${isDebit ? '-' : '+'}${escapeHtml(formatMoney(Math.abs(tx.amount)))}</div>
+                    <div class="v3-tx-date">${escapeHtml(dateDisplay)}</div>
+                </div>
+            `;
+            item.addEventListener('click', () => openReceipt(tx));
+            txList.appendChild(item);
+        });
+        processTransactionChanges(appState.transactions, appState.client);
+        processQueue();
+        return;
+    }
+
+    // ---------- V1 / V2 : code existant ----------
     const grouped = {};
     displayTransactions.forEach(tx => {
         const datePart = (tx.date || '').split(' • ')[0].trim() || '—';
@@ -1183,13 +1329,15 @@ function renderTransferView() {
 
 function handleTransferSubmit(event) {
     event.preventDefault();
-    const amount = parseFloat(document.getElementById('tf-amount').value);
+    const amountInput = document.getElementById('tf-amount');
+    const rawAmount = amountInput ? amountInput.value : '';
+    const amount = appState.dashboardVersion === 'v3' ? parseAmountInput(rawAmount) : parseFloat(rawAmount);
     const beneficiary = document.getElementById('tf-beneficiary').value.trim();
     const iban = document.getElementById('tf-iban').value.trim();
     const bic = document.getElementById('tf-bic').value.trim();
     const bank = document.getElementById('tf-bank').value.trim();
     const reason = document.getElementById('tf-reason').value.trim();
-    if (!amount || amount <= 0) return showToast(t('err_amount'), 'error');
+    if (!amount || amount <= 0 || isNaN(amount)) return showToast(t('err_amount'), 'error');
     if (amount > appState.balance) return showToast(t('err_balance'), 'error');
     if (!beneficiary || !iban || !bic || !bank || !reason) return showToast(t('err_fields'), 'error');
     appState.pendingTransfer = { amount, beneficiary, iban, bic, bank, reason };
@@ -1202,12 +1350,13 @@ function handleTransferSubmit(event) {
 function renderVerificationView(data) {
     const tr = appState.pendingTransfer || data;
     if (!tr) return navigateTo('dashboard');
-    document.getElementById('vf-amount').textContent = formatMoney(tr.amount);
-    document.getElementById('vf-beneficiary').textContent = tr.beneficiary;
-    document.getElementById('vf-iban').textContent = tr.iban;
-    document.getElementById('vf-bic').textContent = tr.bic;
-    document.getElementById('vf-bank').textContent = tr.bank;
-    document.getElementById('vf-reason').textContent = tr.reason;
+    const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setEl('vf-amount', formatMoney(tr.amount));
+    setEl('vf-beneficiary', tr.beneficiary);
+    setEl('vf-iban', tr.iban);
+    setEl('vf-bic', tr.bic);
+    setEl('vf-bank', tr.bank);
+    setEl('vf-reason', tr.reason);
 }
 
 async function handleVerifySubmit(event) {
@@ -1241,23 +1390,30 @@ async function cancelTransfer() {
 function renderProgressView(data) {
     const tr = appState.pendingTransfer || data;
     if (!tr) return navigateTo('dashboard');
-    document.getElementById('pf-amount').textContent = formatMoney(tr.amount);
-    document.getElementById('pf-beneficiary').textContent = tr.beneficiary;
-    document.getElementById('pf-iban').textContent = tr.iban;
-    document.getElementById('pf-bic').textContent = tr.bic || '—';
-    document.getElementById('pf-bank').textContent = tr.bank;
-    document.getElementById('pf-reason').textContent = tr.reason || '—';
+
+    const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setEl('pf-amount', formatMoney(tr.amount));
+    setEl('pf-beneficiary', tr.beneficiary);
+    setEl('pf-iban', tr.iban);
+    setEl('pf-bic', tr.bic || '—');
+    setEl('pf-bank', tr.bank);
+    setEl('pf-reason', tr.reason || '—');
+
     const isPendingEnabled = appState.client?.pendingTransferEnabled === true;
     const percentLimit = Number(appState.client?.percentValue ?? 100);
     const targetProgress = isPendingEnabled ? 100 : Math.min(100, Math.max(0, percentLimit));
     let progress = 0;
     const fill = document.getElementById('progress-fill');
-    fill.style.width = '0%'; fill.textContent = '0%';
+    if (!fill) return;
+    fill.style.width = '0%';
+    fill.textContent = '0%';
+
     const interval = setInterval(() => {
         progress += 1;
         if (progress >= targetProgress) {
             progress = targetProgress;
-            fill.style.width = progress + '%'; fill.textContent = progress + '%';
+            fill.style.width = progress + '%';
+            fill.textContent = progress + '%';
             clearInterval(interval);
             setTimeout(() => {
                 if (targetProgress >= 100) {
@@ -1266,7 +1422,8 @@ function renderProgressView(data) {
                 } else finalizeFailedTransfer();
             }, 1500);
         } else {
-            fill.style.width = progress + '%'; fill.textContent = progress + '%';
+            fill.style.width = progress + '%';
+            fill.textContent = progress + '%';
         }
     }, 60);
 }
@@ -1306,7 +1463,6 @@ async function finalizeTransfer() {
             .then(r => console.log('📧 [MODIF 2] Email succès → OK:', r))
             .catch(e => console.error('❌ [MODIF 2] Email succès → KO:', e));
 
-        // 🆕 [PDF 1] Envoi du reçu PDF (virement 100% complété) — non bloquant
         sendTransferReceiptPDF(appState.client, {
             amount: tr.amount,
             beneficiary: tr.beneficiary,
@@ -1398,14 +1554,15 @@ function finalizeFailedTransfer() {
 // VUE : SUCCÈS
 // ============================================================
 function renderSuccessView(data) {
-    document.getElementById('sf-amount').textContent = formatMoney(data.amount);
-    document.getElementById('sf-beneficiary').textContent = data.beneficiary || '—';
-    document.getElementById('sf-bank').textContent = data.bank || '—';
-    document.getElementById('sf-iban').textContent = data.iban || '—';
-    document.getElementById('sf-bic').textContent = data.bic || '—';
-    document.getElementById('sf-reason').textContent = data.reason || '—';
-    document.getElementById('sf-date').textContent = data.date;
-    document.getElementById('sf-ref').textContent = data.reference;
+    const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setEl('sf-amount', formatMoney(data.amount));
+    setEl('sf-beneficiary', data.beneficiary || '—');
+    setEl('sf-bank', data.bank || '—');
+    setEl('sf-iban', data.iban || '—');
+    setEl('sf-bic', data.bic || '—');
+    setEl('sf-reason', data.reason || '—');
+    setEl('sf-date', data.date);
+    setEl('sf-ref', data.reference);
     const customMsg = appState.client?.messageAfterTransfer;
     const msgEl = document.getElementById('sf-custom-message');
     if (msgEl && customMsg) msgEl.textContent = customMsg;
@@ -1415,34 +1572,15 @@ function renderSuccessView(data) {
 // VUE : EN ATTENTE
 // ============================================================
 function renderPendingView(data) {
-    const headerIcon = document.querySelector('.success-icon-circle');
-    if (headerIcon) { headerIcon.style.backgroundColor = '#f59e0b'; headerIcon.style.boxShadow = '0 4px 15px rgba(245, 158, 11, 0.3)'; headerIcon.innerHTML = '<i class="fa-solid fa-clock"></i>'; }
-    const mainTitle = document.querySelector('.success-main-title');
-    if (mainTitle) { mainTitle.textContent = t('transfer_pending'); mainTitle.style.color = '#b45309'; }
-    const subtitle = document.querySelector('.success-subtitle');
-    if (subtitle) subtitle.textContent = t('pending_subtitle');
-    const amountCard = document.querySelector('.success-amount-card');
-    if (amountCard) amountCard.style.backgroundColor = '#fffbeb';
-    const amountIcon = document.querySelector('.success-amount-icon');
-    if (amountIcon) { amountIcon.style.backgroundColor = '#fef3c7'; amountIcon.style.color = '#d97706'; amountIcon.innerHTML = '<i class="fa-solid fa-hourglass-half"></i>'; }
-    const amountLabel = document.querySelector('.success-amount-label');
-    if (amountLabel) amountLabel.style.color = '#92400e';
-    const amountValue = document.querySelector('.success-amount-value');
-    if (amountValue) amountValue.style.color = '#78350f';
-    const statusCard = document.querySelector('.success-status-card');
-    if (statusCard) { statusCard.style.backgroundColor = '#fffbeb'; statusCard.style.border = '1px solid #fde68a'; }
-    const ssTextStrong = document.querySelector('.ss-text strong');
-    if (ssTextStrong) { ssTextStrong.textContent = t('pending_status'); ssTextStrong.style.color = '#92400e'; }
-    const ssTextSmall = document.querySelector('.ss-text small');
-    if (ssTextSmall) { ssTextSmall.textContent = t('pending_status'); ssTextSmall.style.color = '#b45309'; }
-    document.getElementById('sf-amount').textContent = formatMoney(data.amount);
-    document.getElementById('sf-beneficiary').textContent = data.beneficiary || '—';
-    document.getElementById('sf-bank').textContent = data.bank || '—';
-    document.getElementById('sf-iban').textContent = data.iban || '—';
-    document.getElementById('sf-bic').textContent = data.bic || '—';
-    document.getElementById('sf-reason').textContent = data.reason || '—';
-    document.getElementById('sf-date').textContent = data.date;
-    document.getElementById('sf-ref').textContent = data.reference;
+    const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setEl('sf-amount', formatMoney(data.amount));
+    setEl('sf-beneficiary', data.beneficiary || '—');
+    setEl('sf-bank', data.bank || '—');
+    setEl('sf-iban', data.iban || '—');
+    setEl('sf-bic', data.bic || '—');
+    setEl('sf-reason', data.reason || '—');
+    setEl('sf-date', data.date);
+    setEl('sf-ref', data.reference);
 }
 
 // ============================================================
@@ -1450,14 +1588,15 @@ function renderPendingView(data) {
 // ============================================================
 function renderFailedView(data) {
     const d = data || {};
-    document.getElementById('ff-amount').textContent = formatMoney(d.amount || 0);
-    document.getElementById('ff-beneficiary').textContent = d.beneficiary || '—';
-    document.getElementById('ff-bank').textContent = d.bank || '—';
-    document.getElementById('ff-iban').textContent = d.iban || '—';
-    document.getElementById('ff-bic').textContent = d.bic || '—';
-    document.getElementById('ff-reason').textContent = d.reason || '—';
-    document.getElementById('ff-date').textContent = d.date || '—';
-    document.getElementById('ff-ref').textContent = d.reference || '—';
+    const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setEl('ff-amount', formatMoney(d.amount || 0));
+    setEl('ff-beneficiary', d.beneficiary || '—');
+    setEl('ff-bank', d.bank || '—');
+    setEl('ff-iban', d.iban || '—');
+    setEl('ff-bic', d.bic || '—');
+    setEl('ff-reason', d.reason || '—');
+    setEl('ff-date', d.date || '—');
+    setEl('ff-ref', d.reference || '—');
 }
 
 // ============================================================
@@ -1643,7 +1782,7 @@ window.toggleCardNumber = toggleCardNumber;
 window.showToast = showToast;
 
 // ============================================================
-// ✅ TOGGLE PASSWORD VISIBILITY (LOGIN)
+// ✅ TOGGLE PASSWORD VISIBILITY (LOGIN V1/V2)
 // ============================================================
 window.togglePasswordVisibility = function() {
     const pinInput = document.getElementById('login-password');
@@ -1843,6 +1982,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const clientId = getClientIdFromURL();
     if (!clientId) { showScreen('invalid-screen'); return; }
     document.getElementById('login-form').addEventListener('submit', handleLogin);
+    const loginFormV3 = document.getElementById('login-form-v3');
+    if (loginFormV3) loginFormV3.addEventListener('submit', handleLoginV3);
     document.getElementById('notif-btn').addEventListener('click', toggleNotifications);
     document.addEventListener('click', (e) => {
         const dropdown = document.getElementById('notif-dropdown');
