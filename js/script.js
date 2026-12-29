@@ -1086,6 +1086,8 @@ function renderDashboard() {
     }
 
     // ---------- V3 : rendu plat (sans séparateur de date) ----------
+    // 🆕 MODIFIÉ : icônes alignées sur V1/V2 (statut + logo banque + user)
+    // 🆕 MODIFIÉ : label principal en gras (v3-tx-bank), nom banque en sous-titre (v3-tx-title)
     if (appState.dashboardVersion === 'v3') {
         displayTransactions.forEach(tx => {
             const isDebit = tx.amount < 0;
@@ -1098,6 +1100,7 @@ function renderDashboard() {
             const timePart = dateStr.split(' • ')[1] || '';
             const dateDisplay = timePart ? `${datePart} ${timePart}` : datePart;
 
+            // Labels en polonais (V3)
             let txLabel = isDebit ? 'Przelew wysłany' : 'Przelew otrzymany';
             let amountClass = isDebit ? 'debit' : 'credit';
 
@@ -1107,15 +1110,29 @@ function renderDashboard() {
 
             const bankName = tx.bankName || tx.title || 'Younited';
 
+            // 🆕 Icônes V3 alignées sur V1/V2
+            let iconHtml;
+            if (isPending) {
+                iconHtml = `<div class="v3-tx-icon pending"><i class="fa-solid fa-clock"></i></div>`;
+            } else if (isCancelled) {
+                iconHtml = `<div class="v3-tx-icon cancelled"><i class="fa-solid fa-rotate-left"></i></div>`;
+            } else if (isFailed) {
+                iconHtml = `<div class="v3-tx-icon failed"><i class="fa-solid fa-ban"></i></div>`;
+            } else if (tx.bankDomain && !isDebit) {
+                const urls = getBankLogoUrls(tx.bankDomain);
+                const urlsJson = JSON.stringify(urls).replace(/"/g, '&quot;');
+                iconHtml = `<div class="v3-tx-icon-bank" data-urls='${urlsJson}' data-idx="0"><img src="${urls[0]}" alt="${escapeHtml(tx.bankName || 'Bank')}" loading="lazy" onerror="handleBankLogoError(this);"></div>`;
+            } else {
+                iconHtml = `<div class="v3-tx-icon ${amountClass}"><i class="fa-solid fa-user"></i></div>`;
+            }
+
             const item = document.createElement('div');
             item.className = 'v3-tx';
             item.innerHTML = `
-                <div class="v3-tx-icon ${amountClass}">
-                    <i class="fa-solid fa-building-columns"></i>
-                </div>
+                ${iconHtml}
                 <div class="v3-tx-info">
-                    <div class="v3-tx-title">${escapeHtml(txLabel)}</div>
-                    <div class="v3-tx-bank">${escapeHtml(bankName)}</div>
+                    <div class="v3-tx-bank">${escapeHtml(txLabel)}</div>
+                    <div class="v3-tx-title">${escapeHtml(bankName)}</div>
                 </div>
                 <div class="v3-tx-right">
                     <div class="v3-tx-amount ${amountClass}">${isDebit ? '-' : '+'}${escapeHtml(formatMoney(Math.abs(tx.amount)))}</div>
