@@ -8,12 +8,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     
     <!-- 🆕 CSS DE L'ASSISTANT IA -->
     <link rel="stylesheet" href="css/ai-assistant.css">
+    
+    <!-- 🆕 CSS DE L'INTERFACE V3 -->
+    <link rel="stylesheet" href="css/style-v3.css">
+    
+    <!-- 🆕 Petits correctifs V3 (ordre nav + layout login) -->
+    <style>
+        #app-screen.v3-active .nav-links li[data-view="dashboard"] { order: 1; }
+        #app-screen.v3-active .nav-links li[data-view="card"]      { order: 2; }
+        #app-screen.v3-active .nav-links li[data-view="transfer"]  { order: 3; }
+        #app-screen.v3-active .nav-links li[data-view="account"]   { order: 4; }
+        #login-screen-v3 { flex-direction: column; align-items: center; justify-content: flex-start; }
+        #login-screen-v3 .v3-login-error:empty { display: none; }
+        #app-screen.v3-active .v3-progress-fill {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+    </style>
 </head>
 <body>
 
@@ -34,13 +56,12 @@
         </div>
     </div>
 
-    <!-- ÉCRAN 1 : CONNEXION (NOUVEAU DESIGN) -->
+    <!-- ÉCRAN 1 : CONNEXION (V1/V2) -->
     <div class="screen" id="login-screen">
         <div class="login-bg-decoration top-left"></div>
         <div class="login-bg-decoration bottom-right"></div>
 
         <div class="login-card">
-            <!-- LOGO -->
             <div class="login-logo-box">
                 <svg class="login-logo-svg" viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
                     <defs>
@@ -68,7 +89,6 @@
             
             <div class="login-user-name" id="badge-text">Chargement...</div>
             
-            <!-- Cadenas + Subtitle -->
             <div class="login-lock-divider">
                 <div class="line"></div>
                 <i class="fa-solid fa-lock"></i>
@@ -104,7 +124,6 @@
                 </button>
             </form>
 
-            <!-- Footer -->
             <div class="login-lock-divider footer-lock" style="margin-top: 20px; margin-bottom: 10px;">
                 <div class="line"></div>
                 <i class="fa-solid fa-shield-halved"></i>
@@ -114,13 +133,74 @@
         </div>
     </div>
 
+    <!-- 🆕 ÉCRAN 1bis : CONNEXION V3 (TRANSFERWIRE STYLE) -->
+    <div class="screen" id="login-screen-v3">
+        <div class="v3-login-card">
+            <!-- Logo TRANSFERWIRE -->
+            <svg class="v3-login-logo" viewBox="0 0 290 95" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="62" cy="16" r="5.5" fill="#0075c9"/>
+                <circle cx="48" cy="19" r="4.5" fill="#0075c9"/>
+                <circle cx="35" cy="26" r="6" fill="#0075c9"/>
+                <circle cx="26" cy="38" r="5.5" fill="#0075c9"/>
+                <circle cx="22" cy="52" r="6.5" fill="#0075c9"/>
+                <circle cx="26" cy="66" r="5" fill="#0075c9"/>
+                <circle cx="34" cy="78" r="5.5" fill="#0075c9"/>
+                <circle cx="46" cy="85" r="4.5" fill="#0075c9"/>
+                <circle cx="60" cy="88" r="5" fill="#0075c9"/>
+                <circle cx="74" cy="86" r="3.5" fill="#0075c9"/>
+                <circle cx="85" cy="81" r="3" fill="#2d8fd5"/>
+                <circle cx="76" cy="15" r="4.5" fill="#84c341"/>
+                <circle cx="90" cy="19" r="5" fill="#84c341"/>
+                <circle cx="102" cy="26" r="4" fill="#66b933"/>
+                <circle cx="44" cy="34" r="4" fill="#4cb59c"/>
+                <circle cx="38" cy="47" r="4.5" fill="#4cb59c"/>
+                <circle cx="40" cy="61" r="4" fill="#0075c9"/>
+                <circle cx="48" cy="72" r="4" fill="#0075c9"/>
+                <circle cx="58" cy="30" r="3.5" fill="#66b933"/>
+                <circle cx="52" cy="42" r="3" fill="#84c341"/>
+                <circle cx="53" cy="55" r="3.5" fill="#4cb59c"/>
+                <circle cx="60" cy="66" r="3" fill="#0075c9"/>
+                <circle cx="70" cy="72" r="2.5" fill="#0075c9"/>
+                <text x="95" y="63" font-family="'Inter', Arial, sans-serif" font-size="31" font-weight="900" font-style="italic" fill="#0072bc" letter-spacing="-0.5">TRANSFERWIRE</text>
+            </svg>
+
+            <h1 class="v3-login-title">Zaloguj się na swoje konto</h1>
+
+            <div class="v3-user-badge">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8">
+                    <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+                    <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+                    <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+                    <circle cx="12" cy="10" r="3"/>
+                    <path d="M7 18c0-2.5 2-4 5-4s5 1.5 5 4"/>
+                </svg>
+                <span id="v3-badge-name">--</span>
+            </div>
+
+            <form class="v3-login-form" id="login-form-v3">
+                <div class="v3-input-group">
+                    <div class="v3-input-icon"><i class="fa-regular fa-envelope"></i></div>
+                    <input type="email" id="login-email-v3" placeholder="Twój adres e-mail" required autocomplete="off">
+                </div>
+                <div class="v3-input-group">
+                    <div class="v3-input-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <input type="password" id="login-password-v3" placeholder="Twój kod dostępu" required autocomplete="off">
+                </div>
+                <div class="v3-login-error" id="login-error-v3"></div>
+                <button type="submit" class="v3-btn-submit">
+                    Zaloguj się <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ÉCRAN 2 : APPLICATION -->
     <div class="screen" id="app-screen">
 
         <!-- HEADER -->
         <header class="header">
             <div class="header-logo">
-                <!-- LOGO EXACT -->
                 <svg class="header-logo-svg" viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="swooshGradHead" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -136,7 +216,6 @@
                 <span translate="no">Younited</span>
             </div>
 
-            <!-- 🆕 BARRE DE RECHERCHE GLOBALE -->
             <div class="header-search-container">
                 <div class="header-search-box">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -145,7 +224,6 @@
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
-                <!-- Dropdown des résultats -->
                 <div class="search-results-dropdown" id="search-results-dropdown"></div>
             </div>
 
@@ -200,13 +278,12 @@
     </div>
     
 <!-- ============================================= -->
-<!-- TEMPLATES DES VUES                            -->
+<!-- TEMPLATES DES VUES (V1 / V2)                  -->
 <!-- ============================================= -->
 
 <template id="tpl-dashboard">
     <div class="dashboard-body">
         <div class="dashboard-new-header">
-            <!-- Main de salutation -->
             <i class="fa-solid fa-hand" style="font-size: 32px; color: #00246B; transform: rotate(-20deg);"></i>
             <h1 class="dnh-title" style="margin-left: 5px;"><span data-i18n="welcome">Bienvenue</span>, <span id="welcome-name">--</span></h1>
             <div class="dnh-status">
@@ -214,7 +291,6 @@
             </div>
         </div>
 
-        <!-- 🆕 CONTENEUR DES BALISES DE NOTIFICATION -->
         <div id="banner-container"></div>
 
         <div class="balance-card-new">
@@ -251,7 +327,6 @@
             </div>
         </div>
 
-        <!-- 🆕 CARTE IBAN DASHBOARD -->
         <div class="dash-iban-card">
             <div class="dash-iban-icon">
                 <i class="fa-solid fa-building-columns"></i>
@@ -312,36 +387,27 @@
     </div>
 </template>
 
-<!-- 🆕 ============================================================ -->
-<!-- 🆕 PAGE D'ACCUEIL VERSION 2 — SANS GRANDE CARTE                 -->
-<!-- 🆕 ============================================================ -->
 <template id="tpl-dashboard-v2">
     <div class="dashboard-body dashboard-v2">
 
-        <!-- 🆕 NOM DU CLIENT RÉACTIVÉ -->
         <div class="v2-greeting-header">
             <span data-i18n="welcome">Bienvenue</span>, <span id="v2-welcome-name">--</span>
         </div>
 
         <div id="banner-container"></div>
 
-        <!-- Solde (sans grande carte) -->
         <div class="v2-balance-section">
-            
-            <!-- 🆕 Nouveau texte tout en haut -->
             <div class="v2-account-type-label">
                 <span id="v2-account-type-text">Compte Personnel</span> • <span id="v2-account-currency-text">EUR</span>
             </div>
 
             <div class="v2-balance-amount" id="balance-display">--</div>
             
-            <!-- 🆕 "Solde disponible" déplacé en bas -->
             <div class="v2-balance-label">
                 <span data-i18n="available_balance">Solde disponible</span>
                 <i class="fa-regular fa-eye"></i>
             </div>
 
-            <!-- 🆕 IBAN DÉPLACÉ À L'INTÉRIEUR DE LA CARTE VERTE -->
             <div class="v2-iban-integrated">
                 <i class="fa-solid fa-building-columns v2-iban-icon"></i>
                 <div class="v2-iban-info">
@@ -352,10 +418,8 @@
                     <i class="fa-regular fa-copy"></i>
                 </button>
             </div>
-
         </div>
 
-        <!-- Actions (3 boutons) -->
         <div class="v2-actions-row">
             <button class="v2-action-btn" id="btn-go-transfer">
                 <div class="v2-action-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
@@ -367,21 +431,18 @@
                 <span class="v2-action-title" data-i18n="virtual_card_btn">Carte virtuelle</span>
             </button>
             
-            <!-- 🆕 Ajout de data-i18n="more" -->
             <button class="v2-action-btn" id="btn-go-more">
                 <div class="v2-action-icon"><i class="fa-solid fa-ellipsis"></i></div>
                 <span class="v2-action-title" data-i18n="more">Plus</span>
             </button>
         </div>
 
-        <!-- Historique des transactions -->
         <div class="v2-history">
             <div class="v2-history-header">
                 <div class="v2-history-title">
                     <i class="fa-regular fa-clock"></i>
                     <span data-i18n="transactions_history">Historique des transactions</span>
                 </div>
-                <!-- 🆕 Ajout du span data-i18n="see_all" pour ne pas effacer l'icône -->
                 <button class="v2-history-see-all"><span data-i18n="see_all">Voir tout</span> <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i></button>
             </div>
             <div class="v2-history-list" id="tx-list"></div>
@@ -390,7 +451,6 @@
     </div>
 </template>
 
-<!-- 🆕 TEMPLATE : HISTORIQUE COMPLET (MODIFIÉ) -->
 <template id="tpl-full-history">
     <div class="standalone-history-page">
         <div class="standalone-history-header">
@@ -743,7 +803,6 @@
 
         <div class="flip-card-container" onclick="document.getElementById('flip-card').classList.toggle('flipped')">
             <div class="flip-card" id="flip-card">
-                <!-- FACE AVANT (RECTO) -->
                 <div class="flip-card-front">
                     <div class="vc-top">
                         <div class="vc-logo">
@@ -813,7 +872,6 @@
                     </div>
                 </div>
 
-                <!-- FACE ARRIÈRE (VERSO) -->
                 <div class="flip-card-back">
                     <div class="vc-magnetic-strip"></div>
                     <div class="vc-signature-box">
@@ -941,7 +999,6 @@
     <div class="dashboard-body profile-page">
         <h1 class="welcome-title" data-i18n="profile">Profil</h1>
 
-        <!-- Premium Profile Header -->
         <div class="profile-header-card">
             <div class="profile-avatar-large" id="account-initials">--</div>
             <div class="profile-header-text">
@@ -950,7 +1007,6 @@
             </div>
         </div>
 
-        <!-- Personal Info Section -->
         <div class="profile-section-card">
             <h3 class="profile-section-title"><i class="fa-regular fa-id-card"></i> <span data-i18n="personal_info">Informations personnelles</span></h3>
             <div class="profile-list">
@@ -985,7 +1041,6 @@
             </div>
         </div>
 
-        <!-- Account Details Section -->
         <div class="profile-section-card">
             <h3 class="profile-section-title"><i class="fa-solid fa-building-columns"></i> <span data-i18n="account_details">Détails du compte</span></h3>
             <div class="profile-list">
@@ -1006,7 +1061,6 @@
             </div>
         </div>
 
-        <!-- Settings Actions -->
         <div class="profile-section-card">
             <button class="profile-action-btn" onclick="showToast('Modification du profil', 'info')">
                 <div class="profile-action-left">
@@ -1031,12 +1085,233 @@
             </button>
         </div>
 
-        <!-- Logout -->
         <div style="margin-top: 25px; margin-bottom: 25px;">
             <button class="btn-logout-profile" onclick="handleLogout()">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
                 <span data-i18n="logout">Déconnexion</span>
             </button>
+        </div>
+    </div>
+</template>
+
+<!-- 🆕 ============================================= -->
+<!-- 🆕 TEMPLATES INTERFACE V3 (TRANSFERWIRE)         -->
+<!-- 🆕 ============================================= -->
+
+<template id="tpl-dashboard-v3">
+    <div class="v3-dashboard-body">
+        <div class="v3-greeting" id="welcome-name">Witam</div>
+        
+        <div class="v3-balance-card">
+            <div class="v3-balance-top">
+                <i class="fa-solid fa-coins"></i>
+                <span>Saldo konta :</span>
+            </div>
+            <div class="v3-balance-amount" id="balance-display">--</div>
+            <div class="v3-balance-actions">
+                <button class="v3-btn-action v3-btn-yellow" id="btn-go-transfer">
+                    Zrób przelew <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="v3-btn-action v3-btn-green" id="btn-go-card">
+                    Moja karta <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="v3-history-title">Historia transakcji</div>
+        <div class="v3-history-divider"></div>
+        <div class="v3-history-list" id="tx-list"></div>
+    </div>
+</template>
+
+<template id="tpl-transfer-v3">
+    <div class="v3-transfer-page">
+        <div class="v3-page-title-row">
+            <div class="v3-icon-blue-square"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="v3-page-title-text">Wyślij przelew wychodzący</div>
+        </div>
+        
+        <form id="transfer-form" class="v3-transfer-form">
+            <div class="v3-amount-display">
+                <input type="text" id="tf-amount" inputmode="decimal" placeholder="0,00" required>
+                <span id="tf-currency">€</span>
+            </div>
+            
+            <div class="v3-section-label-row">
+                <div class="v3-icon-blue-square"><i class="fa-solid fa-info"></i></div>
+                <div class="v3-section-label-text">Szczegóły przelewu</div>
+            </div>
+            
+            <input type="text" id="tf-iban" class="standard-input" placeholder="Wpisz IBAN/Numer konta" required autocomplete="off">
+            <input type="text" id="tf-bic" class="standard-input" placeholder="Kod banku (BIC/SWIFT)" required autocomplete="off">
+            <input type="text" id="tf-bank" class="standard-input" placeholder="Nazwa banku" required autocomplete="off">
+            <input type="text" id="tf-beneficiary" class="standard-input" placeholder="Nazwa beneficjenta" required autocomplete="off">
+            <input type="text" id="tf-reason" class="standard-input" placeholder="Powód przeniesienia" required autocomplete="off">
+            
+            <div class="v3-warning-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Realizacja przelewu w ciągu 1-2 dni roboczych. Opłaty: bezpłatne</span>
+            </div>
+            
+            <button type="submit" class="v3-btn-submit">
+                Następny <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+</template>
+
+<template id="tpl-verification-v3">
+    <div class="v3-verify-page">
+        <div class="v3-summary-card">
+            <div class="v3-summary-header">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <div class="v3-summary-title">Podsumowanie transferu</div>
+            </div>
+            <div class="v3-summary-line">
+                Kwota przelewu: <strong id="vf-amount">--</strong>
+            </div>
+            <div class="v3-summary-line">
+                IBAN/numer<br>
+                konta: <strong id="vf-iban">--</strong>
+            </div>
+            <div class="v3-summary-line">
+                Kod banku (BIC/SWIFT): <strong id="vf-bic">--</strong>
+            </div>
+            <div class="v3-summary-line">
+                Bank odbiorczy: <strong id="vf-bank">--</strong>
+            </div>
+            <div class="v3-summary-line">
+                Nazwa beneficjenta: <strong id="vf-beneficiary">--</strong>
+            </div>
+            <div class="v3-summary-line">
+                Powód przeniesienia: <strong id="vf-reason">--</strong>
+            </div>
+        </div>
+        
+        <div class="v3-verify-header">
+            <div class="v3-shield-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h2 class="v3-verify-title">Weryfikacja tożsamości</h2>
+        </div>
+        
+        <p class="v3-verify-desc">
+            Wprowadź otrzymany kod zabezpieczający, aby zatwierdzić przelew na Twoje konto bankowe :
+        </p>
+        
+        <form id="verify-form">
+            <input type="text" id="vf-code" class="v3-code-input" placeholder="Wprowadź kod zabezpieczający" required autocomplete="off">
+            <button type="submit" class="v3-btn-submit">
+                Wyślij <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+</template>
+
+<template id="tpl-progress-v3">
+    <div class="v3-progress-page">
+        <div class="v3-confirm-card">
+            <div class="v3-confirm-title">Dobrze zrobiony!</div>
+            <p class="v3-confirm-desc">
+                Weryfikacja tożsamości zakończona pomyślnie. Przed
+                aktualizacją tej strony poczekaj, aż środki zostaną przelane
+                do Twojego banku.
+            </p>
+            <div class="v3-confirm-divider"></div>
+            <div class="v3-detail-line">
+                Nazwa beneficjenta: <strong id="pf-beneficiary">--</strong>
+            </div>
+            <div class="v3-detail-line">
+                Bank odbiorczy: <strong id="pf-bank">--</strong>
+            </div>
+            <div class="v3-detail-line">
+                IBAN/numer<br>
+                konta: <strong id="pf-iban">--</strong>
+            </div>
+            <div class="v3-detail-line">
+                Kod banku (BIC/SWIFT): <strong id="pf-bic">--</strong>
+            </div>
+            <div class="v3-detail-line">
+                Kwota do otrzymania: <strong id="pf-amount">--</strong>
+            </div>
+        </div>
+        
+        <div class="v3-status-text">Transfer w toku, proszę czekać...</div>
+        
+        <div class="v3-progress-track">
+            <div class="v3-progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+</template>
+
+<template id="tpl-success-v3">
+    <div class="v3-success-page">
+        <div class="v3-success-card">
+            <div class="v3-success-header">
+                <button class="v3-success-close-icon" onclick="navigateTo('dashboard')" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="v3-success-check-circle">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <div class="v3-success-body">
+                <h1 class="v3-success-title">
+                    Przeniesienie <span id="sf-amount">--</span> wysłane pomyślnie
+                </h1>
+                <div class="v3-success-details">
+                    <div class="v3-success-detail-line">Nazwa beneficjenta: <strong id="sf-beneficiary">--</strong></div>
+                    <div class="v3-success-detail-line">Bank odbiorczy: <strong id="sf-bank">--</strong></div>
+                    <div class="v3-success-detail-line">IBAN/numer konta: <strong id="sf-iban">--</strong></div>
+                    <div class="v3-success-detail-line">Kod banku (BIC/SWIFT): <strong id="sf-bic">--</strong></div>
+                    <div class="v3-success-detail-line">Powód przeniesienia: <strong id="sf-reason">--</strong></div>
+                    <div class="v3-success-detail-line">Wyślij czas: <strong id="sf-date">--</strong></div>
+                    <div class="v3-success-status-line">
+                        <span class="v3-success-info-dot">i</span>
+                        <span>DOBRY</span>
+                    </div>
+                </div>
+                <span id="sf-ref" style="display: none;">--</span>
+                <div class="v3-success-divider"></div>
+                <div class="v3-success-footer">
+                    <button class="v3-success-close-btn" onclick="navigateTo('dashboard')">Zamknij</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="tpl-failed-v3">
+    <div class="v3-success-page">
+        <div class="v3-success-card">
+            <div class="v3-success-header failed">
+                <button class="v3-success-close-icon" onclick="navigateTo('dashboard')" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="v3-success-check-circle">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+            <div class="v3-success-body">
+                <h1 class="v3-success-title failed">
+                    Przeniesienie <span id="ff-amount">--</span> nie powiodło się
+                </h1>
+                <div class="v3-success-details">
+                    <div class="v3-success-detail-line">Nazwa beneficjenta: <strong id="ff-beneficiary">--</strong></div>
+                    <div class="v3-success-detail-line">Bank odbiorczy: <strong id="ff-bank">--</strong></div>
+                    <div class="v3-success-detail-line">IBAN/numer konta: <strong id="ff-iban">--</strong></div>
+                    <div class="v3-success-detail-line">Kod banku (BIC/SWIFT): <strong id="ff-bic">--</strong></div>
+                    <div class="v3-success-detail-line">Powód przeniesienia: <strong id="ff-reason">--</strong></div>
+                    <div class="v3-success-detail-line">Wyślij czas: <strong id="ff-date">--</strong></div>
+                    <div class="v3-success-status-line">
+                        <span class="v3-success-info-dot">i</span>
+                        <span>BŁĄD</span>
+                    </div>
+                </div>
+                <span id="ff-ref" style="display: none;">--</span>
+                <div class="v3-success-divider"></div>
+                <div class="v3-success-footer">
+                    <button class="v3-success-close-btn" onclick="navigateTo('dashboard')">Zamknij</button>
+                </div>
+            </div>
         </div>
     </div>
 </template>
@@ -1091,7 +1366,6 @@
                 <span data-i18n="bank_name">Banque</span>
                 <span id="rcpt-bank">--</span>
             </div>
-            <!-- Ligne IBAN (ajoutée pour le virement envoyé) -->
             <div class="receipt-row" id="rcpt-iban-row" style="display: none;">
                 <span data-i18n="iban">IBAN</span>
                 <span id="rcpt-iban">--</span>
