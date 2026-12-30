@@ -821,7 +821,6 @@ async function handleCreateClient(event) {
     const messageAfterTransfer = document.getElementById('c-message').value.trim();
     const color = document.getElementById('c-color').value;
     
-    // 🆕 Récupération de la version du dashboard (v1 / v2 / v3)
     const dashboardVersionRadio = document.querySelector('input[name="c-dashboard-version"]:checked');
     const dashboardVersion = dashboardVersionRadio ? dashboardVersionRadio.value : 'v1';
 
@@ -872,7 +871,7 @@ async function handleCreateClient(event) {
             cardNumber: newCard.cardNumber, cardCVV: newCard.cvv, cardExpiry: newCard.expiry, canViewCardDetails: false,
             iban: newIban.iban, swift: newIban.swift, canViewIban: false,
             transactions: initialTransactions, blocked: false, bigCardColor: '#000000', connectionLogs: [],
-            dashboardVersion: dashboardVersion, // 🆕 v1 / v2 / v3
+            dashboardVersion: dashboardVersion,
             v2CardColor: '#009F73',
             createdBy: currentAdmin.uid, createdByName: currentAdmin.name, createdByEmail: currentAdmin.email,
             createdAt: new Date().toISOString(), createdAtServer: serverTimestamp()
@@ -893,7 +892,6 @@ async function handleCreateClient(event) {
         document.getElementById('c-language').value = '';
         document.getElementById('c-percent-value').value = '100';
         
-        // Reset version → V1 par défaut
         const v1Radio = document.getElementById('c-dashboard-version-v1');
         if (v1Radio) v1Radio.checked = true;
         
@@ -1919,16 +1917,28 @@ function renderOptionCard(option, client) {
             headerTitle = 'Couleur de la carte V2';
             headerSubtitle = 'Changer la couleur de la carte de solde (Interface 2)';
             const currentV2Color = client.v2CardColor || '#009F73';
+            const V2_PREVIEW_GRADIENTS = {
+                '#009F73': 'linear-gradient(135deg, #00D1A0 0%, #009F73 45%, #006A4D 100%)',
+                '#6500F5': 'linear-gradient(135deg, #9B6BFF 0%, #6500F5 45%, #3B00A0 100%)',
+                '#FFD700': 'linear-gradient(135deg, #FFF066 0%, #FFD700 45%, #C7A500 100%)',
+                '#1a73e8': 'linear-gradient(135deg, #5B9BFF 0%, #1a73e8 45%, #0B3F9E 100%)',
+                '#e02424': 'linear-gradient(135deg, #FF6B6B 0%, #e02424 45%, #9E0F0F 100%)',
+                '#ff7a00': 'linear-gradient(135deg, #FFB259 0%, #ff7a00 45%, #B35600 100%)',
+                '#FFFFFF': 'linear-gradient(135deg, #FFFFFF 0%, #F1F4F9 50%, #D9E0EC 100%)',
+                '#7B3F00': 'linear-gradient(135deg, #B0702E 0%, #7B3F00 45%, #4A2500 100%)',
+                '#111321': 'linear-gradient(135deg, #31354D 0%, #111321 45%, #000000 100%)',
+                '#d81b60': 'linear-gradient(135deg, #F4729E 0%, #d81b60 45%, #8E0E3E 100%)'
+            };
             bodyHtml = `
                 <div class="option-info-box">
                     <i class="fa-solid fa-circle-info"></i>
-                    <span>Choisissez une couleur pour la carte de solde V2. Le texte s'adaptera automatiquement (noir ou blanc) pour rester lisible.</span>
+                    <span>Choisissez une couleur pour la carte de solde V2. Le texte s'adaptera automatiquement (noir ou blanc) pour rester lisible. La bordure de la carte IBAN prendra aussi cette couleur.</span>
                 </div>
                 <div class="form-group">
                     <label>Couleur de la carte</label>
                     <div class="color-picker" id="opt-v2-card-color-picker">
                         ${['#009F73', '#6500F5', '#FFD700', '#1a73e8', '#e02424', '#ff7a00', '#FFFFFF', '#7B3F00', '#111321', '#d81b60']
-                            .map(c => `<div class="color-option ${c === currentV2Color ? 'selected' : ''}" data-color="${c}" style="background-color:${c}; border: 1px solid #ccc;"></div>`)
+                            .map(c => `<div class="color-option ${c === currentV2Color ? 'selected' : ''}" data-color="${c}" title="${c}" style="background:${V2_PREVIEW_GRADIENTS[c] || c}; border: 1px solid #ccc;"></div>`)
                             .join('')}
                     </div>
                     <input type="hidden" id="opt-v2-card-color" value="${currentV2Color}">
@@ -1947,7 +1957,6 @@ function renderOptionCard(option, client) {
                     <span>Cette modification s'appliquera uniquement à ce client. Les autres clients ne seront pas affectés.</span>
                 </div>
                 <div class="version-choice-grid">
-                    <!-- 🆕 V1 -->
                     <label class="version-choice-card ${currentVersion === 'v1' ? 'selected' : ''}">
                         <input type="radio" name="opt-dashboard-version" value="v1" ${currentVersion === 'v1' ? 'checked' : ''}>
                         <div class="version-choice-content">
@@ -1977,7 +1986,6 @@ function renderOptionCard(option, client) {
                         </div>
                     </label>
 
-                    <!-- 🆕 V2 -->
                     <label class="version-choice-card ${currentVersion === 'v2' ? 'selected' : ''}">
                         <input type="radio" name="opt-dashboard-version" value="v2" ${currentVersion === 'v2' ? 'checked' : ''}>
                         <div class="version-choice-content">
@@ -2007,7 +2015,6 @@ function renderOptionCard(option, client) {
                         </div>
                     </label>
 
-                    <!-- 🆕 V3 (TransferWire style) -->
                     <label class="version-choice-card ${currentVersion === 'v3' ? 'selected' : ''}">
                         <input type="radio" name="opt-dashboard-version" value="v3" ${currentVersion === 'v3' ? 'checked' : ''}>
                         <div class="version-choice-content">
@@ -2577,6 +2584,16 @@ window.clearAllClients = clearAllClients;
 window.deleteClient = deleteClient;
 window.cancelOptionCard = cancelOptionCard;
 window.handleToggleAccess = handleToggleAccess;
+
+// ============================================================
+// ✅ CORRECTION : fonctions exposées sur window (appelées via onclick HTML)
+// ============================================================
+window.showRegisterScreen = showRegisterScreen;
+window.showLoginScreen = showLoginScreen;
+window.handleAdminLogout = handleAdminLogout;
+window.handleSendLoginCredentials = handleSendLoginCredentials;   // ⚠️ FIX bouton bleu
+window.handleSendActivationCode = handleSendActivationCode;       // ⚠️ FIX bouton jaune
+window.closeClientDetail = closeClientDetail;
 
 // ============================================================
 // INITIALISATION
